@@ -122,7 +122,7 @@ def _jpeg_preview_residual(preview: Image.Image) -> dict:
     return {**residual, "quality": 90, "method": "jpeg_preview_recompression_residual"}
 
 
-def inspect_image(data: bytes, declared_mime: str | None = None) -> tuple[dict, Image.Image]:
+def decode_still_image(data: bytes, declared_mime: str | None = None) -> tuple[str, int, int, dict, Image.Image]:
     if not data or len(data) > MAX_IMAGE_BYTES:
         raise ValueError("Each image must contain 1 byte to 6 MiB of file data.")
     try:
@@ -142,28 +142,44 @@ def inspect_image(data: bytes, declared_mime: str | None = None) -> tuple[dict, 
             image.load()
             metadata = _metadata(image)
             rgba = ImageOps.exif_transpose(image).convert("RGBA")
-        # Canonical decoded raster identity includes dimensions and alpha values.
-        raster = hashlib.sha256(struct.pack(">II", *rgba.size))
-        raster.update(rgba.tobytes())
-        visible = _visible(rgba)
-        normalized_size = rgba.size
-        preview = _thumbnail(visible)
-        dhash, detail = _dhash(preview)
-        result = {
-            "sha256": hashlib.sha256(data).hexdigest(),
-            "raster_sha256": raster.hexdigest(),
-            "dhash64": dhash, "dhash_detail_sufficient": detail,
-            "byte_count": len(data), "format": fmt, "mime": FORMATS[fmt],
-            "width": width, "height": height,
-            "normalized_width": normalized_size[0], "normalized_height": normalized_size[1],
-            "metadata": metadata, "preview": _preview_url(preview),
-            "jpeg_residual": _jpeg_preview_residual(preview) if fmt == "JPEG" else None,
-        }
-        return result, preview
+        return fmt, width, height, metadata, rgba
     except Image.DecompressionBombError as exc:
         raise ValueError("Image exceeds safe decode limits.") from exc
     except (UnidentifiedImageError, OSError, SyntaxError, TypeError, KeyError, IndexError, OverflowError, struct.error) as exc:
         raise ValueError("Unsupported, malformed or truncated image.") from exc
+
+
+def inspect_image(data: bytes, declared_mime: str | None = None) -> tuple[dict, Image.Image]:
+    fmt, width, height, metadata, rgba = decode_still_image(data, declared_mime)
+    # Canonical decoded raster identity includes dimensions and alpha values.
+    raster = hashlib.sha256(struct.pack(">II", *rgba.size))
+    raster.update(rgba.tobytes())
+    visible = _visible(rgba)
+    normalized_size = rgba.size
+    preview = _thumbnail(visible)
+    dhash, detail = _dhash(preview)
+    result = {
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "raster_sha256": raster.hexdigest(),
+        "dhash64": dhash, "dhash_detail_sufficient": detail,
+        "byte_count": len(data), "format": fmt, "mime": FORMATS[fmt],
+        "width": width, "height": height,
+        "normalized_width": normalized_size[0], "normalized_height": normalized_size[1],
+        "metadata": metadata, "preview": _preview_url(preview),
+        "jpeg_residual": _jpeg_preview_residual(preview) if fmt == "JPEG" else None,
+    }
+    return result, preview
+
+
+def prepare_ocr_image(data: bytes, declared_mime: str) -> bytes:
+    """Decode and re-encode only a bounded, metadata-free visible raster."""
+    _, _, _, _, rgba = decode_still_image(data, declared_mime)
+    visible = _visible(rgba)
+    visible.thumbnail((2048, 2048), Image.Resampling.LANCZOS)
+    result = _encode(visible, "JPEG", quality=92)
+    if len(result) > MAX_IMAGE_BYTES:
+        raise ValueError("Prepared OCR image exceeds the upload limit.")
+    return result
 
 
 def analyze_media(image: bytes, *, image_mime: str | None = None,

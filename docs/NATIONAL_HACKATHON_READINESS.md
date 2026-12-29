@@ -68,12 +68,19 @@ For optional demo persistence in a separate synthetic-data database, apply `back
 - Ordinary JPEG recompression and changed wording both yield measurable differences; no manipulation, AI generation, provenance authenticity or source-origin verdict is inferred.
 - [Reproducible fixtures, measured results, API and limitations](MEDIA_FORENSICS.md).
 
+### Milestone 7: guided demo and deployment hardening (Phase 6 implemented)
+
+- One provider-free fictional investigation at `/demo`, real engine outputs, stage navigation and JSON report export.
+- General request byte and concurrency bounds, bounded peer-based rate limits, validation redaction and sanitized OCR.
+- Configuration-only health capabilities, sequential smoke/latency script in CI, route-level lazy loading and deployment guide.
+- [Three-minute demonstration, verification and remaining production blockers](PRODUCTION_READINESS.md).
+
 ### Next milestones (not implemented)
 1. Evidence sentence-level semantic entailment: distinguish topic similarity from contradiction, expand to independently labeled realistic EN/HI/MR cases, measure precision/recall and source independence.
 2. Documented evidence provenance beyond provider snippets and conservative grouping, including authorized full-text retrieval.
 3. Persistent monitored narratives and campaign-risk baselines across authorized sources; no unverified attribution to people.
 4. User authentication, per-user case ownership, access controls, retention/deletion and provider cost controls.
 5. Signed multimedia provenance, video/audio support, realistic independent image pair evaluation, isolated decoding and active URL analysis, and end-to-end performance/security testing.
-6. Judge demo: reproducible benchmark, clear 3-minute story, limitations, measurable improvement vs the March baseline.
+6. Validate the guided demo on a deployed browser, collect independent real-world evaluation and measure change against a reproducible March baseline.
 
 Do not describe the project as a verified misinformation oracle, deepfake detector or complete cross-platform intelligence tool until those capabilities have been demonstrated.

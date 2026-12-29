@@ -20,8 +20,10 @@ def _rules() -> tuple[RateLimitRule, ...]:
     return (
         RateLimitRule("POST", "/verify-claim", settings.RATE_LIMIT_VERIFY_PER_WINDOW, "verify"),
         RateLimitRule("POST", "/verify-claim/final", settings.RATE_LIMIT_VERIFY_PER_WINDOW, "verify-final"),
+        RateLimitRule("GET", "/dashboard/monthly-count", settings.RATE_LIMIT_DASHBOARD_PER_WINDOW, "dashboard-monthly"),
         RateLimitRule("GET", "/dashboard/summary", settings.RATE_LIMIT_DASHBOARD_PER_WINDOW, "dashboard-summary"),
         RateLimitRule("GET", "/history/verifications", settings.RATE_LIMIT_HISTORY_PER_WINDOW, "history-verifications"),
+        RateLimitRule("POST", "/analysis/demo-case", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "analysis-demo-case"),
         RateLimitRule("POST", "/analysis/media-forensics", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "analysis-media-forensics"),
         RateLimitRule("POST", "/analysis/risk-alerts", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "analysis-risk-alerts"),
         RateLimitRule("POST", "/analysis/narrative-evolution", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "analysis-narrative-evolution"),
@@ -45,7 +47,7 @@ async def rate_limit_middleware(request: Request, call_next: Callable[[Request],
         return await call_next(request)
 
     request_method = request.method.upper()
-    request_path = request.url.path
+    request_path = request.url.path.rstrip("/") or "/"
 
     matching_rule = next((rule for rule in _rules() if rule.method == request_method and rule.path == request_path), None)
     if not matching_rule:
@@ -53,7 +55,6 @@ async def rate_limit_middleware(request: Request, call_next: Callable[[Request],
 
     requester = client_identifier(
         remote_host=request.client.host if request.client else None,
-        x_forwarded_for=request.headers.get("x-forwarded-for"),
     )
 
     decision = rate_limiter.check(

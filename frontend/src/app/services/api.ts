@@ -583,3 +583,26 @@ export interface MonthlyCountResponse {
 export function getMonthlyVerificationCount(): Promise<MonthlyCountResponse> {
   return requestJson<MonthlyCountResponse>("/dashboard/monthly-count");
 }
+
+export interface DemoCaseReport {
+  version: string;
+  provenance: "synthetic";
+  generated_at: string;
+  case_title: string;
+  claim: string;
+  comparison_mode: "lexical";
+  evidence: EvidenceGraph;
+  narrative: NarrativeEvolution;
+  risk: RiskReport;
+  media: MediaReport;
+  runtime_ms: number;
+  limitations: string[];
+}
+
+export function runDemoCase(): Promise<DemoCaseReport> {
+  return requestJson<DemoCaseReport>("/analysis/demo-case", {
+    method: "POST",
+    body: JSON.stringify({ mode: "synthetic" }),
+    signal: AbortSignal.timeout(30000),
+  });
+}
