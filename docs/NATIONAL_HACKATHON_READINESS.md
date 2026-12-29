@@ -46,12 +46,34 @@ For optional demo persistence in a separate synthetic-data database, apply `back
 - Explicit synthetic demo and JSON export. NewsAPI failure returns no invented articles.
 - [Feature scope and reproducible demo](EVIDENCE_INTELLIGENCE_GRAPH.md).
 
+### Milestone 4: narrative evolution and spread intelligence (Phase 3 implemented)
+
+- Timestamped observation replay and distinct variant fingerprints, with duplicate and conflicting ID handling and unknown timestamp disclosure.
+- Similarity / mutation candidates separate from explicit recorded parent references; sample-only platform and reply counts.
+- Fictional demonstration, authorized JSON import, and bounded Reddit collection with partial/unavailable state; Verify Claim reuses the collected Reddit sample and Claim DNA.
+- [Method, limitations and demonstration](NARRATIVE_EVOLUTION.md).
+
+### Milestone 5: risk alerts and walk-forward replay (Phase 4 implemented)
+
+- Fixed-window declared-coverage validation; missing, partial and conflicting windows cannot establish a rate baseline.
+- Explainable rolling median/MAD surge thresholds, reference-relative wording-cue bursts and conditional rising-count extrapolation (not a truth risk or calibrated prediction).
+- Three explicitly fictional replays, authorized monitoring-window JSON import, per-window audit and full JSON report export at `/risk-alerts`.
+- Walk-forward comparison on issued forecasts: fictional surge MAE 4.00 vs persistence 3.75. Real-world predictive capability is unvalidated; no monitoring scheduler or notifications.
+- [Reproducible demo, rules, API and limitations](RISK_ALERTS.md).
+
+### Milestone 6: media forensics and visual claim DNA (Phase 5 implemented)
+
+- Byte and orientation-normalized raster fingerprints, coarse visual similarity candidates, allowlisted metadata with GPS values withheld, and visual difference maps from supplied reference pairs.
+- Three labeled synthetic image comparison scenarios plus authorized image uploads at `/media-forensics`; bounded request/decode, rate and concurrency controls, metadata-stripped previews, measurements export and map download.
+- Ordinary JPEG recompression and changed wording both yield measurable differences; no manipulation, AI generation, provenance authenticity or source-origin verdict is inferred.
+- [Reproducible fixtures, measured results, API and limitations](MEDIA_FORENSICS.md).
+
 ### Next milestones (not implemented)
 1. Evidence sentence-level semantic entailment: distinguish topic similarity from contradiction, expand to independently labeled realistic EN/HI/MR cases, measure precision/recall and source independence.
 2. Documented evidence provenance beyond provider snippets and conservative grouping, including authorized full-text retrieval.
 3. Persistent monitored narratives and campaign-risk baselines across authorized sources; no unverified attribution to people.
 4. User authentication, per-user case ownership, access controls, retention/deletion and provider cost controls.
-5. Multimedia provenance, isolation of active URL analysis, and end-to-end performance/security testing.
+5. Signed multimedia provenance, video/audio support, realistic independent image pair evaluation, isolated decoding and active URL analysis, and end-to-end performance/security testing.
 6. Judge demo: reproducible benchmark, clear 3-minute story, limitations, measurable improvement vs the March baseline.
 
 Do not describe the project as a verified misinformation oracle, deepfake detector or complete cross-platform intelligence tool until those capabilities have been demonstrated.

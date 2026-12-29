@@ -21,6 +21,18 @@ The lab can compare related narrative candidates in English, Hindi and Marathi u
 
 The `/evidence-graph` workspace maps provider-returned article snippets, exact passage cues, source attribution, possible shared reporting, publication dates, and local Claim DNA variant links. A fictional demo is explicitly labeled and works without an API key. The graph is also available in Verify Claim. See [workflow, API and limitations](docs/EVIDENCE_INTELLIGENCE_GRAPH.md).
 
+## Narrative Evolution (Phase 3)
+
+The `/narrative-evolution` workspace replays timestamped observations, deduplicates platform-scoped records, compares narrative variants, inspects explicit parent references and measures sample-only reply activity. Use its fictional demo, authorized JSON import or bounded Reddit collection. See [method and demo](docs/NARRATIVE_EVOLUTION.md).
+
+## Risk Alerts (Phase 4)
+
+The `/risk-alerts` workspace detects review-worthy activity changes in declared, comparable historical windows, explains baseline and wording-cue rules, conditionally projects the next window and compares its replay error with a persistence baseline. Fictional scenarios include a surge, steady activity and an explicit coverage gap; no background monitoring or calibrated prediction is claimed. See [method, results and API](docs/RISK_ALERTS.md).
+
+## Media Forensics and Visual Claim DNA (Phase 5)
+
+The `/media-forensics` workspace fingerprints original image bytes and normalized rasters, inspects allowlisted EXIF metadata, compares supplied visual references, displays aligned preview differences and JPEG recompression residuals, and exports measurements. Fictional changed-wording, recompressed and exact-duplicate scenarios run without keys. No deepfake, manipulation or source-authenticity verdict is claimed. See [method, measurements and demo](docs/MEDIA_FORENSICS.md).
+
 ## Architecture
 
 - `backend/`: FastAPI API server, services, Supabase integration, tests.
@@ -119,6 +131,9 @@ Frontend URL (default): `http://localhost:5173`
 - `GET /history/verifications`
 - `POST /analysis/claim-dna` (auto, semantic or lexical mode)
 - `POST /analysis/evidence-graph` (live or explicitly synthetic)
+- `POST /analysis/narrative-evolution` (fictional, submitted or Reddit sample)
+- `POST /analysis/risk-alerts` (fictional or authorized submitted monitoring windows)
+- `POST /analysis/media-forensics` (fictional or authorized submitted image comparison)
 - `POST /analysis/domain-security`
 - `POST /analysis/reddit-propagation`
 - `GET /analysis/trending-news`

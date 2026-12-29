@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { motion } from 'motion/react';
 import { Sparkles, ArrowRight, ExternalLink, AlertTriangle, CheckCircle2, Image as ImageIcon, Upload, Facebook, Newspaper, Instagram, ShieldCheck, ShieldAlert, Clock3, Bot, BadgeCheck, ScanSearch, Play, Pause, Square, Loader2, CalendarClock, FileBarChart2, Shield, Globe as GlobeIcon } from 'lucide-react';
 import { lazy, Suspense } from "react";
+import { NarrativeEvolutionPanel } from "../components/NarrativeEvolutionPanel";
 import { ClaimDnaPanel } from "../components/ClaimDnaPanel";
 import { Sidebar } from '../components/Sidebar';
 import { CredibilityGauge } from '../components/CredibilityGauge';
@@ -712,6 +713,7 @@ export function VerifyClaim() {
       setRedditBotData(null);
       try {
         const response = await analyzeRedditPropagation({
+          include_evolution: true,
           query: lastAnalyzedClaim.trim(),
           limit: 10,
           include_comments: true,
@@ -826,6 +828,7 @@ export function VerifyClaim() {
                 </label>
               </div>
 
+              <p className="mt-3 text-xs text-slate-500">Image OCR sends the selected file to the configured external OCR provider. For local-to-server image comparison without external inference, use <Link to="/media-forensics" className="text-blue-600 font-medium">Media Forensics</Link>.</p>
               {analysisError && <div className="mt-4 rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/10 px-4 py-3 text-sm text-[#AD3939]">
                   {analysisError}
                 </div>}
@@ -1464,6 +1467,7 @@ export function VerifyClaim() {
                       </div>
 
                       <ClaimDnaPanel dna={redditData?.claim_dna ?? redditData?.analysis.claim_dna} />
+                      {redditData?.narrative_evolution && <NarrativeEvolutionPanel report={redditData.narrative_evolution} isDarkMode={false}/>}
                       <p className="text-xs text-slate-400">Only recorded replies are linked. Earliest observed is limited to the sample, not the true origin. Reply relationships do not establish endorsement.</p>
                       <SpreadTimelinePanel eyebrow={platformSpreadTimelines.reddit.eyebrow} heading={platformSpreadTimelines.reddit.heading} events={platformSpreadTimelines.reddit.events} />
 
