@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router';
 import { useState, useEffect } from 'react';
-import { LayoutDashboard, Search, History, Settings, Fingerprint, Newspaper, Link2, Dna, Network, Menu, X, Activity, BellRing } from 'lucide-react';
+import { LayoutDashboard, Search, History, Settings, Fingerprint, Newspaper, Link2, Dna, Network, Activity, BellRing, ScanSearch, Menu, X } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
 
 export function Sidebar() {
@@ -26,6 +26,7 @@ export function Sidebar() {
       { icon: Network, label: 'Evidence intelligence', path: '/evidence-graph' },
       { icon: Activity, label: 'Narrative evolution', path: '/narrative-evolution' },
       { icon: BellRing, label: 'Risk alerts & replay', path: '/risk-alerts' },
+      { icon: ScanSearch, label: 'Media forensics', path: '/media-forensics' },
       { icon: Link2, label: t('navUrlInvestigation'), path: '/url-investigation' },
     ] },
   ];

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { motion } from 'motion/react';
 import { Sparkles, ArrowRight, ExternalLink, AlertTriangle, CheckCircle2, Image as ImageIcon, Upload, Facebook, Newspaper, Instagram, ShieldCheck, ShieldAlert, Clock3, Bot, BadgeCheck, ScanSearch, Play, Pause, Square, Loader2, CalendarClock, FileBarChart2, Shield, Globe as GlobeIcon } from 'lucide-react';
 import { lazy, Suspense } from "react";
@@ -828,6 +828,7 @@ export function VerifyClaim() {
                 </label>
               </div>
 
+              <p className="mt-3 text-xs text-slate-500">Image OCR sends the selected file to the configured external OCR provider. For local-to-server image comparison without external inference, use <Link to="/media-forensics" className="text-blue-600 font-medium">Media Forensics</Link>.</p>
               {analysisError && <div className="mt-4 rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/10 px-4 py-3 text-sm text-[#AD3939]">
                   {analysisError}
                 </div>}

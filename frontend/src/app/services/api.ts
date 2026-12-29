@@ -219,6 +219,30 @@ export interface RiskReport {
   limitations: string[];
 }
 
+export type MediaScenario = "edited" | "recompressed" | "identical";
+export interface MediaInput {data: string; mime?: "image/jpeg" | "image/png" | "image/webp";}
+export type MediaRequest = {mode:"synthetic"; scenario:MediaScenario} |
+  {mode:"submitted";image:MediaInput;reference?:MediaInput};
+export interface MediaDifference {
+  width:number; height:number; mean_absolute_rgb_difference:number; changed_pixel_percent:number;
+  changed_pixel_threshold:number; visual_amplification:number; heatmap:string;
+}
+export interface MediaImage {
+  sha256:string; raster_sha256:string; dhash64:string; dhash_detail_sufficient:boolean;
+  byte_count:number; format:string; mime:string; width:number; height:number; normalized_width:number; normalized_height:number;
+  metadata:{exif_present:boolean;orientation:number|null;capture_time_as_written:string|null;capture_time_zone_verified:boolean;
+    gps_tag_present:boolean;icc_profile_present:boolean;software_tag_present:boolean;status:string};
+  preview:string; jpeg_residual:(MediaDifference&{quality:number;method:string})|null;
+}
+export type MediaRelation = "identical_file" | "identical_decoded_raster" | "visual_similarity_candidate" | "no_near_match_signal";
+export interface MediaReport {
+  version:string; provenance:"synthetic"|"submitted"; scenario?:MediaScenario; demo_ground_truth?:string; analyzed_at:string;
+  image:MediaImage; reference:MediaImage|null;
+  comparison:{relation:MediaRelation;dhash_distance:number;dhash_bits:number;candidate_max_distance:number;
+    detail_sufficient:boolean;aspect_compatible:boolean;same_normalized_dimensions:boolean;difference:MediaDifference|null}|null;
+  limits:{max_bytes_per_image:number;max_pixels_per_image:number;preview_max_side:number};limitations:string[];
+}
+
 export interface EarliestObservation { user_id?: string; timestamp?: string; permalink?: string; scope?: string; }
 
 export interface RedditAnalysis {
@@ -474,6 +498,10 @@ export function analyzeDomainSecurity(input: { url?: string; claim_text?: string
     method: "POST",
     body: JSON.stringify(input),
   });
+}
+
+export function analyzeMediaForensics(input: MediaRequest): Promise<MediaReport> {
+  return requestJson<MediaReport>("/analysis/media-forensics", {method:"POST",body:JSON.stringify(input)});
 }
 
 export function analyzeRiskAlerts(input: RiskRequest): Promise<RiskReport> {

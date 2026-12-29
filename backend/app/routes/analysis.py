@@ -1,4 +1,5 @@
 from typing import Any, Literal
+from threading import BoundedSemaphore
 
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field, ConfigDict, model_validator
@@ -16,9 +17,11 @@ from app.services.propagation_analysis import analyze_propagation
 from app.services.reddit_propagation import analyze_reddit_propagation, build_reddit_events
 from app.services.narrative_evolution import build_narrative_evolution, synthetic_narrative_evolution
 
+from app.services.media_forensics import MAX_BASE64_CHARS, analyze_media, decode_base64, synthetic_media
 from app.services.risk_alerts import build_risk_alerts, synthetic_risk_alerts
 
 router = APIRouter(prefix="/analysis", tags=["analysis"])
+_media_slots = BoundedSemaphore(2)
 
 
 def _raise_internal_server_error() -> None:
@@ -108,6 +111,20 @@ class RiskAlertsRequest(BaseModel):
             if total > 200:
                 raise ValueError("At most 200 observations across all windows are supported.")
         return data
+
+
+class MediaEvidenceInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    data: str = Field(min_length=1, max_length=MAX_BASE64_CHARS)
+    mime: Literal["image/jpeg", "image/png", "image/webp"] | None = None
+
+
+class MediaForensicsRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mode: Literal["synthetic", "submitted"] = "submitted"
+    scenario: Literal["edited", "recompressed", "identical"] | None = None
+    image: MediaEvidenceInput | None = None
+    reference: MediaEvidenceInput | None = None
 
 
 class DomainSecurityRequest(BaseModel):
@@ -220,6 +237,28 @@ def risk_alerts(payload: RiskAlertsRequest) -> dict[str, Any]:
                                  windows=[w.model_dump() for w in payload.windows])
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@router.post("/media-forensics")
+def media_forensics(payload: MediaForensicsRequest) -> dict[str, Any]:
+    if not _media_slots.acquire(blocking=False):
+        raise HTTPException(status_code=503, detail="Media analysis is busy. Please retry shortly.")
+    try:
+        if payload.mode == "synthetic":
+            if payload.image is not None or payload.reference is not None:
+                raise ValueError("Fictional mode uses fixed generated examples only.")
+            return synthetic_media(payload.scenario or "edited")
+        if payload.image is None or payload.scenario is not None:
+            raise ValueError("Submit an image, with an optional reference; demo scenarios are separate.")
+        return analyze_media(
+            decode_base64(payload.image.data), image_mime=payload.image.mime,
+            reference=decode_base64(payload.reference.data) if payload.reference else None,
+            reference_mime=payload.reference.mime if payload.reference else None,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    finally:
+        _media_slots.release()
 
 
 @router.post("/propagation")

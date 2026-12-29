@@ -29,6 +29,10 @@ The `/narrative-evolution` workspace replays timestamped observations, deduplica
 
 The `/risk-alerts` workspace detects review-worthy activity changes in declared, comparable historical windows, explains baseline and wording-cue rules, conditionally projects the next window and compares its replay error with a persistence baseline. Fictional scenarios include a surge, steady activity and an explicit coverage gap; no background monitoring or calibrated prediction is claimed. See [method, results and API](docs/RISK_ALERTS.md).
 
+## Media Forensics and Visual Claim DNA (Phase 5)
+
+The `/media-forensics` workspace fingerprints original image bytes and normalized rasters, inspects allowlisted EXIF metadata, compares supplied visual references, displays aligned preview differences and JPEG recompression residuals, and exports measurements. Fictional changed-wording, recompressed and exact-duplicate scenarios run without keys. No deepfake, manipulation or source-authenticity verdict is claimed. See [method, measurements and demo](docs/MEDIA_FORENSICS.md).
+
 ## Architecture
 
 - `backend/`: FastAPI API server, services, Supabase integration, tests.
@@ -129,6 +133,7 @@ Frontend URL (default): `http://localhost:5173`
 - `POST /analysis/evidence-graph` (live or explicitly synthetic)
 - `POST /analysis/narrative-evolution` (fictional, submitted or Reddit sample)
 - `POST /analysis/risk-alerts` (fictional or authorized submitted monitoring windows)
+- `POST /analysis/media-forensics` (fictional or authorized submitted image comparison)
 - `POST /analysis/domain-security`
 - `POST /analysis/reddit-propagation`
 - `GET /analysis/trending-news`

@@ -5,3 +5,4 @@ requests
 supabase
 psycopg[binary]
 networkx
+Pillow>=12.1,<14
