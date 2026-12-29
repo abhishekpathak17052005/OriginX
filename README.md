@@ -33,6 +33,10 @@ The `/risk-alerts` workspace detects review-worthy activity changes in declared,
 
 The `/media-forensics` workspace fingerprints original image bytes and normalized rasters, inspects allowlisted EXIF metadata, compares supplied visual references, displays aligned preview differences and JPEG recompression residuals, and exports measurements. Fictional changed-wording, recompressed and exact-duplicate scenarios run without keys. No deepfake, manipulation or source-authenticity verdict is claimed. See [method, measurements and demo](docs/MEDIA_FORENSICS.md).
 
+## Guided investigation and deployment hardening (Phase 6)
+
+Open `/demo` to run a complete fictional case across evidence, narrative, risk replay and media analysis without third-party APIs, model downloads or database access. Download the report and inspect limitations. See [demo and production readiness](docs/PRODUCTION_READINESS.md) for security controls, repeatable smoke checks, proxy configuration and outstanding production work.
+
 ## Architecture
 
 - `backend/`: FastAPI API server, services, Supabase integration, tests.
@@ -71,7 +75,7 @@ Recommended for local frontend integration:
 Run backend:
 
 ```bash
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --no-proxy-headers
 ```
 
 Backend base URL: `http://127.0.0.1:8000`

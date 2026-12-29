@@ -6,3 +6,26 @@ router = APIRouter()
 @router.get("/health")
 def health_check() -> dict[str, str]:
     return {"status": "OriginX backend running"}
+
+
+@router.get("/health/capabilities")
+def capabilities() -> dict:
+    from app.config import settings
+
+    # Configuration only. No external connections or secrets in this response.
+    def state(value: bool) -> str:
+        return "configured_not_verified" if value else "not_configured"
+
+    return {
+        "status": "running",
+        "demo": "synthetic_key_free",
+        "history_mode": "shared_demo" if settings.SHARED_DEMO_HISTORY else "private",
+        "providers": {
+            "newsapi": state(bool(settings.NEWSAPI_KEY)),
+            "gemini": state(bool(settings.GOOGLE_AI_STUDIO_API_KEY)),
+            "virustotal": state(bool(settings.VIRUSTOTAL_API_KEY)),
+            "openphish": state(bool(settings.OPENPHISH_FEED_URL)),
+            "reddit": state(bool(settings.REDDIT_USER_AGENT)),
+        },
+        "limiter": "per_process" if settings.RATE_LIMIT_ENABLED else "disabled",
+    }

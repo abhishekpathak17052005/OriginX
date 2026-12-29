@@ -158,7 +158,7 @@ def _dependency_groups(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def build_evidence_graph(claim: str, articles: list[dict[str, Any]], *, provenance: str,
                          variants: list[str] | None = None, retrieved_at: str | None = None,
-                         provider_status: str = "available") -> dict[str, Any]:
+                         provider_status: str = "available", comparison: str = "auto") -> dict[str, Any]:
     """Build graph from provider-returned material, not from inferred sources."""
     primary_id = fingerprint(claim)
     nodes = [{"id": primary_id, "kind": "claim", "label": claim, "text": claim}]
@@ -211,7 +211,7 @@ def build_evidence_graph(claim: str, articles: list[dict[str, Any]], *, provenan
             edges.extend({"source": group["id"], "target": aid, "kind": "possible_dependence"} for aid in group["article_ids"])
     dna = None
     if variants:
-        dna = build_claim_dna([{"claim_text": t} for t in [claim, *variants[:MAX_VARIANTS]]])
+        dna = build_claim_dna([{"claim_text": t} for t in [claim, *variants[:MAX_VARIANTS]]], mode=comparison)
         for variant in dna["variants"]:
             if variant["id"] != primary_id:
                 nodes.append({"id": variant["id"], "kind": "variant", "label": variant["text"], "text": variant["text"]})
@@ -254,7 +254,7 @@ def build_evidence_graph(claim: str, articles: list[dict[str, Any]], *, provenan
     }
 
 
-def synthetic_evidence_graph() -> dict[str, Any]:
+def synthetic_evidence_graph(comparison: str = "auto") -> dict[str, Any]:
     """Explicit fictional case with copied reporting, competing cues and missing dates."""
     claim = "Metro service will be suspended for 24 hours tomorrow for maintenance."
     copied = "Transit officials confirmed metro service will be suspended for 24 hours tomorrow for maintenance."
@@ -269,4 +269,4 @@ def synthetic_evidence_graph() -> dict[str, Any]:
         "Metro service will be suspended for 2 hours tomorrow for maintenance.",
         "रखरखाव के लिए कल मेट्रो सेवा 2 घंटे बंद रहेगी।",
         "देखभालीसाठी उद्या मेट्रो सेवा २ तास बंद राहील.",
-    ], provider_status="synthetic")
+    ], provider_status="synthetic", comparison=comparison)

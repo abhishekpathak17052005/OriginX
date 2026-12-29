@@ -36,14 +36,14 @@ def _raise_operation_failed() -> None:
 class VerifyClaimRequest(BaseModel):
     include_evidence_graph: bool = False
     text: str = Field(min_length=1, max_length=5000)
-    language: str | None = None
+    language: str | None = Field(default=None, max_length=32)
 
 
 class FinalVerifyRequest(BaseModel):
     text: str = Field(min_length=1, max_length=5000)
-    language: str | None = None
+    language: str | None = Field(default=None, max_length=32)
     include_propagation: bool = False
-    propagation_query: str | None = None
+    propagation_query: str | None = Field(default=None, max_length=500)
     reddit_limit: int = Field(default=10, ge=1, le=30)
     include_reddit_comments: bool = True
     reddit_comments_per_post: int = Field(default=5, ge=0, le=20)
@@ -162,7 +162,7 @@ def verify_claim(payload: VerifyClaimRequest) -> dict:
                 sources=news_lookup.get("articles", []),
             )
     except TimeoutError as exc:
-        raise HTTPException(status_code=504, detail=str(exc)) from exc
+        raise HTTPException(status_code=504, detail="Operation timeout. Please retry.") from exc
     except RuntimeError as exc:
         _raise_operation_failed()
     except Exception as exc:
@@ -282,7 +282,7 @@ def verify_claim_final(payload: FinalVerifyRequest) -> dict[str, Any]:
 
         return response
     except TimeoutError as exc:
-        raise HTTPException(status_code=504, detail=str(exc)) from exc
+        raise HTTPException(status_code=504, detail="Operation timeout. Please retry.") from exc
     except RuntimeError as exc:
         _raise_operation_failed()
     except Exception as exc:
@@ -296,7 +296,7 @@ def dashboard_summary(limit: int = Query(default=500, ge=1, le=2000)) -> dict[st
     try:
         return get_dashboard_summary(limit=limit)
     except TimeoutError as exc:
-        raise HTTPException(status_code=504, detail=str(exc)) from exc
+        raise HTTPException(status_code=504, detail="Operation timeout. Please retry.") from exc
     except RuntimeError as exc:
         _raise_operation_failed()
     except Exception as exc:
@@ -310,7 +310,7 @@ def dashboard_monthly_count() -> dict[str, Any]:
     try:
         return get_monthly_verification_count()
     except TimeoutError as exc:
-        raise HTTPException(status_code=504, detail=str(exc)) from exc
+        raise HTTPException(status_code=504, detail="Operation timeout. Please retry.") from exc
     except Exception as exc:
         _raise_internal_server_error()
 
@@ -328,7 +328,7 @@ def history_verifications(limit: int = Query(default=200, ge=1, le=1000)) -> dic
             "items": items,
         }
     except TimeoutError as exc:
-        raise HTTPException(status_code=504, detail=str(exc)) from exc
+        raise HTTPException(status_code=504, detail="Operation timeout. Please retry.") from exc
     except RuntimeError as exc:
         _raise_operation_failed()
     except Exception as exc:

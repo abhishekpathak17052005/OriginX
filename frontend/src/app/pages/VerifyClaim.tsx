@@ -646,6 +646,9 @@ export function VerifyClaim() {
     const file = event.target.files?.[0];
     if (!file) return;
     try {
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('Select a still JPEG, PNG or WebP image.');
+      if (file.size === 0 || file.size > 6 * 1024 * 1024) throw new Error('Image must be at most 6 MiB.');
+      if (!window.confirm('Send a metadata-stripped image to the configured external OCR provider, then verify the extracted wording?')) return;
       const imageData = await new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = loadEvent => {
@@ -824,11 +827,11 @@ export function VerifyClaim() {
                 <label className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border px-5 py-3 font-medium transition-all hover:border-[#2563EB] hover:text-[#2563EB] sm:w-auto ${'border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] hover:bg-white'}`}>
                   <Upload className="h-4 w-4" />
                   <span>{t('verifyUploadImage')}</span>
-                  <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+                  <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImageUpload} className="hidden" />
                 </label>
               </div>
 
-              <p className="mt-3 text-xs text-slate-500">Image OCR sends the selected file to the configured external OCR provider. For local-to-server image comparison without external inference, use <Link to="/media-forensics" className="text-blue-600 font-medium">Media Forensics</Link>.</p>
+              <p className="mt-3 text-xs text-slate-500">Image OCR sends a metadata-stripped, resized image to the configured external OCR provider, then verifies the extracted wording. Still JPEG/PNG/WebP, up to 6 MiB. For local-to-server image comparison without external inference, use <Link to="/media-forensics" className="text-blue-600 font-medium">Media Forensics</Link>.</p>
               {analysisError && <div className="mt-4 rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/10 px-4 py-3 text-sm text-[#AD3939]">
                   {analysisError}
                 </div>}

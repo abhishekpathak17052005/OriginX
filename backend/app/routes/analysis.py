@@ -4,6 +4,7 @@ from threading import BoundedSemaphore
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field, ConfigDict, model_validator
 
+from app.services.demo_case import build_demo_case
 from app.services.domain_security import analyze_claim_urls, analyze_domain_risk
 from app.services.image_ocr import extract_text_from_image_bytes
 from app.services.news_verification import fetch_trending_daily_news, search_news_sources
@@ -35,13 +36,13 @@ def _raise_operation_failed() -> None:
 class PropagationEvent(BaseModel):
     user_id: str = Field(min_length=1, max_length=200)
     claim_text: str = Field(min_length=1, max_length=10000)
-    event_id: str | None = None
-    parent_event_id: str | None = None
-    permalink: str | None = None
-    timestamp: str | None = None
-    narrative_key: str | None = None
-    url: str | None = None
-    domain: str | None = None
+    event_id: str | None = Field(default=None, max_length=200)
+    parent_event_id: str | None = Field(default=None, max_length=200)
+    permalink: str | None = Field(default=None, max_length=2000)
+    timestamp: str | None = Field(default=None, max_length=100)
+    narrative_key: str | None = Field(default=None, max_length=500)
+    url: str | None = Field(default=None, max_length=2000)
+    domain: str | None = Field(default=None, max_length=253)
 
 
 class PropagationRequest(BaseModel):
@@ -128,8 +129,8 @@ class MediaForensicsRequest(BaseModel):
 
 
 class DomainSecurityRequest(BaseModel):
-    claim_text: str | None = None
-    url: str | None = None
+    claim_text: str | None = Field(default=None, max_length=5000)
+    url: str | None = Field(default=None, max_length=2000)
 
 
 class RedditPropagationRequest(BaseModel):
@@ -138,13 +139,24 @@ class RedditPropagationRequest(BaseModel):
     limit: int = Field(default=20, ge=1, le=30)
     include_comments: bool = True
     comments_per_post: int = Field(default=20, ge=0, le=20)
-    sort: str = "new"
-    time_filter: str = "week"
+    sort: Literal["relevance", "hot", "top", "new", "comments"] = "new"
+    time_filter: Literal["hour", "day", "week", "month", "year", "all"] = "week"
 
 
 class ImageOcrRequest(BaseModel):
-    image_data: str = Field(min_length=1)
-    content_type: str = Field(min_length=1)
+    image_data: str = Field(min_length=1, max_length=MAX_BASE64_CHARS + 100)
+    content_type: Literal["image/jpeg", "image/png", "image/webp"]
+
+
+class DemoCaseRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mode: Literal["synthetic"]
+
+
+@router.post("/demo-case")
+def demo_case(payload: DemoCaseRequest) -> dict[str, Any]:
+    """Run the fixed demo locally; never contact a live provider."""
+    return build_demo_case()
 
 
 @router.post("/ocr-image")
@@ -155,7 +167,7 @@ def ocr_image(payload: ImageOcrRequest) -> dict[str, str]:
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except RuntimeError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
+        raise HTTPException(status_code=502, detail="Image OCR provider unavailable or returned no text.") from exc
     except Exception as exc:
         _raise_internal_server_error()
 

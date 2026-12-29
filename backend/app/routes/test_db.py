@@ -1,6 +1,6 @@
 from secrets import compare_digest
 
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Header, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from app.config import settings
@@ -11,7 +11,7 @@ router = APIRouter()
 
 
 class ClaimRequest(BaseModel):
-    claim_text: str = Field(min_length=1)
+    claim_text: str = Field(min_length=1, max_length=5000)
 
 
 def _ensure_test_db_access(token: str | None) -> None:
@@ -29,7 +29,7 @@ def db_status(x_originx_admin_token: str | None = Header(default=None)) -> dict[
 
     ok, message = check_supabase_connection()
     if not ok:
-        raise HTTPException(status_code=503, detail=message)
+        raise HTTPException(status_code=503, detail="Database connection unavailable.")
 
     return {"connected": True, "message": message}
 
@@ -41,7 +41,7 @@ def db_insert(payload: ClaimRequest, x_originx_admin_token: str | None = Header(
     try:
         return insert_claim(payload.claim_text)
     except TimeoutError as exc:
-        raise HTTPException(status_code=504, detail=str(exc)) from exc
+        raise HTTPException(status_code=504, detail="Database operation timeout.") from exc
     except RuntimeError as exc:
         raise HTTPException(status_code=500, detail="Database operation failed.") from exc
     except Exception as exc:
@@ -49,13 +49,13 @@ def db_insert(payload: ClaimRequest, x_originx_admin_token: str | None = Header(
 
 
 @router.get("/test-db/history")
-def db_history(claim_text: str, x_originx_admin_token: str | None = Header(default=None)) -> list[dict]:
+def db_history(claim_text: str = Query(min_length=1, max_length=5000), x_originx_admin_token: str | None = Header(default=None)) -> list[dict]:
     _ensure_test_db_access(x_originx_admin_token)
 
     try:
         return get_claim_history(claim_text)
     except TimeoutError as exc:
-        raise HTTPException(status_code=504, detail=str(exc)) from exc
+        raise HTTPException(status_code=504, detail="Database operation timeout.") from exc
     except RuntimeError as exc:
         raise HTTPException(status_code=500, detail="Database operation failed.") from exc
     except Exception as exc:

@@ -1,5 +1,15 @@
+import base64
+import io
+from PIL import Image
+
 from app.config import settings
 from app.services.image_ocr import extract_text_from_image_bytes
+
+
+def _valid_png():
+    output = io.BytesIO()
+    Image.new("RGB", (20, 20), "white").save(output, format="PNG")
+    return output.getvalue()
 
 
 class _FakeResponse:
@@ -40,7 +50,7 @@ def test_extract_text_from_image_bytes_uses_gemini(monkeypatch) -> None:
 
     monkeypatch.setattr("app.services.image_ocr.requests.post", _fake_post)
 
-    extracted = extract_text_from_image_bytes(b"fake-image-bytes", "image/png")
+    extracted = extract_text_from_image_bytes(_valid_png(), "image/png")
 
     assert extracted == "Claim text from image"
 
@@ -84,7 +94,7 @@ def test_extract_text_from_image_bytes_falls_back_from_invalid_model(monkeypatch
 
     monkeypatch.setattr("app.services.image_ocr.requests.post", _fake_post)
 
-    extracted = extract_text_from_image_bytes("ZmFrZS1pbWFnZS1ieXRlcw==", "image/png")
+    extracted = extract_text_from_image_bytes(base64.b64encode(_valid_png()).decode(), "image/png")
 
     assert extracted == "Claim text from image"
     assert any("gemini-3.0-mini" in call for call in calls)
@@ -97,7 +107,7 @@ def test_extract_text_from_image_bytes_rejects_invalid_base64(monkeypatch) -> No
     try:
         extract_text_from_image_bytes("not-valid-base64", "image/png")
     except ValueError as exc:
-        assert "Invalid base64 image payload" in str(exc)
+        assert "Invalid base64 image" in str(exc)
     else:
         raise AssertionError("Expected ValueError for invalid base64")
 
