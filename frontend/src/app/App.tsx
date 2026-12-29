@@ -1,15 +1,17 @@
 import { RouterProvider } from 'react-router';
 import { router } from './routes';
-import { DarkModeProvider } from './components/DarkModeContext';
+import { useEffect } from 'react';
 import { LanguageProvider } from './components/LanguageContext';
 
 function App() {
+  useEffect(() => {
+    document.documentElement.classList.remove('dark');
+    try { localStorage.removeItem('darkMode'); } catch { /* Storage may be disabled. */ }
+  }, []);
   return (
-    <DarkModeProvider>
       <LanguageProvider>
         <RouterProvider router={router} />
       </LanguageProvider>
-    </DarkModeProvider>
   );
 }
 

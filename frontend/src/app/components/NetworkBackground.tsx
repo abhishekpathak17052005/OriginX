@@ -14,9 +14,9 @@ export function NetworkBackground() {
       <svg className="w-full h-full">
         <defs>
           <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#3B82F6" stopOpacity="0" />
-            <stop offset="50%" stopColor="#22D3EE" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
+            <stop offset="0%" stopColor="#2563EB" stopOpacity="0" />
+            <stop offset="50%" stopColor="#3B82F6" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
           </linearGradient>
         </defs>
         
@@ -51,7 +51,7 @@ export function NetworkBackground() {
             cx={`${node.x}%`}
             cy={`${node.y}%`}
             r={node.size}
-            fill="#3B82F6"
+            fill="#2563EB"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ 
               scale: [1, 1.2, 1],

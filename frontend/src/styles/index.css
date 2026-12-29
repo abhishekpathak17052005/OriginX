@@ -1,6 +1,7 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+@import './origin-light.css';
 
 /* AI Network Background Animation */
 @keyframes float {
