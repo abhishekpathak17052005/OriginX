@@ -27,6 +27,7 @@ def _rules() -> tuple[RateLimitRule, ...]:
         RateLimitRule("POST", "/analysis/media-forensics", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "analysis-media-forensics"),
         RateLimitRule("POST", "/analysis/risk-alerts", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "analysis-risk-alerts"),
         RateLimitRule("POST", "/analysis/narrative-evolution", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "analysis-narrative-evolution"),
+        RateLimitRule("POST", "/analysis/evidence-reasoning", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "analysis-evidence-reasoning"),
         RateLimitRule("POST", "/analysis/evidence-graph", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "analysis-evidence-graph"),
         RateLimitRule("POST", "/analysis/claim-dna", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "analysis-claim-dna"),
         RateLimitRule("POST", "/analysis/ocr-image", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "analysis-ocr"),

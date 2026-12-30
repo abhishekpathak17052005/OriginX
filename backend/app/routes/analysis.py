@@ -4,6 +4,8 @@ from threading import BoundedSemaphore
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field, ConfigDict, model_validator
 
+from app.services.evidence_reasoning import reason_passages, synthetic_reasoning
+from app.services.local_nli import score_pairs, NliUnavailable
 from app.services.demo_case import build_demo_case
 from app.services.domain_security import analyze_claim_urls, analyze_domain_risk
 from app.services.image_ocr import extract_text_from_image_bytes
@@ -146,6 +148,34 @@ class RedditPropagationRequest(BaseModel):
 class ImageOcrRequest(BaseModel):
     image_data: str = Field(min_length=1, max_length=MAX_BASE64_CHARS + 100)
     content_type: Literal["image/jpeg", "image/png", "image/webp"]
+
+
+class EvidenceReasoningRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mode: Literal["synthetic", "submitted"] = "submitted"
+    language: Literal["en", "hi", "mr"] | None = None
+    claim: str = Field(default="", max_length=2000)
+    passages: list[str] = Field(default_factory=list, max_length=12)
+    comparison: Literal["rules", "rules_and_nli"] = "rules"
+
+
+@router.post("/evidence-reasoning")
+def evidence_reasoning(payload: EvidenceReasoningRequest) -> dict[str, Any]:
+    if payload.mode == "synthetic":
+        if payload.claim or payload.passages or payload.comparison != "rules":
+            raise HTTPException(status_code=422, detail="Fictional mode uses fixed, rules-only fixtures.")
+        return synthetic_reasoning(payload.language or "en")
+    claim = payload.claim.strip()
+    if payload.language is not None or not claim or not payload.passages or any(not p.strip() or len(p) > 2000 for p in payload.passages):
+        raise HTTPException(status_code=422, detail="Provide a claim and 1–12 non-empty passages of at most 2,000 characters each.")
+    passages = [p.strip() for p in payload.passages]
+    result = {**reason_passages(claim, passages), "provenance": "submitted", "nli": None}
+    if payload.comparison == "rules_and_nli":
+        try:
+            result["nli"] = score_pairs(claim, passages)
+        except NliUnavailable as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return result
 
 
 class DemoCaseRequest(BaseModel):

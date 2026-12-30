@@ -11,6 +11,7 @@ def health_check() -> dict[str, str]:
 @router.get("/health/capabilities")
 def capabilities() -> dict:
     from app.config import settings
+    from app.services.local_nli import model_configured
 
     # Configuration only. No external connections or secrets in this response.
     def state(value: bool) -> str:
@@ -27,5 +28,6 @@ def capabilities() -> dict:
             "openphish": state(bool(settings.OPENPHISH_FEED_URL)),
             "reddit": state(bool(settings.REDDIT_USER_AGENT)),
         },
+        "local_nli": state(model_configured()),
         "limiter": "per_process" if settings.RATE_LIMIT_ENABLED else "disabled",
     }

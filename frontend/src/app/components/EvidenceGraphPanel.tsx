@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import cytoscape, { type Core } from 'cytoscape';
 import { ArrowDownToLine, ExternalLink, Network, Minus, Plus, Maximize2, Clock3, Link2 } from 'lucide-react';
+import { ReasoningResult } from './ReasoningResult';
 import type { EvidenceGraph, EvidenceNode, EvidenceSignal } from '../services/api';
 const SIGNALS: Record<EvidenceSignal, {
   label: string;
@@ -262,6 +263,15 @@ export function EvidenceGraphPanel({
       </div>
       <p className={`text-xs ${muted}`}>{graph.review.groups_with_both > 0 ? `${graph.review.groups_with_both} group(s) contain both cues. ` : ''}Counting groups limits repeated reporting; it does not prove independent corroboration.</p>
     </div>
+    {graph.reasoning && <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-4 space-y-2">
+      <h3 className="font-medium text-sm">Statement-level reasoning · separate from keyword cues</h3>
+      <div className="grid sm:grid-cols-3 gap-2">
+        <div className="rounded-lg border bg-white p-3"><p className="text-xs text-slate-500">Groups with support candidates</p><p className="text-2xl font-semibold text-emerald-700">{graph.reasoning.groups_with_support_candidates}</p></div>
+        <div className="rounded-lg border bg-white p-3"><p className="text-xs text-slate-500">Groups with contradiction candidates</p><p className="text-2xl font-semibold text-rose-700">{graph.reasoning.groups_with_contradiction_candidates}</p></div>
+        <div className="rounded-lg border bg-white p-3"><p className="text-xs text-slate-500">Unresolved passages</p><p className="text-2xl font-semibold">{graph.reasoning.passage_counts.insufficient}</p></div>
+      </div>
+      <p className="text-xs text-slate-600">{graph.reasoning.passages_returned}/{graph.reasoning.passages_total} passages returned · {graph.reasoning.groups_with_both} group(s) have both candidate directions. Inspect the exact passages. No evidence verdict or verified source independence.</p>
+    </div>}
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" aria-pressed={filter === 'all'} onClick={() => {
         setFilter('all');
@@ -318,6 +328,7 @@ export function EvidenceGraphPanel({
                 {p.challenge_cues.length > 0 && <p className="text-xs text-rose-600">Challenge words: {p.challenge_cues.join(', ')}</p>}
                 {p.mutation_signals.length > 0 && <p className="text-xs text-amber-600">Review: {p.mutation_signals.map(readable).join(', ')}</p>}
                 {!p.eligible && <p className={`text-xs ${muted}`}>Insufficient claim-term overlap for a directional cue.</p>}
+                {p.reasoning && <div className="border-t border-slate-200 pt-2"><ReasoningResult result={p.reasoning}/></div>}
               </div>)}
               {!current.passages?.length && <p className={`text-xs ${muted}`}>No passages available.</p>}
               {(current.passages?.length || 0) > 3 && <button className="text-cyan-500 text-xs" type="button" onClick={() => setShowPassages(!showPassages)}>{showPassages ? 'Show fewer' : 'Show all returned passages'}</button>}

@@ -36,10 +36,40 @@ export interface VerifyClaimResponse {
   warning?: string;
 }
 
+export type ReasoningLabel = "support_candidate" | "contradiction_candidate" | "insufficient";
+export interface ReasoningQuantity {
+  surface: string; value: string; unit: string; canonical_value: string; dimension: string; frame: string;
+}
+export interface ReasoningResult {
+  label: ReasoningLabel; rule: string; explanation: string; reporting: string;
+  quantity_comparison: { claim: ReasoningQuantity; passage: ReasoningQuantity; equal: boolean } | null;
+}
+export interface ReasoningSummary {
+  version: string; method: string; passage_counts: Record<ReasoningLabel, number>;
+  passages_returned: number; passages_total: number;
+  groups_with_support_candidates: number; groups_with_contradiction_candidates: number; groups_with_both: number;
+  limitations: string[];
+}
+export interface ReasoningReport {
+  version: string; method: string; claim: string; provenance: "synthetic" | "submitted";
+  rows: (ReasoningResult & { text: string })[]; counts: Record<ReasoningLabel, number>; limitations: string[];
+  nli: { status: string; model: string; revision: string; limitations: string; rows: {
+    status: string; prediction: "entailment" | "contradiction" | "neutral" | null;
+    scores: Record<"entailment" | "contradiction" | "neutral", number> | null;
+  }[] } | null;
+}
+export function analyzeEvidenceReasoning(input: {
+  mode: "synthetic" | "submitted"; language?: "en" | "hi" | "mr";
+  claim?: string; passages?: string[]; comparison?: "rules" | "rules_and_nli";
+}): Promise<ReasoningReport> {
+  return requestJson<ReasoningReport>("/analysis/evidence-reasoning", {
+    method: "POST", body: JSON.stringify(input), signal: AbortSignal.timeout(90000),
+  });
+}
 export type EvidenceSignal = "support_cue" | "challenge_cue" | "mixed_cues" | "related" | "unmatched";
 export interface EvidencePassage {
   field: "title" | "description"; text: string; lexical_recall: number; shared_terms: string[];
-  support_cues: string[]; challenge_cues: string[]; mutation_signals: string[]; eligible: boolean;
+  support_cues: string[]; challenge_cues: string[]; mutation_signals: string[]; eligible: boolean; reasoning?: ReasoningResult;
 }
 export interface EvidenceNode {
   id: string; kind: "claim" | "variant" | "article" | "source" | "group"; label: string;
@@ -57,7 +87,7 @@ export interface EvidenceGraph {
   provider_status: "available" | "unavailable" | "synthetic"; retrieved_at: string | null; generated_at: string;
   nodes: EvidenceNode[]; edges: EvidenceEdge[];
   groups: Array<{id: string; article_ids: string[]; status: "possible_shared_provenance" | "independence_not_verified"; links: Array<{a: string; b: string; reasons: string[]}>}>;
-  timeline: string[]; claim_dna: ClaimDna | null;
+  timeline: string[]; claim_dna: ClaimDna | null; reasoning?: ReasoningSummary;
   review: {state: "provider_unavailable" | "conflicting_cues" | "one_sided_cues" | "no_directional_cues"; groups_with_support_cues: number; groups_with_challenge_cues: number; groups_with_both: number};
   coverage: {input_records: number; records_examined: number; unique_articles: number; duplicate_observations: number; reported_publishers: number; possible_dependence_groups: number; dated_articles: number; citable_articles: number; signals: Record<EvidenceSignal, number>};
   limitations: string[];
