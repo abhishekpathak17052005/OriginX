@@ -4,6 +4,8 @@ from threading import BoundedSemaphore
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field, ConfigDict, model_validator
 
+from app.services.approved_evidence import configured_sources, retrieve_document, AcquisitionError
+from app.services.source_provenance import build_provenance, synthetic_provenance
 from app.services.evidence_reasoning import reason_passages, synthetic_reasoning
 from app.services.local_nli import score_pairs, NliUnavailable
 from app.services.demo_case import build_demo_case
@@ -148,6 +150,74 @@ class RedditPropagationRequest(BaseModel):
 class ImageOcrRequest(BaseModel):
     image_data: str = Field(min_length=1, max_length=MAX_BASE64_CHARS + 100)
     content_type: Literal["image/jpeg", "image/png", "image/webp"]
+
+
+class ProvenanceDocument(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    url: str | None = Field(default=None, max_length=2000)
+    title: str = Field(default="", max_length=300)
+    publisher: str = Field(default="", max_length=150)
+    author: str | None = Field(default=None, max_length=150)
+    published_at: str | None = Field(default=None, max_length=100)
+    modified_at: str | None = Field(default=None, max_length=100)
+    role: Literal["primary", "secondary", "unknown"] = "unknown"
+    body: str = Field(min_length=1, max_length=25000)
+    links: list[str] = Field(default_factory=list, max_length=20)
+
+
+class ProvenanceRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mode: Literal["synthetic", "submitted", "approved_fetch"] = "submitted"
+    claim: str = Field(default="", max_length=2000)
+    documents: list[ProvenanceDocument] = Field(default_factory=list, max_length=12)
+    source_ids: list[str] = Field(default_factory=list, max_length=3)
+    authorized: bool = False
+
+
+@router.get("/provenance-sources")
+def provenance_sources() -> dict:
+    try:
+        sources = configured_sources()
+    except AcquisitionError:
+        return {"status": "configuration_invalid", "sources": []}
+    return {"status": "configured_not_verified" if sources else "not_configured",
+            "sources": [{"id": key, "url": url} for key, url in sources.items()]}
+
+
+@router.post("/source-provenance")
+def source_provenance(payload: ProvenanceRequest) -> dict:
+    if payload.mode == "synthetic":
+        if payload.claim or payload.documents or payload.source_ids or payload.authorized:
+            raise HTTPException(status_code=422, detail="Fictional mode uses fixed source records only.")
+        return synthetic_provenance()
+    if not payload.authorized or not payload.claim.strip():
+        raise HTTPException(status_code=422, detail="Supply a claim and acknowledge authorization to analyze these documents.")
+    if payload.mode == "submitted":
+        if not payload.documents or payload.source_ids or any(not d.body.strip() or any(len(link) > 2000 for link in d.links) for d in payload.documents):
+            raise HTTPException(status_code=422, detail="Supply 1–12 nonblank documents with bounded references; no source IDs.")
+        try:
+            return build_provenance(payload.claim, [d.model_dump() for d in payload.documents], mode="submitted")
+        except ValueError:
+            raise HTTPException(status_code=422, detail="Documents contain invalid text or metadata.") from None
+    if payload.documents or not payload.source_ids or len(set(payload.source_ids)) != len(payload.source_ids) or any(len(key) > 48 for key in payload.source_ids):
+        raise HTTPException(status_code=422, detail="Choose 1–3 distinct approved source IDs; no submitted documents.")
+    try:
+        sources = configured_sources()
+    except AcquisitionError:
+        raise HTTPException(status_code=503, detail="Approved evidence configuration is unavailable.") from None
+    if not sources:
+        raise HTTPException(status_code=503, detail="No approved evidence sources configured.")
+    if any(key not in sources for key in payload.source_ids):
+        raise HTTPException(status_code=422, detail="One or more source IDs are not approved.")
+    documents, failures = [], []
+    for key in payload.source_ids:
+        try:
+            documents.append(retrieve_document(sources[key]))
+        except AcquisitionError as exc:
+            failures.append({"source_id": key, "reason": str(exc)})
+    result = build_provenance(payload.claim, documents, mode="approved_fetch", failures=failures)
+    result["acquisition_status"] = "partial" if documents and failures else "unavailable" if failures else "completed"
+    return result
 
 
 class EvidenceReasoningRequest(BaseModel):

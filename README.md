@@ -35,11 +35,15 @@ The `/media-forensics` workspace fingerprints original image bytes and normalize
 
 ## Guided investigation and deployment hardening (Phase 6)
 
-Open `/demo` to run a complete fictional case across evidence, narrative, risk replay and media analysis without third-party APIs, model downloads or database access. Download the report and inspect limitations. See [demo and production readiness](docs/PRODUCTION_READINESS.md) for security controls, repeatable smoke checks, proxy configuration and outstanding production work.
+Open `/demo` to run a complete fictional case across evidence, narrative, risk replay, media analysis and source provenance without third-party APIs, model downloads or database access. Download the report and inspect limitations. See [demo and production readiness](docs/PRODUCTION_READINESS.md) for security controls, repeatable smoke checks, proxy configuration and outstanding production work.
 
 ## Evidence reasoning (Phase 7)
 
 Open `/evidence-reasoning` to compare English, Hindi and Marathi notices or your own passages using exact-frame measurement and negation rules. Review support/contradiction candidates and explicit abstentions, independently of keyword cues and credibility scores. The same results are attached to graph passages. An optional local NLI adapter requires separately provisioned weights. See [method, evaluation, and setup](docs/EVIDENCE_REASONING.md).
+
+## Source provenance and document evidence (Phase 8)
+
+Open `/source-provenance` to compare bounded document snapshots, SHA-256 fingerprints, exact passage offsets, explicit reference trails, possible shared-source groups, and date uncertainty. Use the fictional demo or authorized pasted text; optional retrieval is disabled unless an operator configures exact approved public HTTPS URLs. Provider snippets retain separate displayed-text fingerprints. The public-source excerpt challenge exposes rule limitations (8/17 intended labels matched, 3/17 directional outputs). See [methods, evaluation, retrieval constraints and demo](docs/SOURCE_PROVENANCE.md).
 
 ## Architecture
 

@@ -12,6 +12,11 @@ def health_check() -> dict[str, str]:
 def capabilities() -> dict:
     from app.config import settings
     from app.services.local_nli import model_configured
+    from app.services.approved_evidence import configured_sources, AcquisitionError
+    try:
+        approved = "configured_not_verified" if configured_sources() else "not_configured"
+    except AcquisitionError:
+        approved = "configuration_invalid"
 
     # Configuration only. No external connections or secrets in this response.
     def state(value: bool) -> str:
@@ -28,6 +33,7 @@ def capabilities() -> dict:
             "openphish": state(bool(settings.OPENPHISH_FEED_URL)),
             "reddit": state(bool(settings.REDDIT_USER_AGENT)),
         },
+        "approved_evidence": approved,
         "local_nli": state(model_configured()),
         "limiter": "per_process" if settings.RATE_LIMIT_ENABLED else "disabled",
     }

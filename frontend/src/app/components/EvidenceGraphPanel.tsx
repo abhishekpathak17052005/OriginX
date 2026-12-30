@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import cytoscape, { type Core } from 'cytoscape';
 import { ArrowDownToLine, ExternalLink, Network, Minus, Plus, Maximize2, Clock3, Link2 } from 'lucide-react';
@@ -240,7 +241,7 @@ export function EvidenceGraphPanel({
   };
   return <section className={`rounded-2xl border p-5 space-y-5 ${panel}`}>
     <div className="flex flex-wrap items-start justify-between gap-3">
-      <div><div className="flex gap-2 items-center"><Network className="w-5 h-5 text-cyan-500" /><h2 className="text-xl font-semibold">Evidence Intelligence Graph</h2></div><p className={`text-sm mt-1 ${muted}`}>Inspect cited snippets, narrative links and possible shared reporting.</p></div>
+      <div><div className="flex gap-2 items-center"><Network className="w-5 h-5 text-cyan-500" /><h2 className="text-xl font-semibold">Evidence Intelligence Graph</h2></div><p className={`text-sm mt-1 ${muted}`}>Inspect cited snippets, narrative links and possible shared reporting. <Link className="text-blue-700 underline" to="/source-provenance">Open source provenance</Link></p></div>
       <button type="button" onClick={exportGraph} className="flex gap-2 items-center border border-cyan-500/30 rounded-lg px-3 py-2 text-sm text-cyan-500"><ArrowDownToLine className="w-4 h-4" /> Export JSON</button>
     </div>
     <div role="status" className={`rounded-lg px-4 py-3 border text-sm ${synthetic || graph.provider_status === 'unavailable' ? 'border-amber-500/25 bg-amber-500/10 text-amber-600' : 'border-cyan-500/25 bg-cyan-500/5 text-cyan-600'}`}>
@@ -317,7 +318,7 @@ export function EvidenceGraphPanel({
           {current.kind === 'article' && <>
             {current.signal && <SignalPill signal={current.signal} />}
             <p className={`text-xs ${muted}`}>{current.publisher} · {dateLabel(current)}</p>
-            <p className="text-sm">{current.description || 'Description not supplied by provider.'}</p>{current.text_truncated && <p className="text-xs text-amber-600">Snippet or title shortened at the graph's text limit.</p>}
+            <p className="text-sm">{current.description || 'Description not supplied by provider.'}</p>{current.text_truncated && <p className="text-xs text-amber-600">Snippet or title shortened at the graph's text limit.</p>}{current.source_snapshot && <details className="text-xs text-slate-500"><summary>Displayed snippet fingerprint</summary><p className="break-all font-mono mt-1">{current.source_snapshot.sha256}</p><p>SHA-256 of displayed title and snippet only; not a fetched article or proof of authenticity.</p></details>}
             {current.url && !synthetic ? <a href={current.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-cyan-500 text-sm break-all"><ExternalLink className="w-4 h-4 shrink-0" />Open provider-reported citation</a> : <p className={`text-xs ${muted}`}>{synthetic ? 'Fictional source — no citation link.' : 'No usable citation URL supplied.'}</p>}
             {(current.duplicate_observations || 0) > 1 && <p className="text-xs text-amber-600">{current.duplicate_observations} identical observations collapsed into this article.</p>}
             <div className="border-t border-slate-500/20 pt-3 space-y-2"><h4 className="font-medium text-sm">Passage-level cues</h4>

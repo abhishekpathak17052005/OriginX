@@ -6,7 +6,8 @@
 2. Inspect Evidence: compare support/challenge passage cues and shared-provenance groups instead of treating copied stories as independent evidence.
 3. Open Narrative: inspect the changed duration (2 to 24 hours) and recorded parent references separately from similarity links. Do not call the earliest observation the true origin.
 4. Open Risk replay: move from watch to review-now windows. The conditional forecast's fictional MAE is 4.00 versus 3.75 for persistence — it does not outperform the baseline.
-5. Open Media: compare the generated notices and difference map. Export the fictional report. These datasets share a scenario, not a proven chain of custody.
+5. Open Media: compare the generated notices and difference map.
+6. Open Source trail (Phase 8): inspect the fictional notice, matching reprint, altered-duration story, unresolved date and exact passage offsets. Export the fictional report. These five datasets share a scenario, not a proven chain of custody.
 
 ## Reproducible checks
 

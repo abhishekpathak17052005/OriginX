@@ -35,6 +35,10 @@ def main():
             assert data["risk"]["backtest"]["projection_mae"] == 4
             assert data["risk"]["backtest"]["persistence_mae"] == 3.75
             assert data["media"]["comparison"]["relation"] == "visual_similarity_candidate"
+            assert data["source_trail"]["mode"] == "synthetic"
+            assert data["source_trail"]["coverage"]["documents"] == 4
+            assert len(data["source_trail"]["reference_edges"]) == 2
+            assert len(data["source_trail"]["earliest_candidates"]) == 2
     p95 = sorted(times)[math.ceil(len(times) * .95) - 1]
     print(f"PASS: {len(times)} sequential in-process demo HTTP requests")
     print(f"Median {median(times):.1f} ms; nearest-rank p95 {p95:.1f} ms; largest response {max(sizes):,} bytes")

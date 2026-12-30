@@ -22,6 +22,7 @@ jobs:
       - run: python -m pip install -r requirements.txt -r requirements-dev.txt
       - run: python -m pytest -q
       - run: python scripts/benchmark_evidence_reasoning.py --check
+      - run: python scripts/benchmark_public_sources.py
       - run: python scripts/verify_demo.py --iterations 3
   frontend:
     runs-on: ubuntu-latest

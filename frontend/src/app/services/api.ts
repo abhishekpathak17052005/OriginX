@@ -66,6 +66,37 @@ export function analyzeEvidenceReasoning(input: {
     method: "POST", body: JSON.stringify(input), signal: AbortSignal.timeout(90000),
   });
 }
+export type ProvenanceMode = "synthetic" | "submitted" | "approved_fetch";
+export interface ProvenanceInput {
+  url?: string; title: string; publisher: string; author?: string; published_at?: string; modified_at?: string;
+  role: "primary" | "secondary" | "unknown"; body: string; links: string[];
+}
+export interface ProvenanceDocument {
+  id: string; url: string | null; title: string; publisher: string | null; author: string | null;
+  declared_role: string; publication: {raw: string | null; precision: "unknown" | "date" | "timestamp"; start: string | null; end: string | null};
+  modified_at_raw: string | null; declared_canonical: string | null; acquisition: string; extraction: string;
+  retrieved_at: string | null; raw_sha256: string | null; raw_bytes: number | null;
+  body_sha256: string; normalized_body_sha256: string; body_characters: number;
+  passages: {start: number; end: number; passage_end: number; excerpt: string; excerpt_sha256: string; complete_passage: boolean; shared_terms: number; reasoning: ReasoningResult}[];
+  passages_total: number;
+}
+export interface ProvenanceReport {
+  version: string; mode: ProvenanceMode; claim: string; acquisition_status?: string;
+  documents: ProvenanceDocument[];
+  reference_edges: {source: string; target: string; basis: string}[];
+  unresolved_references: {source: string; url: string | null; reason: string; basis: string}[];
+  dependency_edges: {a: string; b: string; reasons: string[]; shingle_jaccard: number | null}[];
+  groups: {id: string; members: string[]; status: string}[];
+  earliest_candidates: string[]; primary_review_leads: string[]; failures: {source_id: string; reason: string}[];
+  coverage: {documents: number; duplicate_observations: number; dated_documents: number; unknown_dates: number; possible_groups: number; passages_returned: number; passages_total: number; support_candidates: number; contradiction_candidates: number; insufficient_passages: number};
+  limitations: string[];
+}
+export function analyzeSourceProvenance(input: {mode: ProvenanceMode; claim?: string; documents?: ProvenanceInput[]; source_ids?: string[]; authorized?: boolean}): Promise<ProvenanceReport> {
+  return requestJson<ProvenanceReport>("/analysis/source-provenance", {method: "POST", body: JSON.stringify(input), signal: AbortSignal.timeout(90000)});
+}
+export function getApprovedProvenanceSources(): Promise<{status: string; sources: {id: string; url: string}[]}> {
+  return requestJson("/analysis/provenance-sources", {signal: AbortSignal.timeout(15000)});
+}
 export type EvidenceSignal = "support_cue" | "challenge_cue" | "mixed_cues" | "related" | "unmatched";
 export interface EvidencePassage {
   field: "title" | "description"; text: string; lexical_recall: number; shared_terms: string[];
@@ -74,6 +105,7 @@ export interface EvidencePassage {
 export interface EvidenceNode {
   id: string; kind: "claim" | "variant" | "article" | "source" | "group"; label: string;
   text?: string; title?: string; description?: string; url?: string | null; domain?: string | null;
+  source_snapshot?: {kind: "displayed_snippet"; sha256: string};
   text_truncated?: boolean; publisher?: string; reported_publisher?: string; source_id?: string; duplicate_observations?: number;
   published_at?: string | null; date_precision?: "date" | "timestamp" | null; date_raw?: string | null;
   signal?: EvidenceSignal; passages?: EvidencePassage[]; passages_total?: number; relevance?: number; group_id?: string;
@@ -625,6 +657,7 @@ export interface DemoCaseReport {
   narrative: NarrativeEvolution;
   risk: RiskReport;
   media: MediaReport;
+  source_trail?: ProvenanceReport;
   runtime_ms: number;
   limitations: string[];
 }

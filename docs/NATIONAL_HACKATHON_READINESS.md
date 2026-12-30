@@ -82,11 +82,18 @@ For optional demo persistence in a separate synthetic-data database, apply `back
 - Optional local NLI adapter with explicit unavailable state; real weights, independent evaluation, paraphrase/cross-language model quality, and model performance are still unverified.
 - [Rule contract, fixture results, setup and limitations](EVIDENCE_REASONING.md).
 
+### Milestone 9: source provenance and document evidence (Phase 8 implemented)
+
+- Bounded authorized document analysis or operator-approved exact HTTPS retrieval at `/source-provenance`; no arbitrary URL fetching or automatic traversal.
+- Separate byte/text fingerprints, passage offsets, possible shared-source groups, revision ambiguity, explicit references, primary review leads and publication-time intervals. Snippet hashes remain labeled as snippets.
+- Five-source public-excerpt challenge with 17 developer-labeled claim variants: 8/17 label matches, only 3 directional predictions, 9 relevant cases abstained. No independent accuracy validation or live retrieval test.
+- Integrated fifth stage in the fictional guided demo; [scope, method and measured limitations](SOURCE_PROVENANCE.md).
+
 ### Next milestones (not implemented)
-1. Independent real-data evaluation of evidence relations; provision and evaluate a multilingual NLI model rather than claiming tested semantic accuracy.
-2. Documented evidence provenance beyond provider snippets and conservative grouping, including authorized full-text retrieval.
+1. User authentication, per-user case ownership, access controls, retention/deletion and provider cost controls.
+2. Provision and independently evaluate multilingual NLI and evidence relations; improve coverage before making accuracy claims.
 3. Persistent monitored narratives and campaign-risk baselines across authorized sources; no unverified attribution to people.
-4. User authentication, per-user case ownership, access controls, retention/deletion and provider cost controls.
+4. Validate live approved retrieval with deployment egress controls and authorized sources.
 5. Signed multimedia provenance, video/audio support, realistic independent image pair evaluation, isolated decoding and active URL analysis, and end-to-end performance/security testing.
 6. Validate the guided demo on a deployed browser, collect independent real-world evaluation and measure change against a reproducible March baseline.
 

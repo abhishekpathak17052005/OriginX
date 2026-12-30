@@ -1,0 +1,144 @@
+{
+  "scope": "Public-source excerpts, developer-authored claim variants and semantic direction labels, not independent misinformation labels. Offline rules only; source pages and context were reviewed, not live retrieved by OriginX.",
+  "sources": [
+    {
+      "id": "mars",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-mars/",
+      "excerpt": "a day on Mars is 24.6 hours.",
+      "context": "Mars day length."
+    },
+    {
+      "id": "moon-distance",
+      "publisher": "NASA",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "excerpt": "The Moon is an average of 238,855 miles (384,400 kilometers) away.",
+      "context": "Mean Earth–Moon distance."
+    },
+    {
+      "id": "crater-lake",
+      "publisher": "USGS",
+      "url": "https://www.usgs.gov/publications/geologic-field-trip-guide-mount-mazama-and-crater-lake-caldera-oregon",
+      "excerpt": "Having a maximum depth of 594 meters (m), Crater Lake is the deepest lake in the United States.",
+      "context": "Crater Lake depth."
+    },
+    {
+      "id": "moon-orbit",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/moon/",
+      "excerpt": "The Moon completes an orbit of the Earth every 27.3 days (approximately 655 hours).",
+      "context": "Lunar orbital period."
+    },
+    {
+      "id": "jupiter-day",
+      "publisher": "NASA",
+      "url": "https://science.nasa.gov/missions/galileo/sixty-five-amazing-galileo-facts/",
+      "excerpt": "A day on Jupiter is only 9 hours and 48 minutes long.",
+      "context": "Jupiter day length as reported on this page."
+    }
+  ],
+  "cases": [
+    {
+      "id": "mars-1",
+      "source_id": "mars",
+      "claim": "A day on Mars is 24.6 hours.",
+      "expected": "support_candidate"
+    },
+    {
+      "id": "mars-2",
+      "source_id": "mars",
+      "claim": "A day on Mars is 48 hours.",
+      "expected": "contradiction_candidate"
+    },
+    {
+      "id": "mars-3",
+      "source_id": "mars",
+      "claim": "A day on Mars is 1476 minutes.",
+      "expected": "support_candidate"
+    },
+    {
+      "id": "mars-4",
+      "source_id": "mars",
+      "claim": "A Martian day lasts 24.6 hours.",
+      "expected": "support_candidate"
+    },
+    {
+      "id": "mars-5",
+      "source_id": "mars",
+      "claim": "A day on Venus is 24.6 hours.",
+      "expected": "insufficient"
+    },
+    {
+      "id": "moon-distance-1",
+      "source_id": "moon-distance",
+      "claim": "The Moon is an average of 384,400 kilometers away.",
+      "expected": "support_candidate"
+    },
+    {
+      "id": "moon-distance-2",
+      "source_id": "moon-distance",
+      "claim": "The Moon is an average of 100 kilometers away.",
+      "expected": "contradiction_candidate"
+    },
+    {
+      "id": "moon-distance-3",
+      "source_id": "moon-distance",
+      "claim": "The Moon is three billion years old.",
+      "expected": "insufficient"
+    },
+    {
+      "id": "crater-lake-1",
+      "source_id": "crater-lake",
+      "claim": "Crater Lake has a maximum depth of 594 meters.",
+      "expected": "support_candidate"
+    },
+    {
+      "id": "crater-lake-2",
+      "source_id": "crater-lake",
+      "claim": "Crater Lake has a maximum depth of 200 meters.",
+      "expected": "contradiction_candidate"
+    },
+    {
+      "id": "crater-lake-3",
+      "source_id": "crater-lake",
+      "claim": "Crater Lake is the oldest lake in the United States.",
+      "expected": "insufficient"
+    },
+    {
+      "id": "moon-orbit-1",
+      "source_id": "moon-orbit",
+      "claim": "The Moon completes an orbit of the Earth every 27.3 days.",
+      "expected": "support_candidate"
+    },
+    {
+      "id": "moon-orbit-2",
+      "source_id": "moon-orbit",
+      "claim": "The Moon completes an orbit of the Earth every 12 days.",
+      "expected": "contradiction_candidate"
+    },
+    {
+      "id": "moon-orbit-3",
+      "source_id": "moon-orbit",
+      "claim": "The Earth completes an orbit of the Sun every 365 days.",
+      "expected": "insufficient"
+    },
+    {
+      "id": "jupiter-day-1",
+      "source_id": "jupiter-day",
+      "claim": "A day on Jupiter is only 9 hours and 48 minutes long.",
+      "expected": "support_candidate"
+    },
+    {
+      "id": "jupiter-day-2",
+      "source_id": "jupiter-day",
+      "claim": "A day on Jupiter is 24 hours long.",
+      "expected": "contradiction_candidate"
+    },
+    {
+      "id": "jupiter-day-3",
+      "source_id": "jupiter-day",
+      "claim": "Jupiter has 48 moons.",
+      "expected": "insufficient"
+    }
+  ]
+}
