@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from app.services.evidence_reasoning import reason_pair, LABELS, LIMITATIONS as REASONING_LIMITATIONS
 from app.services.claim_dna import build_claim_dna, fingerprint, normalize, tokens, compare_claims
 
 MAX_ARTICLES = 30
@@ -81,7 +82,7 @@ def _cues(passage: str, words: tuple[str, ...]) -> list[str]:
     return [word for word in words if re.search(r"(?<!\w)" + re.escape(word) + r"(?!\w)", normalized)]
 
 
-def matching_passages(claim: str, title: str, description: str) -> dict[str, Any]:
+def matching_passages(claim: str, title: str, description: str, *, truncated: bool = False) -> dict[str, Any]:
     claim_terms = tokens(claim) - STOPWORDS
     # Keep title and description separate; don't borrow a cue from a different sentence.
     candidates = []
@@ -102,13 +103,13 @@ def matching_passages(claim: str, title: str, description: str) -> dict[str, Any
             candidates.append({"field": field, "text": passage, "lexical_recall": round(recall, 4),
                                "shared_terms": sorted(shared)[:20], "support_cues": cues_for,
                                "challenge_cues": cues_against, "mutation_signals": signals,
-                               "eligible": eligible})
+                               "eligible": eligible, "reasoning": ({"label": "insufficient", "rule": "truncated_source", "explanation": "The source text was shortened; complete wording is required.", "reporting": "unattributed", "quantity_comparison": None} if truncated else reason_pair(claim, passage))})
     eligible_rows = [p for p in candidates if p["eligible"]]
     support = any(p["support_cues"] for p in eligible_rows)
     challenge = any(p["challenge_cues"] for p in eligible_rows)
     signal = "mixed_cues" if support and challenge else "challenge_cue" if challenge else "support_cue" if support else "related" if eligible_rows else "unmatched"
     # Keep all cue-bearing/matching passages ahead of unmatched passages, including conflicting cues.
-    candidates.sort(key=lambda p: (bool(p["support_cues"] or p["challenge_cues"]), p["eligible"], p["lexical_recall"]), reverse=True)
+    candidates.sort(key=lambda p: (bool(p["support_cues"] or p["challenge_cues"]), p["reasoning"]["label"] != "insufficient", p["eligible"], p["lexical_recall"]), reverse=True)
     return {"signal": signal, "passages": candidates[:12], "passages_total": len(candidates),
             "relevance": max((p["lexical_recall"] for p in candidates), default=0.0)}
 
@@ -189,7 +190,7 @@ def build_evidence_graph(claim: str, articles: list[dict[str, Any]], *, provenan
         if source_id not in sources:
             sources[source_id] = {"id": source_id, "kind": "source", "label": source, "reported_publisher": source,
                                   "domain": domain or None}
-        result = matching_passages(claim, title, snippet)
+        result = matching_passages(claim, title, snippet, truncated=text_truncated)
         collected[article_id] = {
             "id": article_id, "kind": "article", "label": title or snippet[:120], "title": title,
             "description": snippet, "url": url if provenance != "synthetic" else None,
@@ -228,6 +229,9 @@ def build_evidence_graph(claim: str, articles: list[dict[str, Any]], *, provenan
                     "conflicting_cues" if support_groups and challenge_groups else
                     "one_sided_cues" if support_groups or challenge_groups else
                     "no_directional_cues")
+    passage_counts = Counter(p["reasoning"]["label"] for record in records for p in record["passages"])
+    aligned_support = {record["group_id"] for record in records if any(p["reasoning"]["label"] == "support_candidate" for p in record["passages"])}
+    aligned_challenge = {record["group_id"] for record in records if any(p["reasoning"]["label"] == "contradiction_candidate" for p in record["passages"])}
     timeline = sorted((a["id"] for a in records if a["published_at"]),
                       key=lambda aid: (collected[aid]["published_at"], aid))
     return {
@@ -237,6 +241,11 @@ def build_evidence_graph(claim: str, articles: list[dict[str, Any]], *, provenan
         "groups": groups, "timeline": timeline, "claim_dna": dna,
         "review": {"state": review_state, "groups_with_support_cues": len(support_groups),
                    "groups_with_challenge_cues": len(challenge_groups), "groups_with_both": len(support_groups & challenge_groups)},
+        "reasoning": {"version": "evidence-reasoning-v1", "method": "conservative_frame_rules",
+                      "passage_counts": {label: passage_counts[label] for label in LABELS},
+                      "passages_returned": sum(passage_counts.values()), "passages_total": sum(record["passages_total"] for record in records),
+                      "groups_with_support_candidates": len(aligned_support), "groups_with_contradiction_candidates": len(aligned_challenge),
+                      "groups_with_both": len(aligned_support & aligned_challenge), "limitations": REASONING_LIMITATIONS},
         "coverage": {"input_records": len(articles), "records_examined": min(len(articles), MAX_ARTICLES),
                      "unique_articles": len(records), "duplicate_observations": sum(a["duplicate_observations"] - 1 for a in records),
                      "reported_publishers": len({normalize(a["publisher"]) for a in records if a["publisher"].casefold() not in {"unknown", "unknown publisher", "[removed]"}}),

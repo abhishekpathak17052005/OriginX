@@ -37,6 +37,10 @@ The `/media-forensics` workspace fingerprints original image bytes and normalize
 
 Open `/demo` to run a complete fictional case across evidence, narrative, risk replay and media analysis without third-party APIs, model downloads or database access. Download the report and inspect limitations. See [demo and production readiness](docs/PRODUCTION_READINESS.md) for security controls, repeatable smoke checks, proxy configuration and outstanding production work.
 
+## Evidence reasoning (Phase 7)
+
+Open `/evidence-reasoning` to compare English, Hindi and Marathi notices or your own passages using exact-frame measurement and negation rules. Review support/contradiction candidates and explicit abstentions, independently of keyword cues and credibility scores. The same results are attached to graph passages. An optional local NLI adapter requires separately provisioned weights. See [method, evaluation, and setup](docs/EVIDENCE_REASONING.md).
+
 ## Architecture
 
 - `backend/`: FastAPI API server, services, Supabase integration, tests.

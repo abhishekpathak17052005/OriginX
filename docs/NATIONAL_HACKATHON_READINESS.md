@@ -75,8 +75,15 @@ For optional demo persistence in a separate synthetic-data database, apply `back
 - Configuration-only health capabilities, sequential smoke/latency script in CI, route-level lazy loading and deployment guide.
 - [Three-minute demonstration, verification and remaining production blockers](PRODUCTION_READINESS.md).
 
+### Milestone 8: statement-level evidence reasoning (Phase 7 implemented)
+
+- Conservative exact-frame rules for normalized quantities and polarity, guarded attribution and explicit abstention; integrated with the evidence graph without changing credibility verdicts.
+- English, Hindi and Marathi fictional demos and submitted text in `/evidence-reasoning`; local-only JSON report and 38 authored fixture cases.
+- Optional local NLI adapter with explicit unavailable state; real weights, independent evaluation, paraphrase/cross-language model quality, and model performance are still unverified.
+- [Rule contract, fixture results, setup and limitations](EVIDENCE_REASONING.md).
+
 ### Next milestones (not implemented)
-1. Evidence sentence-level semantic entailment: distinguish topic similarity from contradiction, expand to independently labeled realistic EN/HI/MR cases, measure precision/recall and source independence.
+1. Independent real-data evaluation of evidence relations; provision and evaluate a multilingual NLI model rather than claiming tested semantic accuracy.
 2. Documented evidence provenance beyond provider snippets and conservative grouping, including authorized full-text retrieval.
 3. Persistent monitored narratives and campaign-risk baselines across authorized sources; no unverified attribution to people.
 4. User authentication, per-user case ownership, access controls, retention/deletion and provider cost controls.
