@@ -1,184 +1,112 @@
-# OriginX
+# OriginX — News Verification & Misinformation Analysis
 
-OriginX is a full-stack misinformation analysis platform with a FastAPI backend and a React + Vite frontend.
+OriginX is a full-stack workspace for investigating potentially false or misleading news. Start with a headline, claim, link, or image. Compare the available evidence, trace its sources, and document what it supports, contradicts, or leaves unresolved.
 
-It includes:
+[Guided demo](#guided-demo) · [Investigation tools](#investigation-tools) · [Quick start](#quick-start) · [Architecture and API](#architecture-and-api) · [Testing](#testing)
 
-- Claim verification with evidence-backed scoring.
-- URL/domain risk and propagation analysis.
-- Trusted-source trending news aggregation.
-- Real-time dashboard and history views backed by Supabase records.
+## Guided demo
 
-## Readiness milestone
+The [local demo](http://127.0.0.1:5173/demo) runs a complete fictional investigation without API keys, model downloads, or a database. A transit notice says service will close for **2 hours**. Another version says **24 hours**.
 
-See [National hackathon readiness](docs/NATIONAL_HACKATHON_READINESS.md) for the actual feature scope, test plan, privacy defaults and reproducible judge demo. Claim DNA Lab at `/claim-dna` runs independently of third-party providers. Verification is stateless by default; persistent shared history is opt-in for fictional demo data only. Do not use the old anonymous database policy or expose service-role credentials.
+1. **Read the evidence.** Find the exact passages containing each duration and check whether articles repeat the same reporting.
+2. **Trace the narrative.** Compare timestamped versions and distinguish recorded reply links from wording similarity.
+3. **Review the activity replay.** See how gaps in coverage affect alerts and compare the forecast with a baseline that carries the last value forward.
+4. **Compare the images and documents.** Use the split slider and difference map to locate the changed wording. Inspect the source trail for matching text, explicit references, and uncertain dates.
+5. **Export the report.** Review the findings and their limitations in one downloadable record.
 
-## Multilingual Claim DNA (Phase 1)
+See the [demo and verification guide](docs/PRODUCTION_READINESS.md) for the full walkthrough.
 
-The lab can compare related narrative candidates in English, Hindi and Marathi using a locally provisioned multilingual E5 model. Token-overlap mode remains available without model weights, credentials or external inference. See the [benchmark and setup guide](docs/CLAIM_DNA_SEMANTIC.md) for measured results, limitations and CPU model installation. Similarity does not establish truth or origin.
+## Investigation tools
 
-## Evidence Intelligence Graph (Phase 2)
+| Workspace | What you can investigate |
+| --- | --- |
+| **Verify Claim** (`/verify`) | Check a headline or claim against available reporting. Review cited evidence, the assessment, and coverage gaps. |
+| **Evidence Intelligence** (`/evidence-graph`) | Explore cited snippets, publication dates, and groups of possibly shared reporting. [Method](docs/EVIDENCE_INTELLIGENCE_GRAPH.md) |
+| **Evidence Reasoning** (`/evidence-reasoning`) | Compare claims and passages for candidate support or contradiction. The rules abstain when key details cannot be compared reliably. [Evaluation](docs/EVIDENCE_REASONING.md) |
+| **Claim DNA** (`/claim-dna`) | Compare narrative variants in English, Hindi, and Marathi using token overlap or an optional local semantic model. [Benchmark and setup](docs/CLAIM_DNA_SEMANTIC.md) |
+| **Source Provenance** (`/source-provenance`) | Compare document snapshots, exact passage offsets, explicit references, and date uncertainty. [Method](docs/SOURCE_PROVENANCE.md) |
+| **Narrative Evolution** (`/narrative-evolution`) | Replay observed versions of a claim from fictional data, authorized JSON, or a bounded Reddit sample. [Method](docs/NARRATIVE_EVOLUTION.md) |
+| **Risk Alerts & Replay** (`/risk-alerts`) | Review activity changes in comparable windows, inspect coverage gaps, and evaluate forecasts against a baseline. [Method and results](docs/RISK_ALERTS.md) |
+| **Media Forensics** (`/media-forensics`) | Compare still images with file fingerprints, perceptual similarity, selected EXIF fields, difference maps, and JPEG diagnostics. [Measured examples](docs/MEDIA_FORENSICS.md) |
+| **Private Investigations** (`/investigations`) | Save authorized document snapshots, source trail reports, and review notes in owner-scoped cases. The optional SQLite pilot is disabled by default. [Setup and boundaries](docs/PRIVATE_INVESTIGATIONS.md) |
+| **URL Investigation** (`/url-investigation`) and **Trending News** (`/trending`) | Examine configured domain risk signals and browse source-linked headlines as leads for verification. |
 
-The `/evidence-graph` workspace maps provider-returned article snippets, exact passage cues, source attribution, possible shared reporting, publication dates, and local Claim DNA variant links. A fictional demo is explicitly labeled and works without an API key. The graph is also available in Verify Claim. See [workflow, API and limitations](docs/EVIDENCE_INTELLIGENCE_GRAPH.md).
+## Quick start
 
-## Narrative Evolution (Phase 3)
+Use **Python 3.12** and **Node.js 22** to match CI. Start the backend and frontend in separate terminals from the repository root.
 
-The `/narrative-evolution` workspace replays timestamped observations, deduplicates platform-scoped records, compares narrative variants, inspects explicit parent references and measures sample-only reply activity. Use its fictional demo, authorized JSON import or bounded Reddit collection. See [method and demo](docs/NARRATIVE_EVOLUTION.md).
+**Backend — Windows PowerShell**
 
-## Risk Alerts (Phase 4)
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-dev.txt
+$env:ORIGINX_SHARED_DEMO_HISTORY = 'false'
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000 --no-proxy-headers
+```
 
-The `/risk-alerts` workspace detects review-worthy activity changes in declared, comparable historical windows, explains baseline and wording-cue rules, conditionally projects the next window and compares its replay error with a persistence baseline. Fictional scenarios include a surge, steady activity and an explicit coverage gap; no background monitoring or calibrated prediction is claimed. See [method, results and API](docs/RISK_ALERTS.md).
-
-## Media Forensics and Visual Claim DNA (Phase 5)
-
-The `/media-forensics` workspace fingerprints original image bytes and normalized rasters, inspects allowlisted EXIF metadata, compares supplied visual references, displays aligned preview differences and JPEG recompression residuals, and exports measurements. Fictional changed-wording, recompressed and exact-duplicate scenarios run without keys. No deepfake, manipulation or source-authenticity verdict is claimed. See [method, measurements and demo](docs/MEDIA_FORENSICS.md).
-
-## Guided investigation and deployment hardening (Phase 6)
-
-Open `/demo` to run a complete fictional case across evidence, narrative, risk replay, media analysis and source provenance without third-party APIs, model downloads or database access. Download the report and inspect limitations. See [demo and production readiness](docs/PRODUCTION_READINESS.md) for security controls, repeatable smoke checks, proxy configuration and outstanding production work.
-
-## Evidence reasoning (Phase 7)
-
-Open `/evidence-reasoning` to compare English, Hindi and Marathi notices or your own passages using exact-frame measurement and negation rules. Review support/contradiction candidates and explicit abstentions, independently of keyword cues and credibility scores. The same results are attached to graph passages. An optional local NLI adapter requires separately provisioned weights. See [method, evaluation, and setup](docs/EVIDENCE_REASONING.md).
-
-## Source provenance and document evidence (Phase 8)
-
-Open `/source-provenance` to compare bounded document snapshots, SHA-256 fingerprints, exact passage offsets, explicit reference trails, possible shared-source groups, and date uncertainty. Use the fictional demo or authorized pasted text; optional retrieval is disabled unless an operator configures exact approved public HTTPS URLs. Provider snippets retain separate displayed-text fingerprints. The public-source excerpt challenge exposes rule limitations (8/17 intended labels matched, 3/17 directional outputs). See [methods, evaluation, retrieval constraints and demo](docs/SOURCE_PROVENANCE.md).
-
-## Authenticated private investigations (Phase 9)
-
-Open `/investigations` to create retained, owner-scoped cases, save authorized document snapshots, generate and persist source-trail reports, review notes, close/reopen cases and export the investigation. Private storage is disabled by default; the optional local SQLite pilot uses operator-provisioned accounts and expiring bearer sessions, separate from shared demo history. See [setup, security boundaries and judge walkthrough](docs/PRIVATE_INVESTIGATIONS.md).
-
-## Architecture
-
-- `backend/`: FastAPI API server, services, Supabase integration, tests.
-- `frontend/`: React UI with route-based pages and API service layer.
-- `backend/sql/init_supabase.sql`: schema + policies for `claims` and `verification_history`.
-
-## Prerequisites
-
-- Python 3.11+
-- Node.js 18+ (20 LTS recommended)
-- npm 9+
-- Optional: a dedicated Supabase synthetic-demo project (URL + backend-only service-role key)
-
-## Quick Start
-
-### 1) Backend
+<details>
+<summary>Backend on macOS or Linux</summary>
 
 ```bash
 cd backend
-python -m venv .venv
-# Windows PowerShell
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt -r requirements-dev.txt
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt -r requirements-dev.txt
+ORIGINX_SHARED_DEMO_HISTORY=false .venv/bin/python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000 --no-proxy-headers
 ```
 
-Create `backend/.env` from `backend/.env.example` and set optional demo persistence values only if needed:
+</details>
 
-- `SUPABASE_URL`
-- `SUPABASE_KEY` (service-role key, server only)
-- `ORIGINX_SHARED_DEMO_HISTORY=true` (only for synthetic data)
-
-Recommended for local frontend integration:
-
-- `BACKEND_CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173`
-
-Run backend:
-
-```bash
-uvicorn app.main:app --reload --no-proxy-headers
-```
-
-Backend base URL: `http://127.0.0.1:8000`
-
-### 2) Frontend
+**Frontend**
 
 ```bash
 cd frontend
-npm install
+npm ci
+npm run dev -- --host 127.0.0.1
 ```
 
-Create `frontend/.env` (or `.env.local`) and set:
+Open [OriginX](http://127.0.0.1:5173/) or go directly to the [guided demo](http://127.0.0.1:5173/demo). If your backend uses a different address, set `VITE_API_BASE_URL` in `frontend/.env.local` and restart Vite. Set `BACKEND_CORS_ORIGINS` if you use a different frontend origin.
 
-```text
-VITE_API_BASE_URL=http://127.0.0.1:8000
-```
+### Optional integrations
 
-Run frontend:
+Copy [`backend/.env.example`](backend/.env.example) to `backend/.env` when you need live providers. Keep credentials in the backend. `VITE_` values are public client configuration.
 
-```bash
-npm run dev
-```
+| Configuration | Enables |
+| --- | --- |
+| `NEWSAPI_KEY` | Additional live news search. |
+| `GOOGLE_AI_STUDIO_API_KEY` | Gemini summaries and optional OCR. OCR sends a processed image to the configured provider. |
+| `VIRUSTOTAL_API_KEY`, `OPENPHISH_FEED_URL`, `REDDIT_USER_AGENT` | Optional domain intelligence, phishing feed, or Reddit sampling. |
+| `CLAIM_DNA_MODEL_DIR`, `EVIDENCE_NLI_MODEL_DIR` | Optional local semantic and language inference models. |
+| `EVIDENCE_APPROVED_URLS` | Optional document retrieval from operator-approved public HTTPS URLs. |
+| `ORIGINX_SHARED_DEMO_HISTORY`, `SUPABASE_URL`, `SUPABASE_KEY` | Shared history for a dedicated fictional demo. Apply the [Supabase schema](backend/sql/init_supabase.sql) and keep the service-role key server-side. |
 
-Frontend URL (default): `http://localhost:5173`
+Verification is stateless by default. Authorized retained cases use the separately configured [private investigations pilot](docs/PRIVATE_INVESTIGATIONS.md).
 
-## Real-Time Product Behavior
+## Architecture and API
 
-- Dashboard (`/dashboard`)
-  - Uses database-backed summary endpoint.
-  - Auto-refreshes every 30 seconds.
-  - Trending Topics are derived from live trending news topics.
+- [`frontend/`](frontend/) contains the React and Vite workspaces, evidence visualizations, and report exports.
+- [`backend/`](backend/) contains the FastAPI routes, analysis services, and regression tests.
+- [`backend/sql/`](backend/sql/) contains the optional Supabase demo schema.
 
-- History (`/history`)
-  - Reads latest verification records from database.
-  - Auto-refreshes every 30 seconds.
-  - Supports search, status filter, and sorting on live records.
-
-- Verify Claim (`/verify`)
-  - Calls backend verification API.
-  - Persists generated verification into `verification_history`.
-
-- URL Investigation (`/url-investigation`)
-  - Uses domain-security and Reddit propagation APIs.
-  - Refreshes analysis view periodically on the page.
-
-- Trending News (`/trending`)
-  - Uses trusted-source RSS aggregation.
-  - Country/category aware.
-  - Auto-refreshes every 30 minutes.
-
-## Core API Endpoints
-
-- `GET /health`
-- `POST /verify-claim`
-- `POST /verify-claim/final`
-- `GET /dashboard/summary`
-- `GET /history/verifications`
-- `POST /analysis/claim-dna` (auto, semantic or lexical mode)
-- `POST /analysis/evidence-graph` (live or explicitly synthetic)
-- `POST /analysis/narrative-evolution` (fictional, submitted or Reddit sample)
-- `POST /analysis/risk-alerts` (fictional or authorized submitted monitoring windows)
-- `POST /analysis/media-forensics` (fictional or authorized submitted image comparison)
-- `POST /analysis/domain-security`
-- `POST /analysis/reddit-propagation`
-- `GET /analysis/trending-news`
-
-## Database Setup
-
-Run the SQL script below in Supabase SQL Editor:
-
-- `backend/sql/init_supabase.sql`
+The running API exposes [Swagger UI](http://127.0.0.1:8000/docs) and [ReDoc](http://127.0.0.1:8000/redoc). `GET /health` checks that the service is responding. `GET /health/capabilities` reports configuration presence. Test provider connectivity separately.
 
 ## Testing
 
-Backend tests:
+From `backend/` with the virtual environment active:
 
 ```bash
-cd backend
-pytest -q
+python -m pytest -q
+python scripts/verify_demo.py --iterations 3
+python scripts/benchmark_evidence_reasoning.py --check
+python scripts/benchmark_public_sources.py
 ```
 
-Frontend production build:
+From `frontend/`, run `npm ci` and `npm run build`. [GitHub Actions](.github/workflows/ci.yml) runs the backend tests, demo smoke check, benchmarks, and frontend build.
 
-```bash
-cd frontend
-npm run build
-```
+## Interpreting findings
 
-## API Documentation
+- **Check the cited passages.** Scores and rule outputs help prioritize review. Coverage gaps, contradictory reports, and shared reporting affect what the evidence supports.
+- **Keep identity and provenance separate.** Identical image bytes establish a file match. Authorship, dates, and whether a caption is true require separate evidence. The earliest captured item is limited to the observed sample.
+- **Read evaluations in context.** Benchmarks describe their documented fixtures and source excerpts. Risk alerts flag activity for review, and the fictional demo shows how to investigate it.
 
-When backend is running:
-
-- Swagger UI: `http://127.0.0.1:8000/docs`
-- ReDoc: `http://127.0.0.1:8000/redoc`
+See the [production readiness guide](docs/PRODUCTION_READINESS.md) for deployment checks and outstanding work and the [hackathon readiness notes](docs/NATIONAL_HACKATHON_READINESS.md) for project scope.
