@@ -45,6 +45,10 @@ Open `/evidence-reasoning` to compare English, Hindi and Marathi notices or your
 
 Open `/source-provenance` to compare bounded document snapshots, SHA-256 fingerprints, exact passage offsets, explicit reference trails, possible shared-source groups, and date uncertainty. Use the fictional demo or authorized pasted text; optional retrieval is disabled unless an operator configures exact approved public HTTPS URLs. Provider snippets retain separate displayed-text fingerprints. The public-source excerpt challenge exposes rule limitations (8/17 intended labels matched, 3/17 directional outputs). See [methods, evaluation, retrieval constraints and demo](docs/SOURCE_PROVENANCE.md).
 
+## Authenticated private investigations (Phase 9)
+
+Open `/investigations` to create retained, owner-scoped cases, save authorized document snapshots, generate and persist source-trail reports, review notes, close/reopen cases and export the investigation. Private storage is disabled by default; the optional local SQLite pilot uses operator-provisioned accounts and expiring bearer sessions, separate from shared demo history. See [setup, security boundaries and judge walkthrough](docs/PRIVATE_INVESTIGATIONS.md).
+
 ## Architecture
 
 - `backend/`: FastAPI API server, services, Supabase integration, tests.

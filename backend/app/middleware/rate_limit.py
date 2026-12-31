@@ -53,6 +53,11 @@ async def rate_limit_middleware(request: Request, call_next: Callable[[Request],
     request_path = request.url.path.rstrip("/") or "/"
 
     matching_rule = next((rule for rule in _rules() if rule.method == request_method and rule.path == request_path), None)
+    if request_path == "/cases/session/login" and request_method == "POST":
+        matching_rule = RateLimitRule("POST", request_path, 8, "case-login")
+    elif request_path == "/cases" or request_path.startswith("/cases/"):
+        # All dynamic case URLs share per-peer buckets, not attacker-chosen IDs.
+        matching_rule = RateLimitRule(request_method, request_path, 90 if request_method == "GET" else 45, "case-read" if request_method == "GET" else "case-write")
     if not matching_rule:
         return await call_next(request)
 

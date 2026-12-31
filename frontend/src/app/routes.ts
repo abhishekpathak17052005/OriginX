@@ -14,6 +14,7 @@ export const router = createBrowserRouter([
         path: "/dashboard",
         lazy: async () => ({ Component: (await import("./pages/Dashboard")).Dashboard }),
       },
+      { path: "/investigations", lazy: async () => ({ Component: (await import("./pages/InvestigationWorkspace")).InvestigationWorkspace }) },
       { path: "/demo", lazy: async () => ({ Component: (await import("./pages/DemoCaseLab")).DemoCaseLab }) },
       { path: "/claim-dna", lazy: async () => ({ Component: (await import("./pages/ClaimDnaLab")).ClaimDnaLab }) },
       { path: "/source-provenance", lazy: async () => ({ Component: (await import("./pages/SourceProvenanceLab")).SourceProvenanceLab }) },

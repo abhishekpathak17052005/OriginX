@@ -10,6 +10,7 @@ from app.config import settings, validate_required_settings
 from app.middleware.media_body_limit import RequestBodyLimitMiddleware
 from app.middleware.rate_limit import rate_limit_middleware
 from app.routes.analysis import router as analysis_router
+from app.routes.cases import router as cases_router
 from app.routes.claims import router as claims_router
 from app.routes.health import router as health_router
 from app.routes.test_db import router as test_db_router
@@ -45,8 +46,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.BACKEND_CORS_ORIGINS,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["Content-Type", "X-OriginX-Admin-Token"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "X-OriginX-Admin-Token", "Authorization"],
     expose_headers=["X-Request-ID", "Retry-After"],
 )
 
@@ -66,3 +67,4 @@ app.include_router(health_router)
 app.include_router(claims_router)
 app.include_router(test_db_router)
 app.include_router(analysis_router)
+app.include_router(cases_router)
