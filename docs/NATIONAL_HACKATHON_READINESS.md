@@ -101,8 +101,14 @@ For optional demo persistence in a separate synthetic-data database, apply `back
 - Known 17-pair public-source challenge improves 8/17 to 15/17; 42 authored contextual contracts pass. These are developer-labeled, not independent accuracy estimates.
 - Optional NLI disagreement review, explicit unavailable state, reviewed-revision provisioning with file checksums, and external labeled pair evaluation CLI. No actual neural weights or independent dataset run in this milestone. [Method and evaluation](CONTEXTUAL_EVIDENCE_REASONING.md).
 
+### Milestone 12: actual local NLI validation (Phase 11 implemented)
+
+- Pinned model and public datasets; real CPU inference on 828 pairs including 120 calibration cases, 300 held-out English/Hindi, all 258 NaN-NLI negation cases and 150 translated Marathi cases (not independently annotated Marathi).
+- Top-1 accuracy 67.0%, 58.1%, 60.0% respectively; offline engines abstain on all these external pairs. Confidence gate still produces wrong directional predictions, especially negation. Temperature experiment improves calibration but reduces coverage and is not deployed.
+- Recorded validation panel with aggregate export, reproducible grouped split, confusion matrices, latency/memory, and explicit dataset/model identities. [Results and limitations](NLI_VALIDATION.md).
+
 ### Next milestones (not implemented)
-1. Run actual provisioned multilingual NLI and independently labeled held-out evidence relation evaluation; calibrate and test on real misinformation domains, including Marathi.
+1. Evaluate independently annotated real misinformation claim/evidence pairs, including Marathi and cross-language comparisons, and review stronger models before changing runtime thresholds.
 2. Production-grade persistence/identity, scheduled cleanup, provider cost controls, distributed quotas and deployment security.
 3. Persistent monitored narratives and campaign-risk baselines across authorized sources; no unverified attribution to people.
 4. Validate live approved retrieval with deployment egress controls and authorized sources.

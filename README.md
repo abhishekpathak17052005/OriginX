@@ -22,7 +22,7 @@ See the [demo and verification guide](docs/PRODUCTION_READINESS.md) for the full
 | --- | --- |
 | **Verify Claim** (`/verify`) | Check a headline or claim against available reporting. Review cited evidence, the assessment, and coverage gaps. |
 | **Evidence Intelligence** (`/evidence-graph`) | Explore cited snippets, publication dates, and groups of possibly shared reporting. [Method](docs/EVIDENCE_INTELLIGENCE_GRAPH.md) |
-| **Evidence Reasoning** (`/evidence-reasoning`) | Compare claims and passages for candidate support or contradiction, using typed scope, normalized measurements and limited multilingual paraphrases. Compare against the original rules or optional local neural NLI without overriding offline results. [Method and evaluation](docs/CONTEXTUAL_EVIDENCE_REASONING.md) |
+| **Evidence Reasoning** (`/evidence-reasoning`) | Compare claims and passages for candidate support or contradiction, using typed scope, normalized measurements and limited multilingual paraphrases. Compare against the original rules or optional local neural NLI without overriding offline results. [Method](docs/CONTEXTUAL_EVIDENCE_REASONING.md) · [Actual model evaluation](docs/NLI_VALIDATION.md) |
 | **Claim DNA** (`/claim-dna`) | Compare narrative variants in English, Hindi, and Marathi using token overlap or an optional local semantic model. [Benchmark and setup](docs/CLAIM_DNA_SEMANTIC.md) |
 | **Source Provenance** (`/source-provenance`) | Compare document snapshots, exact passage offsets, explicit references, and date uncertainty. [Method](docs/SOURCE_PROVENANCE.md) |
 | **Narrative Evolution** (`/narrative-evolution`) | Replay observed versions of a claim from fictional data, authorized JSON, or a bounded Reddit sample. [Method](docs/NARRATIVE_EVOLUTION.md) |
@@ -103,6 +103,10 @@ python scripts/benchmark_public_sources.py
 ```
 
 From `frontend/`, run `npm ci` and `npm run build`. [GitHub Actions](.github/workflows/ci.yml) runs the backend tests, demo smoke check, benchmarks, and frontend build.
+
+## Actual model evaluation
+
+The Evidence Reasoning Lab contains a recorded real CPU NLI evaluation over externally labeled English/Hindi XNLI, English NaN-NLI negation and translated Marathi IndicXNLI pairs. It shows coverage, error counts, confidence calibration and failure cases; not misinformation accuracy or the current server's model availability. [Protocol, results and reproduction](docs/NLI_VALIDATION.md).
 
 ## Interpreting findings
 

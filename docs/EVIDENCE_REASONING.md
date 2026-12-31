@@ -1,5 +1,7 @@
 # Phase 7 — Evidence reasoning (baseline)
 
+**Phase 11 update:** actual local model inference and public sentence-pair evaluation were subsequently completed. See [recorded results and remaining limitations](NLI_VALIDATION.md); the historical results below remain scoped to their own phase.
+
 Phase 10 now uses contextual reasoning by default; explicit `rules` and `rules_and_nli` preserve this baseline contract. See [Phase 10 contextual methods and evaluation](CONTEXTUAL_EVIDENCE_REASONING.md).
 
 ## Why this matters

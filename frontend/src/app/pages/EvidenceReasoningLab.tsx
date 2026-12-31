@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FlaskConical, Scale, Loader2, Download } from 'lucide-react';
 import { Sidebar } from '../components/Sidebar';
+import { NliValidationPanel } from '../components/NliValidationPanel';
 import { ReasoningResult, reasoningLabels } from '../components/ReasoningResult';
 import { analyzeEvidenceReasoning, type ReasoningReport, type ReasoningLabel } from '../services/api';
 
@@ -34,7 +35,9 @@ export function EvidenceReasoningLab() {
       <header><div className="flex items-center gap-2 text-sm font-medium text-blue-700"><Scale size={18}/> Evidence reasoning</div>
         <h1 className="mt-3 text-3xl font-bold">What does the passage actually say?</h1>
         <p className="mt-2 max-w-3xl text-slate-600">Compare the entity, measurement, time and purpose in source passages. Review the original rule baseline and contextual candidates; neither is a factual verdict.</p>
+        <a href="#compare-passages" className="mt-3 inline-flex text-sm font-medium text-blue-700 underline underline-offset-2">Skip to claim and passage comparison</a>
       </header>
+      <NliValidationPanel/>
       <section className="ox-card p-5 space-y-4">
         <h2 className="font-semibold flex items-center gap-2"><FlaskConical size={18} className="text-blue-700"/> Fixed fictional case</h2>
         <p className="text-sm text-slate-600">Try a metro notice in one language at a time. No external API or model needed.</p>
@@ -43,7 +46,7 @@ export function EvidenceReasoningLab() {
           <button className="primary-button" disabled={busy} onClick={() => void run('synthetic')}>Run fictional example</button>
         </div>
       </section>
-      <section className="ox-card p-5 space-y-4">
+      <section id="compare-passages" className="ox-card p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-semibold">Compare your own passages</h2><div className="flex flex-wrap gap-2"><button disabled={busy} className="rounded-lg border px-3 py-2 text-xs" onClick={()=>{setClaim('The road will be closed for 2 hours tomorrow for maintenance.');setPassages('रखरखाव के लिए कल सड़क 120 मिनट बंद रहेगी।\nदेखभालीसाठी उद्या रस्ता ३ तास बंद राहणार आहे.\nआज सड़क २ घंटे बंद रहेगी।\nThe bridge will be closed for 2 hours tomorrow for maintenance.');setComparison('contextual');clear();}}>Fill fictional multilingual example</button><button disabled={busy} className="rounded-lg border px-3 py-2 text-xs" onClick={()=>{setClaim('The duration of the training is 150 minutes.');setPassages('The training lasts 2 hours and 30 minutes.\nThe training lasts 2 hours and 15 minutes.\nThe duration of the training is around 3 hours.');setComparison('contextual');clear();}}>Fill fictional measurement example</button></div></div>
         <label htmlFor="reason-claim" className="block text-sm font-medium">Claim</label>
         <textarea id="reason-claim" disabled={busy} maxLength={2000} rows={2} value={claim} onChange={e => {setClaim(e.target.value);clear();}} className="w-full rounded-xl border bg-slate-50 p-3" placeholder="Enter one claim"/>

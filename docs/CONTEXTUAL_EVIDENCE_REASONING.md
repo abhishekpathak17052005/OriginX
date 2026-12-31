@@ -1,5 +1,7 @@
 # Phase 10 — Contextual evidence reasoning and reproducible NLI evaluation
 
+**Phase 11 update:** actual local model inference and public sentence-pair evaluation were subsequently completed. See [recorded results and remaining limitations](NLI_VALIDATION.md); the historical results below remain scoped to their own phase.
+
 ## Delivered
 
 Phase 10 makes a bounded contextual engine the default in the Evidence Reasoning Lab, evidence graph, source provenance and newly analyzed private cases. The original Phase 7 baseline is retained as an explicit comparison. No credibility score, verdict, source reliability, or diffusion claim is promoted based on these text relations.
