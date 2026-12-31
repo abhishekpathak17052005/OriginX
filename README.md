@@ -100,6 +100,7 @@ python scripts/verify_demo.py --iterations 3
 python scripts/benchmark_evidence_reasoning.py --check
 python scripts/benchmark_contextual_reasoning.py --check
 python scripts/benchmark_public_sources.py
+python scripts/build_originx_dataset.py --check
 ```
 
 From `frontend/`, run `npm ci` and `npm run build`. [GitHub Actions](.github/workflows/ci.yml) runs the backend tests, demo smoke check, benchmarks, and frontend build.
@@ -107,6 +108,10 @@ From `frontend/`, run `npm ci` and `npm run build`. [GitHub Actions](.github/wor
 ## Actual model evaluation
 
 The Evidence Reasoning Lab contains a recorded real CPU NLI evaluation over externally labeled English/Hindi XNLI, English NaN-NLI negation and translated Marathi IndicXNLI pairs. It shows coverage, error counts, confidence calibration and failure cases; not misinformation accuracy or the current server's model availability. [Protocol, results and reproduction](docs/NLI_VALIDATION.md).
+
+## OriginX’s original dataset
+
+[OriginX Claim–Evidence v1](datasets/originx_claim_evidence_v1/README.md) is a source-grounded pilot of 324 labeled English, Hindi and Marathi pairs (108 claim families across 18 source/events), with grouped 216/54/54 train, validation and test splits. The authored translations, deliberately constructed claim variants and evidence summaries remain pending independent review; they are not observed viral claims. Model-ready JSONL, source citations, audit rationales, reproducibility and actual validation baseline are included.
 
 ## Interpreting findings
 

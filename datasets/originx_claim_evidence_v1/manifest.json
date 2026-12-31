@@ -1,0 +1,117 @@
+{
+  "version": "originx-claim-evidence-v1.0.0",
+  "release_date": "2027-01-01",
+  "scope": "Source-grounded, authored claim/evidence pairs; not a corpus of circulating misinformation or independently annotated fact checks.",
+  "annotation_status": "author_labeled_pending_independent_review",
+  "evidence": "Author-written fact summaries of attributed public sources, not verbatim excerpts.",
+  "source_groups": 18,
+  "claim_families": 108,
+  "rows": 324,
+  "languages": [
+    "en",
+    "hi",
+    "mr"
+  ],
+  "labels": [
+    "entailment",
+    "contradiction",
+    "neutral"
+  ],
+  "splits": {
+    "train": {
+      "rows": 216,
+      "source_groups": 12,
+      "claim_families": 72,
+      "language": {
+        "en": 72,
+        "hi": 72,
+        "mr": 72
+      },
+      "label": {
+        "contradiction": 72,
+        "entailment": 72,
+        "neutral": 72
+      },
+      "domain": {
+        "environment": 72,
+        "heritage_civic": 72,
+        "space": 72
+      },
+      "groups": [
+        "aditya_l1",
+        "ajanta",
+        "astrosat",
+        "chandrayaan3",
+        "environment_day",
+        "first_railway",
+        "kaziranga",
+        "project_tiger",
+        "sslv_d2",
+        "supreme_court",
+        "taj_mahal",
+        "western_ghats"
+      ]
+    },
+    "validation": {
+      "rows": 54,
+      "source_groups": 3,
+      "claim_families": 18,
+      "language": {
+        "en": 18,
+        "hi": 18,
+        "mr": 18
+      },
+      "label": {
+        "contradiction": 18,
+        "entailment": 18,
+        "neutral": 18
+      },
+      "domain": {
+        "environment": 18,
+        "heritage_civic": 18,
+        "space": 18
+      },
+      "groups": [
+        "ellora",
+        "mars_orbiter",
+        "sundarbans"
+      ]
+    },
+    "test": {
+      "rows": 54,
+      "source_groups": 3,
+      "claim_families": 18,
+      "language": {
+        "en": 18,
+        "hi": 18,
+        "mr": 18
+      },
+      "label": {
+        "contradiction": 18,
+        "entailment": 18,
+        "neutral": 18
+      },
+      "domain": {
+        "environment": 18,
+        "heritage_civic": 18,
+        "space": 18
+      },
+      "groups": [
+        "ocean",
+        "science_day",
+        "spadex"
+      ]
+    }
+  },
+  "split_policy": "Preassigned by source/event group; every claim family and its translations stay together. Per domain: 4 train, 1 validation, 1 test group.",
+  "exact_text_check": "Normalized same-language claims unique; premises unique across source groups; no cross-split premise/hypothesis exact-text overlap. Semantic leakage not independently audited.",
+  "file_sha256": {
+    "train.jsonl": "48eea2d24507a6df22d885aa688043dcc3f634f3283821381fd45b424444425e",
+    "validation.jsonl": "0eb844446f8302c378ce11c18a48149e00e62ed7511fa3b72c787248c56bf15a",
+    "test.jsonl": "9d59651634e7c3ef6a0c085f9fa090701748a1cbea82359842ac98fa159ad692",
+    "sources.tsv": "c3e6bb2e1e0a42c9ac8e78cd0a0f1e7a4e81bbb3a5cff3576c5aca3c58e7d769",
+    "claim_families.tsv": "209ec25b87a9e69046a82d319aa37a376099546808b017151793c625beb28a76"
+  },
+  "independent_label_review": false,
+  "independent_translation_review": false
+}

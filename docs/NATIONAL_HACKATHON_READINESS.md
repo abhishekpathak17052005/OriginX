@@ -107,6 +107,11 @@ For optional demo persistence in a separate synthetic-data database, apply `back
 - Top-1 accuracy 67.0%, 58.1%, 60.0% respectively; offline engines abstain on all these external pairs. Confidence gate still produces wrong directional predictions, especially negation. Temperature experiment improves calibration but reduces coverage and is not deployed.
 - Recorded validation panel with aggregate export, reproducible grouped split, confusion matrices, latency/memory, and explicit dataset/model identities. [Results and limitations](NLI_VALIDATION.md).
 
+### Original dataset pilot (implemented)
+
+- [OriginX Claim–Evidence v1](../datasets/originx_claim_evidence_v1/README.md): 324 author-labeled pairs, 108 distinct claim families, 18 real source/event groups with citations, English/Hindi/Marathi, grouped train/validation/test split, explicit constructed/not-observed provenance and review template.
+- Actual frozen model validation: 29/54 correct with 18 abstentions; no fine-tuning or test inference; independent human translation, relation and source-fidelity annotation remains pending.
+
 ### Next milestones (not implemented)
 1. Evaluate independently annotated real misinformation claim/evidence pairs, including Marathi and cross-language comparisons, and review stronger models before changing runtime thresholds.
 2. Production-grade persistence/identity, scheduled cleanup, provider cost controls, distributed quotas and deployment security.
