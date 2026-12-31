@@ -1,5 +1,7 @@
 """Opt-in local pairwise NLI; no network, persistence or remote inference."""
 from __future__ import annotations
+import hashlib
+import re
 import json
 import math
 import os
@@ -22,6 +24,30 @@ def model_configured() -> bool:
     return bool(os.environ.get("EVIDENCE_NLI_MODEL_DIR", "").strip())
 
 
+def verify_manifest_files(directory: Path, manifest: dict) -> None:
+    """Optional integrity inventory (required for the new provisioner, old manifests supported)."""
+    if "files" not in manifest:
+        return
+    files = manifest["files"]
+    if not isinstance(files, dict) or not files or len(files) > 64:
+        raise ValueError("Invalid local file inventory")
+    # Only top-level files; no traversal, symlinks or unlisted loader inputs.
+    for name, expected in files.items():
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,150}", name):
+            raise ValueError("Invalid file name")
+        if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
+            raise ValueError("Invalid file fingerprint")
+        file = directory / name
+        if not file.is_file() or file.is_symlink():
+            raise ValueError("Missing or unsafe local model file")
+        with file.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+                raise ValueError("Local model file fingerprint mismatch")
+    actual = {p.name for p in directory.iterdir() if p.name not in {"originx-nli.json", ".cache"}}
+    if actual != set(files) or "config.json" not in files or not any(n.endswith(".safetensors") for n in files):
+        raise ValueError("Unlisted loader inputs or incomplete model inventory")
+
+
 def _load_model():
     global _MODEL, _PATH
     path = os.environ.get("EVIDENCE_NLI_MODEL_DIR", "").strip()
@@ -40,6 +66,7 @@ def _load_model():
             raise ValueError("Invalid NLI class mapping")
         if not (directory / "model.safetensors").is_file() and not (directory / "model.safetensors.index.json").is_file():
             raise ValueError("Missing local safetensors")
+        verify_manifest_files(directory, manifest)
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
         tokenizer = AutoTokenizer.from_pretrained(str(directory), local_files_only=True, trust_remote_code=False)
         model = AutoModelForSequenceClassification.from_pretrained(
@@ -86,6 +113,7 @@ def score_pairs(claim: str, passages: list[str]) -> dict[str, Any]:
                 candidate = order[0] if scores[order[0]] >= .85 and scores[order[0]] - scores[order[1]] >= .20 else None
                 rows.append({"status": "scored" if candidate else "abstained", "prediction": candidate, "scores": scores})
         return {"status": "scored", "model": model_id, "revision": revision, "rows": rows,
+                "thresholds": {"minimum_top_score": .85, "minimum_margin": .20},
                 "limitations": "Model predictions are uncalibrated, direction-specific text-relation hypotheses; multilingual performance and factual accuracy are not established."}
     except NliUnavailable:
         raise

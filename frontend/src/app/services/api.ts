@@ -40,9 +40,16 @@ export type ReasoningLabel = "support_candidate" | "contradiction_candidate" | "
 export interface ReasoningQuantity {
   surface: string; value: string; unit: string; canonical_value: string; dimension: string; frame: string;
 }
+export interface ContextFrame {
+  property: string; subject: string; target: string | null; time: string | null; purpose: string | null;
+  negated: boolean; language: string; grammar: string;
+  measurement: {surface: string; dimension: string; canonical_values: string[]; has_rounded_alternative: boolean; approximate_alternative?: boolean};
+}
 export interface ReasoningResult {
   label: ReasoningLabel; rule: string; explanation: string; reporting: string;
   quantity_comparison: { claim: ReasoningQuantity; passage: ReasoningQuantity; equal: boolean } | null;
+  baseline?: {label: ReasoningLabel; rule: string};
+  contextual_alignment?: {claim: ContextFrame; passage: ContextFrame; scope_matches: boolean; measurement_match: boolean | null} | null;
 }
 export interface ReasoningSummary {
   version: string; method: string; passage_counts: Record<ReasoningLabel, number>;
@@ -53,6 +60,7 @@ export interface ReasoningSummary {
 export interface ReasoningReport {
   version: string; method: string; claim: string; provenance: "synthetic" | "submitted";
   rows: (ReasoningResult & { text: string })[]; counts: Record<ReasoningLabel, number>; limitations: string[];
+  baseline_counts?: Record<ReasoningLabel, number>; nli_status?: "unavailable"; nli_message?: string; nli_review?: string[];
   nli: { status: string; model: string; revision: string; limitations: string; rows: {
     status: string; prediction: "entailment" | "contradiction" | "neutral" | null;
     scores: Record<"entailment" | "contradiction" | "neutral", number> | null;
@@ -60,7 +68,7 @@ export interface ReasoningReport {
 }
 export function analyzeEvidenceReasoning(input: {
   mode: "synthetic" | "submitted"; language?: "en" | "hi" | "mr";
-  claim?: string; passages?: string[]; comparison?: "rules" | "rules_and_nli";
+  claim?: string; passages?: string[]; comparison?: "rules" | "rules_and_nli" | "contextual" | "contextual_and_nli";
 }): Promise<ReasoningReport> {
   return requestJson<ReasoningReport>("/analysis/evidence-reasoning", {
     method: "POST", body: JSON.stringify(input), signal: AbortSignal.timeout(90000),
@@ -81,7 +89,7 @@ export interface ProvenanceDocument {
   passages_total: number;
 }
 export interface ProvenanceReport {
-  version: string; mode: ProvenanceMode; claim: string; acquisition_status?: string;
+  version: string; reasoning_version?: string; mode: ProvenanceMode; claim: string; acquisition_status?: string;
   documents: ProvenanceDocument[];
   reference_edges: {source: string; target: string; basis: string}[];
   unresolved_references: {source: string; url: string | null; reason: string; basis: string}[];

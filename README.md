@@ -22,7 +22,7 @@ See the [demo and verification guide](docs/PRODUCTION_READINESS.md) for the full
 | --- | --- |
 | **Verify Claim** (`/verify`) | Check a headline or claim against available reporting. Review cited evidence, the assessment, and coverage gaps. |
 | **Evidence Intelligence** (`/evidence-graph`) | Explore cited snippets, publication dates, and groups of possibly shared reporting. [Method](docs/EVIDENCE_INTELLIGENCE_GRAPH.md) |
-| **Evidence Reasoning** (`/evidence-reasoning`) | Compare claims and passages for candidate support or contradiction. The rules abstain when key details cannot be compared reliably. [Evaluation](docs/EVIDENCE_REASONING.md) |
+| **Evidence Reasoning** (`/evidence-reasoning`) | Compare claims and passages for candidate support or contradiction, using typed scope, normalized measurements and limited multilingual paraphrases. Compare against the original rules or optional local neural NLI without overriding offline results. [Method and evaluation](docs/CONTEXTUAL_EVIDENCE_REASONING.md) |
 | **Claim DNA** (`/claim-dna`) | Compare narrative variants in English, Hindi, and Marathi using token overlap or an optional local semantic model. [Benchmark and setup](docs/CLAIM_DNA_SEMANTIC.md) |
 | **Source Provenance** (`/source-provenance`) | Compare document snapshots, exact passage offsets, explicit references, and date uncertainty. [Method](docs/SOURCE_PROVENANCE.md) |
 | **Narrative Evolution** (`/narrative-evolution`) | Replay observed versions of a claim from fictional data, authorized JSON, or a bounded Reddit sample. [Method](docs/NARRATIVE_EVOLUTION.md) |
@@ -98,6 +98,7 @@ From `backend/` with the virtual environment active:
 python -m pytest -q
 python scripts/verify_demo.py --iterations 3
 python scripts/benchmark_evidence_reasoning.py --check
+python scripts/benchmark_contextual_reasoning.py --check
 python scripts/benchmark_public_sources.py
 ```
 

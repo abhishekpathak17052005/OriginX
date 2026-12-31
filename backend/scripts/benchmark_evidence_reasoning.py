@@ -9,8 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.services.evidence_reasoning import LABELS, reason_pair
 
 
-def evaluate(cases):
-    predictions = [(case, reason_pair(case["claim"], case["passage"])["label"]) for case in cases]
+def evaluate(cases, predictor=reason_pair):
+    predictions = [(case, predictor(case["claim"], case["passage"])["label"]) for case in cases]
     matrix = {label: Counter(pred for case, pred in predictions if case["expected"] == label) for label in LABELS}
     stats = {}
     for label in LABELS:

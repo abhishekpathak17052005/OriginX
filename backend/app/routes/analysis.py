@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, ConfigDict, model_validator
 from app.services.approved_evidence import configured_sources, retrieve_document, AcquisitionError
 from app.services.source_provenance import build_provenance, synthetic_provenance
 from app.services.evidence_reasoning import reason_passages, synthetic_reasoning
+from app.services.contextual_reasoning import contextual_passages, review_model_comparison
 from app.services.local_nli import score_pairs, NliUnavailable
 from app.services.demo_case import build_demo_case
 from app.services.domain_security import analyze_claim_urls, analyze_domain_risk
@@ -226,25 +227,36 @@ class EvidenceReasoningRequest(BaseModel):
     language: Literal["en", "hi", "mr"] | None = None
     claim: str = Field(default="", max_length=2000)
     passages: list[str] = Field(default_factory=list, max_length=12)
-    comparison: Literal["rules", "rules_and_nli"] = "rules"
+    comparison: Literal["rules", "rules_and_nli", "contextual", "contextual_and_nli"] = "contextual"
 
 
 @router.post("/evidence-reasoning")
 def evidence_reasoning(payload: EvidenceReasoningRequest) -> dict[str, Any]:
     if payload.mode == "synthetic":
-        if payload.claim or payload.passages or payload.comparison != "rules":
-            raise HTTPException(status_code=422, detail="Fictional mode uses fixed, rules-only fixtures.")
-        return synthetic_reasoning(payload.language or "en")
+        if payload.claim or payload.passages or payload.comparison not in {"rules", "contextual"}:
+            raise HTTPException(status_code=422, detail="Fictional mode uses fixed, offline-only fixtures.")
+        demo = synthetic_reasoning(payload.language or "en")
+        if payload.comparison == "contextual":
+            return {**contextual_passages(demo["claim"], [row["text"] for row in demo["rows"]]), "provenance": "synthetic", "language": payload.language or "en", "nli": None}
+        return demo
     claim = payload.claim.strip()
     if payload.language is not None or not claim or not payload.passages or any(not p.strip() or len(p) > 2000 for p in payload.passages):
         raise HTTPException(status_code=422, detail="Provide a claim and 1–12 non-empty passages of at most 2,000 characters each.")
     passages = [p.strip() for p in payload.passages]
-    result = {**reason_passages(claim, passages), "provenance": "submitted", "nli": None}
-    if payload.comparison == "rules_and_nli":
+    contextual = payload.comparison.startswith("contextual")
+    engine = contextual_passages if contextual else reason_passages
+    result = {**engine(claim, passages), "provenance": "submitted", "nli": None}
+    if payload.comparison in {"rules_and_nli", "contextual_and_nli"}:
         try:
-            result["nli"] = score_pairs(claim, passages)
-        except NliUnavailable as exc:
-            raise HTTPException(status_code=503, detail=str(exc)) from exc
+            model = score_pairs(claim, passages)
+            if contextual:
+                result["nli_review"] = review_model_comparison(result["rows"], model["rows"])
+            result["nli"] = model
+        except (NliUnavailable, ValueError, KeyError, TypeError) as exc:
+            if not contextual:
+                raise HTTPException(status_code=503, detail=str(exc) if isinstance(exc, NliUnavailable) else "Local NLI response unavailable.") from exc
+            result["nli_status"] = "unavailable"
+            result["nli_message"] = "Local NLI unavailable, busy or failed. Offline results retained; no model predictions returned."
     return result
 
 

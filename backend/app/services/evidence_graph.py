@@ -10,7 +10,8 @@ from datetime import datetime, timezone
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from app.services.evidence_reasoning import reason_pair, LABELS, LIMITATIONS as REASONING_LIMITATIONS
+from app.services.evidence_reasoning import LABELS
+from app.services.contextual_reasoning import contextual_pair, LIMITATIONS as REASONING_LIMITATIONS, VERSION as REASONING_VERSION, METHOD as REASONING_METHOD
 from app.services.claim_dna import build_claim_dna, fingerprint, normalize, tokens, compare_claims
 
 MAX_ARTICLES = 30
@@ -104,7 +105,7 @@ def matching_passages(claim: str, title: str, description: str, *, truncated: bo
             candidates.append({"field": field, "text": passage, "lexical_recall": round(recall, 4),
                                "shared_terms": sorted(shared)[:20], "support_cues": cues_for,
                                "challenge_cues": cues_against, "mutation_signals": signals,
-                               "eligible": eligible, "reasoning": ({"label": "insufficient", "rule": "truncated_source", "explanation": "The source text was shortened; complete wording is required.", "reporting": "unattributed", "quantity_comparison": None} if truncated else reason_pair(claim, passage))})
+                               "eligible": eligible, "reasoning": ({"label": "insufficient", "rule": "truncated_source", "explanation": "The source text was shortened; complete wording is required.", "reporting": "unattributed", "quantity_comparison": None} if truncated else contextual_pair(claim, passage))})
     eligible_rows = [p for p in candidates if p["eligible"]]
     support = any(p["support_cues"] for p in eligible_rows)
     challenge = any(p["challenge_cues"] for p in eligible_rows)
@@ -243,7 +244,7 @@ def build_evidence_graph(claim: str, articles: list[dict[str, Any]], *, provenan
         "groups": groups, "timeline": timeline, "claim_dna": dna,
         "review": {"state": review_state, "groups_with_support_cues": len(support_groups),
                    "groups_with_challenge_cues": len(challenge_groups), "groups_with_both": len(support_groups & challenge_groups)},
-        "reasoning": {"version": "evidence-reasoning-v1", "method": "conservative_frame_rules",
+        "reasoning": {"version": REASONING_VERSION, "method": REASONING_METHOD,
                       "passage_counts": {label: passage_counts[label] for label in LABELS},
                       "passages_returned": sum(passage_counts.values()), "passages_total": sum(record["passages_total"] for record in records),
                       "groups_with_support_candidates": len(aligned_support), "groups_with_contradiction_candidates": len(aligned_challenge),

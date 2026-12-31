@@ -14,14 +14,15 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from app.services.claim_dna import normalize, tokens
 from app.services.evidence_graph import citation_url
-from app.services.evidence_reasoning import reason_pair
+from app.services.contextual_reasoning import contextual_pair, VERSION as REASONING_VERSION
 
-VERSION = "source-provenance-v1"
+VERSION = "source-provenance-v2"
 MAX_DOCUMENTS = 12
 MAX_BODY = 25_000
 MAX_PASSAGES = 5
 MAX_EXCERPT = 280
 LIMITATIONS = [
+    "Contextual reasoning uses limited typed measurement and multilingual closure grammars. It is not general translation or a truth verdict.",
     "Document roles, publisher names, dates and canonical metadata are declared or page-reported, not independently authenticated.",
     "Earliest means earliest possible in the dated records supplied here; undated or missing records may precede it. No true origin or transmission order is proven.",
     "A hyperlink or submitted reference documents a reference candidate, not who copied whom or verified source ownership.",
@@ -87,7 +88,7 @@ def _passages(claim: str, body: str) -> tuple[list[dict], int]:
             text = body[begin:finish]
             complete = len(text) <= MAX_EXCERPT and text.endswith((".", "!", "?", "।"))
             excerpt = text[:MAX_EXCERPT]
-            reason = reason_pair(claim, text) if complete else {"label": "insufficient", "rule": "bounded_or_incomplete_passage", "explanation": "The displayed passage is incomplete or exceeds the bounded excerpt size.", "reporting": "unattributed", "quantity_comparison": None}
+            reason = contextual_pair(claim, text) if complete else {"label": "insufficient", "rule": "bounded_or_incomplete_passage", "explanation": "The displayed passage is incomplete or exceeds the bounded excerpt size.", "reporting": "unattributed", "quantity_comparison": None}
             shared = terms & tokens(text)
             spans.append({"start": begin, "end": begin+len(excerpt), "passage_end": finish,
                           "excerpt": excerpt, "excerpt_sha256": sha(excerpt), "complete_passage": complete,
@@ -209,7 +210,7 @@ def build_provenance(claim: str, documents: list[dict], *, mode: str, failures: 
     for r in records:
         r.pop("reference_key")
     counts = Counter(p["reasoning"]["label"] for r in records for p in r["passages"])
-    return {"version": VERSION, "mode": mode, "claim": claim, "documents": records,
+    return {"version": VERSION, "reasoning_version": REASONING_VERSION, "mode": mode, "claim": claim, "documents": records,
             "reference_edges": reference_edges, "unresolved_references": unresolved_refs,
             "dependency_edges": dependencies, "groups": group_rows, "earliest_candidates": earliest,
             "primary_review_leads": primary_leads, "failures": failures or [],

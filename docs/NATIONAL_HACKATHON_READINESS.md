@@ -95,8 +95,14 @@ For optional demo persistence in a separate synthetic-data database, apply `back
 - Persistent case lifecycle, exact authorized text snapshots, server-generated source-trail reports and stale-write protection. Private export, bounded activity history, explicit expiry and cascading deletion.
 - No public signup, MFA, multi-instance storage, scheduled purge, provider cost quotas or production security certification. [Setup and verified boundaries](PRIVATE_INVESTIGATIONS.md).
 
+### Milestone 11: contextual evidence reasoning (Phase 10 implemented)
+
+- Typed context, measurement and limited multilingual closure grammars integrated into reasoning, evidence graph and source provenance. Preserve old baseline and exact evidence offsets.
+- Known 17-pair public-source challenge improves 8/17 to 15/17; 42 authored contextual contracts pass. These are developer-labeled, not independent accuracy estimates.
+- Optional NLI disagreement review, explicit unavailable state, reviewed-revision provisioning with file checksums, and external labeled pair evaluation CLI. No actual neural weights or independent dataset run in this milestone. [Method and evaluation](CONTEXTUAL_EVIDENCE_REASONING.md).
+
 ### Next milestones (not implemented)
-1. Provision and independently evaluate multilingual NLI and evidence relations; improve coverage before making accuracy claims.
+1. Run actual provisioned multilingual NLI and independently labeled held-out evidence relation evaluation; calibrate and test on real misinformation domains, including Marathi.
 2. Production-grade persistence/identity, scheduled cleanup, provider cost controls, distributed quotas and deployment security.
 3. Persistent monitored narratives and campaign-risk baselines across authorized sources; no unverified attribution to people.
 4. Validate live approved retrieval with deployment egress controls and authorized sources.

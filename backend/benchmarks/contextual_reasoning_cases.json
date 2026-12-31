@@ -1,0 +1,296 @@
+[
+  {
+    "id": "duration-paraphrase",
+    "language": "en",
+    "claim": "The conference lasts 2 hours.",
+    "passage": "The duration of the conference is 120 minutes.",
+    "expected": "support_candidate"
+  },
+  {
+    "id": "duration-change",
+    "language": "en",
+    "claim": "The conference lasts 2 hours.",
+    "passage": "The duration of the conference is 90 minutes.",
+    "expected": "contradiction_candidate"
+  },
+  {
+    "id": "duration-entity",
+    "language": "en",
+    "claim": "The conference lasts 2 hours.",
+    "passage": "The duration of the workshop is 90 minutes.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "duration-compound",
+    "language": "en",
+    "claim": "The training lasts 150 minutes.",
+    "passage": "The training lasts 2 hours and 30 minutes.",
+    "expected": "support_candidate"
+  },
+  {
+    "id": "duration-compound-change",
+    "language": "en",
+    "claim": "The training lasts 150 minutes.",
+    "passage": "The training lasts 2 hours and 15 minutes.",
+    "expected": "contradiction_candidate"
+  },
+  {
+    "id": "duration-repeat-unit",
+    "language": "en",
+    "claim": "The training lasts 2 hours.",
+    "passage": "The training lasts 1 hour and 1 hour.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "duration-bad-subunit",
+    "language": "en",
+    "claim": "The training lasts 2 hours.",
+    "passage": "The training lasts 1 hour and 60 minutes.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "duration-range",
+    "language": "en",
+    "claim": "The training lasts 2 hours.",
+    "passage": "The training lasts 1 to 3 hours.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "duration-approx",
+    "language": "en",
+    "claim": "The training lasts 2 hours.",
+    "passage": "The duration of the training is around 3 hours.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "duration-at-least",
+    "language": "en",
+    "claim": "The training lasts 2 hours.",
+    "passage": "The duration of the training is at least 3 hours.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "duration-qualifier",
+    "language": "en",
+    "claim": "The morning training lasts 2 hours.",
+    "passage": "The duration of the evening training is 2 hours.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "distance-max",
+    "language": "en",
+    "claim": "The lake has a maximum depth of 12 meters.",
+    "passage": "The maximum depth of the lake is 1200 cm.",
+    "expected": "support_candidate"
+  },
+  {
+    "id": "distance-max-change",
+    "language": "en",
+    "claim": "The lake has a maximum depth of 12 meters.",
+    "passage": "The maximum depth of the lake is 15 meters.",
+    "expected": "contradiction_candidate"
+  },
+  {
+    "id": "distance-average",
+    "language": "en",
+    "claim": "The lake has a maximum depth of 12 meters.",
+    "passage": "The average depth of the lake is 12 meters.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "distance-property",
+    "language": "en",
+    "claim": "The lake has a maximum depth of 12 meters.",
+    "passage": "The maximum width of the lake is 12 meters.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "distance-alt",
+    "language": "en",
+    "claim": "The average distance from Port A to Port B is 1609.344 meters.",
+    "passage": "The average distance from Port A to Port B is 1 mile (1609.344 meters).",
+    "expected": "support_candidate"
+  },
+  {
+    "id": "distance-reference",
+    "language": "en",
+    "claim": "The average distance from Port A to Port B is 1 mile.",
+    "passage": "Port A is an average of 1 mile away from Port C.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "distance-implicit",
+    "language": "en",
+    "claim": "The average distance from Port A to Port B is 1 mile.",
+    "passage": "Port A is an average of 1 mile away.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "distance-alt-inconsistent",
+    "language": "en",
+    "claim": "Port A is an average of 100 kilometers away.",
+    "passage": "Port A is an average of 1 mile (100 kilometers) away.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "distance-alt-near",
+    "language": "en",
+    "claim": "Port A is an average of 1610 meters away.",
+    "passage": "Port A is an average of 1 mile (1609 meters) away.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "distance-bad-grouping",
+    "language": "en",
+    "claim": "The bridge has a maximum length of 12000 meters.",
+    "passage": "The maximum length of the bridge is 12,00 meters.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "mass-paraphrase",
+    "language": "en",
+    "claim": "The shipment has a mass of 1 kilogram.",
+    "passage": "The shipment weighs 1000 grams.",
+    "expected": "support_candidate"
+  },
+  {
+    "id": "mass-entity",
+    "language": "en",
+    "claim": "The shipment has a mass of 1 kilogram.",
+    "passage": "The package weighs 1000 grams.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "mass-unsupported",
+    "language": "en",
+    "claim": "The shipment has a mass of 1 kilogram.",
+    "passage": "The shipment weighs 1 kilometer.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "orbit-scope",
+    "language": "en",
+    "claim": "The orbital period of Probe A around Planet B is 24 hours.",
+    "passage": "Probe A completes an orbit of Planet C every 24 hours.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "orbit-period",
+    "language": "en",
+    "claim": "The orbital period of Probe A around Planet B is 24 hours.",
+    "passage": "Probe A completes an orbit of Planet B every 1 day.",
+    "expected": "support_candidate"
+  },
+  {
+    "id": "closure-en-hi",
+    "language": "en-hi",
+    "claim": "The road will be closed for 2 hours.",
+    "passage": "सड़क १२० मिनट बंद रहेगी।",
+    "expected": "support_candidate"
+  },
+  {
+    "id": "closure-hi-mr",
+    "language": "hi-mr",
+    "claim": "सड़क २ घंटे बंद रहेगी।",
+    "passage": "रस्ता ३ तास बंद राहणार आहे.",
+    "expected": "contradiction_candidate"
+  },
+  {
+    "id": "closure-en-mr",
+    "language": "en-mr",
+    "claim": "The metro service will be suspended for 2 hours tomorrow for maintenance.",
+    "passage": "देखभालीसाठी उद्या मेट्रो सेवा १२० मिनिटे बंद राहणार आहे.",
+    "expected": "support_candidate"
+  },
+  {
+    "id": "closure-time",
+    "language": "en-hi",
+    "claim": "The road will be closed for 2 hours tomorrow.",
+    "passage": "आज सड़क २ घंटे बंद रहेगी।",
+    "expected": "insufficient"
+  },
+  {
+    "id": "closure-purpose",
+    "language": "en-hi",
+    "claim": "The road will be closed for 2 hours for maintenance.",
+    "passage": "सड़क २ घंटे बंद रहेगी।",
+    "expected": "insufficient"
+  },
+  {
+    "id": "closure-entity",
+    "language": "hi-mr",
+    "claim": "सड़क २ घंटे बंद रहेगी।",
+    "passage": "पूल २ तास बंद राहणार आहे.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "closure-negation",
+    "language": "en-hi",
+    "claim": "The road will be closed for 2 hours.",
+    "passage": "सड़क २ घंटे बंद नहीं रहेगी।",
+    "expected": "contradiction_candidate"
+  },
+  {
+    "id": "closure-negation-amount",
+    "language": "en-mr",
+    "claim": "The road will be closed for 2 hours.",
+    "passage": "रस्ता ३ तास बंद राहणार नाही.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "closure-uncertain",
+    "language": "hi",
+    "claim": "शायद सड़क २ घंटे बंद रहेगी।",
+    "passage": "शायद सड़क ३ घंटे बंद रहेगी।",
+    "expected": "insufficient"
+  },
+  {
+    "id": "closure-uncertain-mr",
+    "language": "mr",
+    "claim": "कदाचित रस्ता २ तास बंद राहणार आहे.",
+    "passage": "कदाचित रस्ता ३ तास बंद राहणार आहे.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "closure-unknown-alias",
+    "language": "en-hi",
+    "claim": "The auditorium will be closed for 2 hours.",
+    "passage": "सभागार २ घंटे बंद रहेगा।",
+    "expected": "insufficient"
+  },
+  {
+    "id": "closure-date-scope",
+    "language": "en",
+    "claim": "The road will be closed for 2 hours tomorrow.",
+    "passage": "The road will close for 2 hours today.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "attribution",
+    "language": "en",
+    "claim": "The training lasts 2 hours.",
+    "passage": "A reporter claims the duration of the training is 2 hours.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "compound-clause",
+    "language": "en",
+    "claim": "The training lasts 2 hours.",
+    "passage": "The duration of the training is 2 hours and the hall is closed.",
+    "expected": "insufficient"
+  },
+  {
+    "id": "question",
+    "language": "en",
+    "claim": "The training lasts 2 hours.",
+    "passage": "Does the duration of the training equal 2 hours?",
+    "expected": "insufficient"
+  },
+  {
+    "id": "ellipsis",
+    "language": "en",
+    "claim": "The training lasts 2 hours.",
+    "passage": "The duration of the training is 2 hours...",
+    "expected": "insufficient"
+  }
+]

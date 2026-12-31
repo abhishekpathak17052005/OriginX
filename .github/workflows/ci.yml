@@ -23,6 +23,7 @@ jobs:
       - run: python -m pytest -q
       - run: python scripts/benchmark_evidence_reasoning.py --check
       - run: python scripts/benchmark_public_sources.py
+      - run: python scripts/benchmark_contextual_reasoning.py --check
       - run: python scripts/verify_demo.py --iterations 3
   frontend:
     runs-on: ubuntu-latest

@@ -1,5 +1,7 @@
 # Phase 8 — Source provenance and document evidence
 
+Phase 10 upgrades newly generated source trail reports to contextual evidence reasoning v2. Existing saved reports retain their original version; rebuild to use the new engine. See [Phase 10](CONTEXTUAL_EVIDENCE_REASONING.md).
+
 ## What is delivered
 
 The source trail lab distinguishes **observed document text**, **explicit references**, and **possible dependencies**. It does not identify the original author, authenticate a publisher, reconstruct actual diffusion or issue a fact verdict.
