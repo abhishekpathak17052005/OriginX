@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import ipaddress
+import json
 import re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -194,6 +195,7 @@ def build_evidence_graph(claim: str, articles: list[dict[str, Any]], *, provenan
         collected[article_id] = {
             "id": article_id, "kind": "article", "label": title or snippet[:120], "title": title,
             "description": snippet, "url": url if provenance != "synthetic" else None,
+            "source_snapshot": {"kind": "displayed_snippet", "sha256": hashlib.sha256(json.dumps([title, snippet], ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()},
             "canonical_url": canonical, "domain": domain, "publisher": source, "publisher_key": publisher_key,
             "source_id": source_id, "duplicate_observations": 1, "text_truncated": text_truncated, **day, **result,
         }

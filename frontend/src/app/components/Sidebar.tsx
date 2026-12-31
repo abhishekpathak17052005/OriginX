@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router';
 import { useState, useEffect } from 'react';
-import { LayoutDashboard, Search, History, Settings, Fingerprint, Newspaper, Link2, Dna, Network, Scale, Activity, BellRing, ScanSearch, FlaskConical, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Search, History, Settings, Fingerprint, Newspaper, Link2, Dna, Network, Scale, Route, Activity, BellRing, ScanSearch, FlaskConical, Menu, X } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
 
 export function Sidebar() {
@@ -26,6 +26,7 @@ export function Sidebar() {
       { icon: Dna, label: 'Claim DNA Lab', path: '/claim-dna' },
       { icon: Network, label: 'Evidence intelligence', path: '/evidence-graph' },
       { icon: Scale, label: 'Evidence reasoning', path: '/evidence-reasoning' },
+      { icon: Route, label: 'Source provenance', path: '/source-provenance' },
       { icon: Activity, label: 'Narrative evolution', path: '/narrative-evolution' },
       { icon: BellRing, label: 'Risk alerts & replay', path: '/risk-alerts' },
       { icon: ScanSearch, label: 'Media forensics', path: '/media-forensics' },
