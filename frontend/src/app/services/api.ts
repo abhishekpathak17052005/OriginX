@@ -478,6 +478,10 @@ function normalizeApiBaseUrl(value?: string): string {
 
 const API_BASE_URL = normalizeApiBaseUrl(viteEnv?.VITE_API_BASE_URL);
 
+export class ApiError extends Error {
+  constructor(message: string, public status: number) { super(message); this.name = "ApiError"; }
+}
+
 async function requestJson<T>(path: string, options?: RequestInit): Promise<T> {
   const isFormData = typeof FormData !== "undefined" && options?.body instanceof FormData;
   const headers = isFormData
@@ -519,7 +523,7 @@ async function requestJson<T>(path: string, options?: RequestInit): Promise<T> {
             return typeof detail === "string" ? detail : "Invalid request";
           })()
         : `HTTP ${response.status}`;
-    throw new Error(detail);
+    throw new ApiError(detail, response.status);
   }
 
   return payload as T;
@@ -669,3 +673,36 @@ export function runDemoCase(): Promise<DemoCaseReport> {
     signal: AbortSignal.timeout(30000),
   });
 }
+
+
+// Private investigation workspace. Bearer tokens are passed explicitly and never stored on disk.
+export type CaseState = "open" | "in_review" | "closed";
+export interface CaseSession { access_token: string; username: string; expires_at: number; token_type: "bearer" }
+export interface CaseSummary {
+  id: string; title: string; claim: string; state: CaseState; created_at: number; updated_at: number;
+  expires_at: number; version: number; report_at: number | null; report_sha256: string | null; document_count: number;
+}
+export interface CaseDetail extends CaseSummary {
+  notes: string;
+  documents: {id: string; document: ProvenanceInput; body_sha256: string; created_at: number}[];
+  audit: {seq: number; event: string; document_id: string | null; created_at: number}[];
+  report: ProvenanceReport | null;
+}
+export function caseCapabilities() {
+  return requestJson<{status: "disabled" | "configured_not_verified"; max_cases: number; max_documents_per_case: number; retention_options_days: number[]}>("/cases/capabilities", {credentials:"omit", signal: AbortSignal.timeout(10000)});
+}
+export function caseLogin(username: string, password: string) {
+  return requestJson<CaseSession>("/cases/session/login", {method:"POST", body: JSON.stringify({username,password}), credentials:"omit", signal: AbortSignal.timeout(15000)});
+}
+function caseRequest<T>(path: string, token: string, method = "GET", data?: unknown): Promise<T> {
+  return requestJson<T>(path, {method, credentials:"omit", headers: {"Content-Type":"application/json", Authorization: `Bearer ${token}`}, body: data === undefined ? undefined : JSON.stringify(data), signal: AbortSignal.timeout(90000)});
+}
+export const caseLogout = (token: string) => caseRequest<{status:string}>("/cases/session/logout",token,"POST");
+export const listCases = (token: string) => caseRequest<{cases:CaseSummary[]}>("/cases",token);
+export const readCase = (token:string,id:string) => caseRequest<CaseDetail>(`/cases/${id}`,token);
+export const createCase = (token:string,input:{title:string;claim:string;retention_days:7|30|90;authorized:true}) => caseRequest<CaseDetail>("/cases",token,"POST",input);
+export const changeCase = (token:string,id:string,input:{title:string;notes:string;state:CaseState;version:number}) => caseRequest<CaseDetail>(`/cases/${id}`,token,"PATCH",input);
+export const addCaseDocument = (token:string,id:string,document:ProvenanceInput,version:number) => caseRequest<CaseDetail>(`/cases/${id}/documents`,token,"POST",{document,version,authorized:true});
+export const deleteCaseDocument = (token:string,id:string,documentId:string,version:number) => caseRequest<CaseDetail>(`/cases/${id}/documents/${documentId}`,token,"DELETE",{version});
+export const analyzeCase = (token:string,id:string,version:number) => caseRequest<CaseDetail>(`/cases/${id}/analyze`,token,"POST",{version});
+export const deleteCase = (token:string,id:string,version:number) => caseRequest<{status:string}>(`/cases/${id}`,token,"DELETE",{version});

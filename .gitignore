@@ -51,3 +51,11 @@ Thumbs.db
 backend/models/
 
 backend/benchmarks/local_result.json
+
+# Private local investigation data: never commit it.
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*

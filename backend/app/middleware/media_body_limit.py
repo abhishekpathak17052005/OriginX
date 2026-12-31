@@ -35,7 +35,7 @@ class RequestBodyLimitMiddleware:
         path = scope["path"].rstrip("/") or "/"
         method = scope["method"]
         limit = self.limits.get(path, self.default_limit) if method in {"POST", "PUT", "PATCH", "DELETE"} else None
-        expensive = limit is not None or (method == "GET" and path in {"/analysis/trending-news", "/dashboard/summary", "/dashboard/monthly-count", "/history/verifications", "/test-db/status", "/test-db/history"})
+        expensive = limit is not None or (method == "GET" and (path == "/cases" or path.startswith("/cases/"))) or (method == "GET" and path in {"/analysis/trending-news", "/dashboard/summary", "/dashboard/monthly-count", "/history/verifications", "/test-db/status", "/test-db/history"})
 
         async def reject(status, message):
             response = JSONResponse({"detail": message}, status_code=status,

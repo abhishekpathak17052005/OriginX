@@ -89,9 +89,15 @@ For optional demo persistence in a separate synthetic-data database, apply `back
 - Five-source public-excerpt challenge with 17 developer-labeled claim variants: 8/17 label matches, only 3 directional predictions, 9 relevant cases abstained. No independent accuracy validation or live retrieval test.
 - Integrated fifth stage in the fictional guided demo; [scope, method and measured limitations](SOURCE_PROVENANCE.md).
 
+### Milestone 10: authenticated private case workspace (Phase 9 implemented)
+
+- Opt-in SQLite pilot with operator-provisioned analysts, salted scrypt credentials, expiring hashed bearer sessions and owner isolation. Public analysis remains stateless by default.
+- Persistent case lifecycle, exact authorized text snapshots, server-generated source-trail reports and stale-write protection. Private export, bounded activity history, explicit expiry and cascading deletion.
+- No public signup, MFA, multi-instance storage, scheduled purge, provider cost quotas or production security certification. [Setup and verified boundaries](PRIVATE_INVESTIGATIONS.md).
+
 ### Next milestones (not implemented)
-1. User authentication, per-user case ownership, access controls, retention/deletion and provider cost controls.
-2. Provision and independently evaluate multilingual NLI and evidence relations; improve coverage before making accuracy claims.
+1. Provision and independently evaluate multilingual NLI and evidence relations; improve coverage before making accuracy claims.
+2. Production-grade persistence/identity, scheduled cleanup, provider cost controls, distributed quotas and deployment security.
 3. Persistent monitored narratives and campaign-risk baselines across authorized sources; no unverified attribution to people.
 4. Validate live approved retrieval with deployment egress controls and authorized sources.
 5. Signed multimedia provenance, video/audio support, realistic independent image pair evaluation, isolated decoding and active URL analysis, and end-to-end performance/security testing.

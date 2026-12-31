@@ -12,6 +12,7 @@ def health_check() -> dict[str, str]:
 def capabilities() -> dict:
     from app.config import settings
     from app.services.local_nli import model_configured
+    from app.services.case_store import configured as cases_configured
     from app.services.approved_evidence import configured_sources, AcquisitionError
     try:
         approved = "configured_not_verified" if configured_sources() else "not_configured"
@@ -35,5 +36,6 @@ def capabilities() -> dict:
         },
         "approved_evidence": approved,
         "local_nli": state(model_configured()),
+        "private_cases": state(cases_configured()),
         "limiter": "per_process" if settings.RATE_LIMIT_ENABLED else "disabled",
     }
