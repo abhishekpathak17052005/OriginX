@@ -3,6 +3,7 @@ import { FlaskConical, Scale, Loader2, Download } from 'lucide-react';
 import { Sidebar } from '../components/Sidebar';
 import { NliValidationPanel } from '../components/NliValidationPanel';
 import { NliTrainingPanel } from '../components/NliTrainingPanel';
+import { DatasetReviewPanel } from '../components/DatasetReviewPanel';
 import { ReasoningResult, reasoningLabels } from '../components/ReasoningResult';
 import { analyzeEvidenceReasoning, type ReasoningReport, type ReasoningLabel } from '../services/api';
 
@@ -40,6 +41,7 @@ export function EvidenceReasoningLab() {
       </header>
       <NliValidationPanel/>
       <NliTrainingPanel/>
+      <DatasetReviewPanel/>
       <section className="ox-card p-5 space-y-4">
         <h2 className="font-semibold flex items-center gap-2"><FlaskConical size={18} className="text-blue-700"/> Fixed fictional case</h2>
         <p className="text-sm text-slate-600">Try a metro notice in one language at a time. No external API or model needed.</p>

@@ -115,6 +115,8 @@ The Evidence Reasoning Lab contains a recorded real CPU NLI evaluation over exte
 
 [OriginX NLI v1 experimental adapter](backend/model_adapters/originx-nli-v1/README.md) records actual low-rank CPU training, validation-only checkpoint selection, event-held-out comparison, downloadable safetensors weights, and replay instructions. Results are also visible in the Evidence Reasoning Lab. The frozen runtime remains unchanged; independent annotation and external regression are pending.
 
+[Dataset review workflow](docs/DATASET_REVIEW.md): generate shuffled private reviewer packets for two independent first-pass judgments per row, review them locally in the Evidence Reasoning Lab browser workbench, compute agreement, adjudicate conflicts, and export reviewed candidates only after resolution. No human annotation is claimed yet; candidate files and reviewer notes stay outside Git.
+
 ## Interpreting findings
 
 - **Check the cited passages.** Scores and rule outputs help prioritize review. Coverage gaps, contradictory reports, and shared reporting affect what the evidence supports.
