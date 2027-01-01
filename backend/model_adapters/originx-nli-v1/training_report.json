@@ -1,0 +1,3899 @@
+{
+  "protocol": "originx-v1-lora-fixed-2027-01",
+  "scope": "Experimental sentence-pair relation classification; not misinformation detection.",
+  "status": "experimental_only",
+  "production_model_changed": false,
+  "dataset": {
+    "version": "originx-claim-evidence-v1.0.0",
+    "manifest_sha256": "29bce58d4da606f3388201d28b87c0bed052f83e7cfff1017e478b4e3f97b6ab",
+    "rows": {
+      "train": 216,
+      "validation": 54,
+      "test": 54
+    },
+    "groups": {
+      "train": [
+        "aditya_l1",
+        "ajanta",
+        "astrosat",
+        "chandrayaan3",
+        "environment_day",
+        "first_railway",
+        "kaziranga",
+        "project_tiger",
+        "sslv_d2",
+        "supreme_court",
+        "taj_mahal",
+        "western_ghats"
+      ],
+      "validation": [
+        "ellora",
+        "mars_orbiter",
+        "sundarbans"
+      ],
+      "test": [
+        "ocean",
+        "science_day",
+        "spadex"
+      ]
+    },
+    "split_sha256": {
+      "train": "48eea2d24507a6df22d885aa688043dcc3f634f3283821381fd45b424444425e",
+      "validation": "0eb844446f8302c378ce11c18a48149e00e62ed7511fa3b72c787248c56bf15a",
+      "test": "9d59651634e7c3ef6a0c085f9fa090701748a1cbea82359842ac98fa159ad692"
+    },
+    "independent_label_review": false,
+    "independent_translation_review": false
+  },
+  "base": {
+    "id": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+    "weights_sha256": "91b323ccf247ec1e3b5925d566230bae7c52de8147e6062b42e250089a3fc80b"
+  },
+  "adapter": {
+    "filename": "adapter.safetensors",
+    "sha256": "9fdb6d3868f32ed3cdff247ff067ee8a23fa1e7449d33fde3f963da21dca20bd",
+    "bytes": 54972,
+    "trainable_parameters": 13443,
+    "total_parameters_including_adapter": 107007363,
+    "targets": [
+      "roberta.encoder.layer.4.attention.self.query",
+      "roberta.encoder.layer.4.attention.self.value",
+      "roberta.encoder.layer.5.attention.self.query",
+      "roberta.encoder.layer.5.attention.self.value"
+    ],
+    "classifier": "classifier.out_proj",
+    "reloaded": true
+  },
+  "hyperparameters": {
+    "seed": 42,
+    "epochs": 8,
+    "batch_size": 12,
+    "rank": 4,
+    "alpha": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "cpu_threads": 2,
+    "dropout": "disabled",
+    "max_tokens": 512
+  },
+  "selection": "Highest validation ungated macro F1; ties: fewer gated contradiction-to-entailment errors, then earliest epoch.",
+  "selected_epoch": 7,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7859501954582002,
+      "validation": {
+        "top1": {
+          "correct": 38,
+          "total": 54,
+          "decided": 54,
+          "macro_f1": 0.6875,
+          "directional": {
+            "predictions": 24,
+            "correct": 20,
+            "incorrect": 4,
+            "precision": 0.8333333333333334
+          },
+          "contradiction_as_entailment": 1
+        },
+        "runtime_gate": {
+          "correct": 20,
+          "total": 54,
+          "decided": 22,
+          "macro_f1": 0.4015444015444016,
+          "directional": {
+            "predictions": 3,
+            "correct": 3,
+            "incorrect": 0,
+            "precision": 1.0
+          },
+          "contradiction_as_entailment": 0
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5184623301029205,
+      "validation": {
+        "top1": {
+          "correct": 39,
+          "total": 54,
+          "decided": 54,
+          "macro_f1": 0.7102150537634409,
+          "directional": {
+            "predictions": 27,
+            "correct": 21,
+            "incorrect": 6,
+            "precision": 0.7777777777777778
+          },
+          "contradiction_as_entailment": 2
+        },
+        "runtime_gate": {
+          "correct": 18,
+          "total": 54,
+          "decided": 20,
+          "macro_f1": 0.31578947368421056,
+          "directional": {
+            "predictions": 0,
+            "correct": 0,
+            "incorrect": 0,
+            "precision": null
+          },
+          "contradiction_as_entailment": 0
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4667413698302375,
+      "validation": {
+        "top1": {
+          "correct": 39,
+          "total": 54,
+          "decided": 54,
+          "macro_f1": 0.7074038738206654,
+          "directional": {
+            "predictions": 26,
+            "correct": 21,
+            "incorrect": 5,
+            "precision": 0.8076923076923077
+          },
+          "contradiction_as_entailment": 2
+        },
+        "runtime_gate": {
+          "correct": 18,
+          "total": 54,
+          "decided": 20,
+          "macro_f1": 0.31578947368421056,
+          "directional": {
+            "predictions": 0,
+            "correct": 0,
+            "incorrect": 0,
+            "precision": null
+          },
+          "contradiction_as_entailment": 0
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4124676287174225,
+      "validation": {
+        "top1": {
+          "correct": 40,
+          "total": 54,
+          "decided": 54,
+          "macro_f1": 0.7292929292929292,
+          "directional": {
+            "predictions": 27,
+            "correct": 22,
+            "incorrect": 5,
+            "precision": 0.8148148148148148
+          },
+          "contradiction_as_entailment": 2
+        },
+        "runtime_gate": {
+          "correct": 19,
+          "total": 54,
+          "decided": 21,
+          "macro_f1": 0.3508771929824562,
+          "directional": {
+            "predictions": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "precision": 1.0
+          },
+          "contradiction_as_entailment": 0
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.38083110625545186,
+      "validation": {
+        "top1": {
+          "correct": 40,
+          "total": 54,
+          "decided": 54,
+          "macro_f1": 0.7301587301587301,
+          "directional": {
+            "predictions": 30,
+            "correct": 22,
+            "incorrect": 8,
+            "precision": 0.7333333333333333
+          },
+          "contradiction_as_entailment": 2
+        },
+        "runtime_gate": {
+          "correct": 19,
+          "total": 54,
+          "decided": 21,
+          "macro_f1": 0.3508771929824562,
+          "directional": {
+            "predictions": 1,
+            "correct": 1,
+            "incorrect": 0,
+            "precision": 1.0
+          },
+          "contradiction_as_entailment": 0
+        }
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.35161054962211186,
+      "validation": {
+        "top1": {
+          "correct": 37,
+          "total": 54,
+          "decided": 54,
+          "macro_f1": 0.6344190726585196,
+          "directional": {
+            "predictions": 25,
+            "correct": 19,
+            "incorrect": 6,
+            "precision": 0.76
+          },
+          "contradiction_as_entailment": 5
+        },
+        "runtime_gate": {
+          "correct": 27,
+          "total": 54,
+          "decided": 30,
+          "macro_f1": 0.5299145299145299,
+          "directional": {
+            "predictions": 9,
+            "correct": 9,
+            "incorrect": 0,
+            "precision": 1.0
+          },
+          "contradiction_as_entailment": 0
+        }
+      }
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.32020270576079685,
+      "validation": {
+        "top1": {
+          "correct": 42,
+          "total": 54,
+          "decided": 54,
+          "macro_f1": 0.7712543554006969,
+          "directional": {
+            "predictions": 31,
+            "correct": 24,
+            "incorrect": 7,
+            "precision": 0.7741935483870968
+          },
+          "contradiction_as_entailment": 2
+        },
+        "runtime_gate": {
+          "correct": 23,
+          "total": 54,
+          "decided": 25,
+          "macro_f1": 0.47769423558897245,
+          "directional": {
+            "predictions": 5,
+            "correct": 5,
+            "incorrect": 0,
+            "precision": 1.0
+          },
+          "contradiction_as_entailment": 0
+        }
+      }
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.23889385743273628,
+      "validation": {
+        "top1": {
+          "correct": 40,
+          "total": 54,
+          "decided": 54,
+          "macro_f1": 0.7292929292929292,
+          "directional": {
+            "predictions": 27,
+            "correct": 22,
+            "incorrect": 5,
+            "precision": 0.8148148148148148
+          },
+          "contradiction_as_entailment": 2
+        },
+        "runtime_gate": {
+          "correct": 25,
+          "total": 54,
+          "decided": 28,
+          "macro_f1": 0.50944669365722,
+          "directional": {
+            "predictions": 7,
+            "correct": 7,
+            "incorrect": 0,
+            "precision": 1.0
+          },
+          "contradiction_as_entailment": 0
+        }
+      }
+    }
+  ],
+  "validation": {
+    "frozen": {
+      "top1": {
+        "overall": {
+          "total": 54,
+          "correct": 39,
+          "decided": 54,
+          "unresolved": 0,
+          "accuracy_counting_unresolved_as_incorrect": 0.7222222222222222,
+          "coverage": 1.0,
+          "accuracy_when_decided": 0.7222222222222222,
+          "per_label": {
+            "entailment": {
+              "actual": 18,
+              "predicted": 18,
+              "correct": 14,
+              "precision": 0.7777777777777778,
+              "recall": 0.7777777777777778,
+              "f1": 0.7777777777777778
+            },
+            "contradiction": {
+              "actual": 18,
+              "predicted": 8,
+              "correct": 7,
+              "precision": 0.875,
+              "recall": 0.3888888888888889,
+              "f1": 0.5384615384615385
+            },
+            "neutral": {
+              "actual": 18,
+              "predicted": 28,
+              "correct": 18,
+              "precision": 0.6428571428571429,
+              "recall": 1.0,
+              "f1": 0.782608695652174
+            }
+          },
+          "confusion_matrix": {
+            "entailment": {
+              "entailment": 14,
+              "contradiction": 1,
+              "neutral": 3,
+              "unresolved": 0
+            },
+            "contradiction": {
+              "entailment": 4,
+              "contradiction": 7,
+              "neutral": 7,
+              "unresolved": 0
+            },
+            "neutral": {
+              "entailment": 0,
+              "contradiction": 0,
+              "neutral": 18,
+              "unresolved": 0
+            }
+          },
+          "macro_f1": 0.6996160039638301,
+          "directional": {
+            "predictions": 26,
+            "correct": 21,
+            "incorrect": 5,
+            "precision": 0.8076923076923077
+          }
+        },
+        "by_language": {
+          "en": {
+            "total": 18,
+            "correct": 10,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.5555555555555556,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.5555555555555556,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 3,
+                "correct": 3,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 1,
+                "precision": 0.5,
+                "recall": 0.16666666666666666,
+                "f1": 0.25
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 13,
+                "correct": 6,
+                "precision": 0.46153846153846156,
+                "recall": 1.0,
+                "f1": 0.631578947368421
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 3,
+                "contradiction": 1,
+                "neutral": 2,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 1,
+                "neutral": 5,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.5160818713450293,
+            "directional": {
+              "predictions": 5,
+              "correct": 4,
+              "incorrect": 1,
+              "precision": 0.8
+            }
+          },
+          "hi": {
+            "total": 18,
+            "correct": 14,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.7777777777777778,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.7777777777777778,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 5,
+                "precision": 0.7142857142857143,
+                "recall": 0.8333333333333334,
+                "f1": 0.7692307692307692
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 3,
+                "correct": 3,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 8,
+                "correct": 6,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 5,
+                "contradiction": 0,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 2,
+                "contradiction": 3,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.7643467643467643,
+            "directional": {
+              "predictions": 10,
+              "correct": 8,
+              "incorrect": 2,
+              "precision": 0.8
+            }
+          },
+          "mr": {
+            "total": 18,
+            "correct": 15,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.8333333333333334,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.8333333333333334,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 8,
+                "correct": 6,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 3,
+                "correct": 3,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 6,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 6,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 2,
+                "contradiction": 3,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.8156288156288156,
+            "directional": {
+              "predictions": 11,
+              "correct": 9,
+              "incorrect": 2,
+              "precision": 0.8181818181818182
+            }
+          }
+        },
+        "by_group": {
+          "ellora": {
+            "total": 18,
+            "correct": 17,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.9444444444444444,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.9444444444444444,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 6,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 5,
+                "precision": 1.0,
+                "recall": 0.8333333333333334,
+                "f1": 0.9090909090909091
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 6,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 6,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 5,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.9440559440559441,
+            "directional": {
+              "predictions": 11,
+              "correct": 11,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          },
+          "mars_orbiter": {
+            "total": 18,
+            "correct": 9,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.5,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.5,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 3,
+                "precision": 0.42857142857142855,
+                "recall": 0.5,
+                "f1": 0.4615384615384615
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 10,
+                "correct": 6,
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.7499999999999999
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 3,
+                "contradiction": 1,
+                "neutral": 2,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 4,
+                "contradiction": 0,
+                "neutral": 2,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.4038461538461538,
+            "directional": {
+              "predictions": 8,
+              "correct": 3,
+              "incorrect": 5,
+              "precision": 0.375
+            }
+          },
+          "sundarbans": {
+            "total": 18,
+            "correct": 13,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.7222222222222222,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.7222222222222222,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 5,
+                "precision": 1.0,
+                "recall": 0.8333333333333334,
+                "f1": 0.9090909090909091
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 11,
+                "correct": 6,
+                "precision": 0.5454545454545454,
+                "recall": 1.0,
+                "f1": 0.7058823529411764
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 5,
+                "contradiction": 0,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 2,
+                "neutral": 4,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.7049910873440285,
+            "directional": {
+              "predictions": 7,
+              "correct": 7,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          }
+        }
+      },
+      "runtime_gate": {
+        "overall": {
+          "total": 54,
+          "correct": 29,
+          "decided": 36,
+          "unresolved": 18,
+          "accuracy_counting_unresolved_as_incorrect": 0.5370370370370371,
+          "coverage": 0.6666666666666666,
+          "accuracy_when_decided": 0.8055555555555556,
+          "per_label": {
+            "entailment": {
+              "actual": 18,
+              "predicted": 14,
+              "correct": 10,
+              "precision": 0.7142857142857143,
+              "recall": 0.5555555555555556,
+              "f1": 0.6250000000000001
+            },
+            "contradiction": {
+              "actual": 18,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 0.2222222222222222,
+              "f1": 0.3636363636363636
+            },
+            "neutral": {
+              "actual": 18,
+              "predicted": 18,
+              "correct": 15,
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "f1": 0.8333333333333334
+            }
+          },
+          "confusion_matrix": {
+            "entailment": {
+              "entailment": 10,
+              "contradiction": 0,
+              "neutral": 1,
+              "unresolved": 7
+            },
+            "contradiction": {
+              "entailment": 4,
+              "contradiction": 4,
+              "neutral": 2,
+              "unresolved": 8
+            },
+            "neutral": {
+              "entailment": 0,
+              "contradiction": 0,
+              "neutral": 15,
+              "unresolved": 3
+            }
+          },
+          "macro_f1": 0.6073232323232324,
+          "directional": {
+            "predictions": 18,
+            "correct": 14,
+            "incorrect": 4,
+            "precision": 0.7777777777777778
+          }
+        },
+        "by_language": {
+          "en": {
+            "total": 18,
+            "correct": 8,
+            "decided": 9,
+            "unresolved": 9,
+            "accuracy_counting_unresolved_as_incorrect": 0.4444444444444444,
+            "coverage": 0.5,
+            "accuracy_when_decided": 0.8888888888888888,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 3,
+                "correct": 3,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 0,
+                "correct": 0,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 5,
+                "precision": 0.8333333333333334,
+                "recall": 0.8333333333333334,
+                "f1": 0.8333333333333334
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 3,
+                "contradiction": 0,
+                "neutral": 1,
+                "unresolved": 2
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 6
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 5,
+                "unresolved": 1
+              }
+            },
+            "macro_f1": 0.5,
+            "directional": {
+              "predictions": 3,
+              "correct": 3,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          },
+          "hi": {
+            "total": 18,
+            "correct": 10,
+            "decided": 13,
+            "unresolved": 5,
+            "accuracy_counting_unresolved_as_incorrect": 0.5555555555555556,
+            "coverage": 0.7222222222222222,
+            "accuracy_when_decided": 0.7692307692307693,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 3,
+                "precision": 0.6,
+                "recall": 0.5,
+                "f1": 0.5454545454545454
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 5,
+                "precision": 0.8333333333333334,
+                "recall": 0.8333333333333334,
+                "f1": 0.8333333333333334
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 3,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 3
+              },
+              "contradiction": {
+                "entailment": 2,
+                "contradiction": 2,
+                "neutral": 1,
+                "unresolved": 1
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 5,
+                "unresolved": 1
+              }
+            },
+            "macro_f1": 0.6262626262626263,
+            "directional": {
+              "predictions": 7,
+              "correct": 5,
+              "incorrect": 2,
+              "precision": 0.7142857142857143
+            }
+          },
+          "mr": {
+            "total": 18,
+            "correct": 11,
+            "decided": 14,
+            "unresolved": 4,
+            "accuracy_counting_unresolved_as_incorrect": 0.6111111111111112,
+            "coverage": 0.7777777777777778,
+            "accuracy_when_decided": 0.7857142857142857,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 4,
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1": 0.6666666666666666
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 5,
+                "precision": 0.8333333333333334,
+                "recall": 0.8333333333333334,
+                "f1": 0.8333333333333334
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 4,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 2
+              },
+              "contradiction": {
+                "entailment": 2,
+                "contradiction": 2,
+                "neutral": 1,
+                "unresolved": 1
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 5,
+                "unresolved": 1
+              }
+            },
+            "macro_f1": 0.6666666666666666,
+            "directional": {
+              "predictions": 8,
+              "correct": 6,
+              "incorrect": 2,
+              "precision": 0.75
+            }
+          }
+        },
+        "by_group": {
+          "ellora": {
+            "total": 18,
+            "correct": 13,
+            "decided": 13,
+            "unresolved": 5,
+            "accuracy_counting_unresolved_as_incorrect": 0.7222222222222222,
+            "coverage": 0.7222222222222222,
+            "accuracy_when_decided": 1.0,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 5,
+                "precision": 1.0,
+                "recall": 0.8333333333333334,
+                "f1": 0.9090909090909091
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 6,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 5,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 1
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 2,
+                "neutral": 0,
+                "unresolved": 4
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.803030303030303,
+            "directional": {
+              "predictions": 7,
+              "correct": 7,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          },
+          "mars_orbiter": {
+            "total": 18,
+            "correct": 8,
+            "decided": 13,
+            "unresolved": 5,
+            "accuracy_counting_unresolved_as_incorrect": 0.4444444444444444,
+            "coverage": 0.7222222222222222,
+            "accuracy_when_decided": 0.6153846153846154,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 2,
+                "precision": 0.3333333333333333,
+                "recall": 0.3333333333333333,
+                "f1": 0.3333333333333333
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 0,
+                "correct": 0,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 6,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 2,
+                "contradiction": 0,
+                "neutral": 1,
+                "unresolved": 3
+              },
+              "contradiction": {
+                "entailment": 4,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 2
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.41880341880341876,
+            "directional": {
+              "predictions": 6,
+              "correct": 2,
+              "incorrect": 4,
+              "precision": 0.3333333333333333
+            }
+          },
+          "sundarbans": {
+            "total": 18,
+            "correct": 8,
+            "decided": 10,
+            "unresolved": 8,
+            "accuracy_counting_unresolved_as_incorrect": 0.4444444444444444,
+            "coverage": 0.5555555555555556,
+            "accuracy_when_decided": 0.8,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 3,
+                "correct": 3,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 3,
+                "precision": 0.6,
+                "recall": 0.5,
+                "f1": 0.5454545454545454
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 3,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 3
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 2,
+                "neutral": 2,
+                "unresolved": 2
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 3,
+                "unresolved": 3
+              }
+            },
+            "macro_f1": 0.5707070707070707,
+            "directional": {
+              "predictions": 5,
+              "correct": 5,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          }
+        }
+      }
+    },
+    "adapted": {
+      "top1": {
+        "overall": {
+          "total": 54,
+          "correct": 42,
+          "decided": 54,
+          "unresolved": 0,
+          "accuracy_counting_unresolved_as_incorrect": 0.7777777777777778,
+          "coverage": 1.0,
+          "accuracy_when_decided": 0.7777777777777778,
+          "per_label": {
+            "entailment": {
+              "actual": 18,
+              "predicted": 14,
+              "correct": 12,
+              "precision": 0.8571428571428571,
+              "recall": 0.6666666666666666,
+              "f1": 0.75
+            },
+            "contradiction": {
+              "actual": 18,
+              "predicted": 17,
+              "correct": 12,
+              "precision": 0.7058823529411765,
+              "recall": 0.6666666666666666,
+              "f1": 0.6857142857142857
+            },
+            "neutral": {
+              "actual": 18,
+              "predicted": 23,
+              "correct": 18,
+              "precision": 0.782608695652174,
+              "recall": 1.0,
+              "f1": 0.878048780487805
+            }
+          },
+          "confusion_matrix": {
+            "entailment": {
+              "entailment": 12,
+              "contradiction": 5,
+              "neutral": 1,
+              "unresolved": 0
+            },
+            "contradiction": {
+              "entailment": 2,
+              "contradiction": 12,
+              "neutral": 4,
+              "unresolved": 0
+            },
+            "neutral": {
+              "entailment": 0,
+              "contradiction": 0,
+              "neutral": 18,
+              "unresolved": 0
+            }
+          },
+          "macro_f1": 0.7712543554006969,
+          "directional": {
+            "predictions": 31,
+            "correct": 24,
+            "incorrect": 7,
+            "precision": 0.7741935483870968
+          }
+        },
+        "by_language": {
+          "en": {
+            "total": 18,
+            "correct": 13,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.7222222222222222,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.7222222222222222,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 4,
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1": 0.6666666666666666
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 4,
+                "correct": 3,
+                "precision": 0.75,
+                "recall": 0.5,
+                "f1": 0.6
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 8,
+                "correct": 6,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 4,
+                "contradiction": 1,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 2,
+                "contradiction": 3,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.7079365079365079,
+            "directional": {
+              "predictions": 10,
+              "correct": 7,
+              "incorrect": 3,
+              "precision": 0.7
+            }
+          },
+          "hi": {
+            "total": 18,
+            "correct": 14,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.7777777777777778,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.7777777777777778,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 3,
+                "correct": 3,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 8,
+                "correct": 5,
+                "precision": 0.625,
+                "recall": 0.8333333333333334,
+                "f1": 0.7142857142857143
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 6,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 3,
+                "contradiction": 3,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 5,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.768009768009768,
+            "directional": {
+              "predictions": 11,
+              "correct": 8,
+              "incorrect": 3,
+              "precision": 0.7272727272727273
+            }
+          },
+          "mr": {
+            "total": 18,
+            "correct": 15,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.8333333333333334,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.8333333333333334,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 5,
+                "precision": 1.0,
+                "recall": 0.8333333333333334,
+                "f1": 0.9090909090909091
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 4,
+                "precision": 0.8,
+                "recall": 0.6666666666666666,
+                "f1": 0.7272727272727272
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 8,
+                "correct": 6,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 5,
+                "contradiction": 1,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 4,
+                "neutral": 2,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.8311688311688311,
+            "directional": {
+              "predictions": 10,
+              "correct": 9,
+              "incorrect": 1,
+              "precision": 0.9
+            }
+          }
+        },
+        "by_group": {
+          "ellora": {
+            "total": 18,
+            "correct": 16,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.8888888888888888,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.8888888888888888,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 5,
+                "precision": 1.0,
+                "recall": 0.8333333333333334,
+                "f1": 0.9090909090909091
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 5,
+                "precision": 0.8333333333333334,
+                "recall": 0.8333333333333334,
+                "f1": 0.8333333333333334
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 6,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 5,
+                "contradiction": 1,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 5,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.8885003885003885,
+            "directional": {
+              "predictions": 11,
+              "correct": 10,
+              "incorrect": 1,
+              "precision": 0.9090909090909091
+            }
+          },
+          "mars_orbiter": {
+            "total": 18,
+            "correct": 13,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.7222222222222222,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.7222222222222222,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 3,
+                "precision": 0.6,
+                "recall": 0.5,
+                "f1": 0.5454545454545454
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 4,
+                "precision": 0.5714285714285714,
+                "recall": 0.6666666666666666,
+                "f1": 0.6153846153846153
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 6,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 3,
+                "contradiction": 3,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 2,
+                "contradiction": 4,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.7202797202797202,
+            "directional": {
+              "predictions": 12,
+              "correct": 7,
+              "incorrect": 5,
+              "precision": 0.5833333333333334
+            }
+          },
+          "sundarbans": {
+            "total": 18,
+            "correct": 13,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.7222222222222222,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.7222222222222222,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 4,
+                "correct": 4,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 4,
+                "correct": 3,
+                "precision": 0.75,
+                "recall": 0.5,
+                "f1": 0.6
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 10,
+                "correct": 6,
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.7499999999999999
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 4,
+                "contradiction": 1,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 3,
+                "neutral": 3,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.7166666666666667,
+            "directional": {
+              "predictions": 8,
+              "correct": 7,
+              "incorrect": 1,
+              "precision": 0.875
+            }
+          }
+        }
+      },
+      "runtime_gate": {
+        "overall": {
+          "total": 54,
+          "correct": 23,
+          "decided": 25,
+          "unresolved": 29,
+          "accuracy_counting_unresolved_as_incorrect": 0.42592592592592593,
+          "coverage": 0.46296296296296297,
+          "accuracy_when_decided": 0.92,
+          "per_label": {
+            "entailment": {
+              "actual": 18,
+              "predicted": 3,
+              "correct": 3,
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "f1": 0.2857142857142857
+            },
+            "contradiction": {
+              "actual": 18,
+              "predicted": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 0.1111111111111111,
+              "f1": 0.19999999999999998
+            },
+            "neutral": {
+              "actual": 18,
+              "predicted": 20,
+              "correct": 18,
+              "precision": 0.9,
+              "recall": 1.0,
+              "f1": 0.9473684210526316
+            }
+          },
+          "confusion_matrix": {
+            "entailment": {
+              "entailment": 3,
+              "contradiction": 0,
+              "neutral": 0,
+              "unresolved": 15
+            },
+            "contradiction": {
+              "entailment": 0,
+              "contradiction": 2,
+              "neutral": 2,
+              "unresolved": 14
+            },
+            "neutral": {
+              "entailment": 0,
+              "contradiction": 0,
+              "neutral": 18,
+              "unresolved": 0
+            }
+          },
+          "macro_f1": 0.47769423558897245,
+          "directional": {
+            "predictions": 5,
+            "correct": 5,
+            "incorrect": 0,
+            "precision": 1.0
+          }
+        },
+        "by_language": {
+          "en": {
+            "total": 18,
+            "correct": 7,
+            "decided": 7,
+            "unresolved": 11,
+            "accuracy_counting_unresolved_as_incorrect": 0.3888888888888889,
+            "coverage": 0.3888888888888889,
+            "accuracy_when_decided": 1.0,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 0,
+                "correct": 0,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 6,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 1,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 5
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 6
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.42857142857142855,
+            "directional": {
+              "predictions": 1,
+              "correct": 1,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          },
+          "hi": {
+            "total": 18,
+            "correct": 7,
+            "decided": 8,
+            "unresolved": 10,
+            "accuracy_counting_unresolved_as_incorrect": 0.3888888888888889,
+            "coverage": 0.4444444444444444,
+            "accuracy_when_decided": 0.875,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 0,
+                "correct": 0,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 6,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 1,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 5
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 1,
+                "unresolved": 5
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.4029304029304029,
+            "directional": {
+              "predictions": 1,
+              "correct": 1,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          },
+          "mr": {
+            "total": 18,
+            "correct": 9,
+            "decided": 10,
+            "unresolved": 8,
+            "accuracy_counting_unresolved_as_incorrect": 0.5,
+            "coverage": 0.5555555555555556,
+            "accuracy_when_decided": 0.9,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 6,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 1,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 5
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 2,
+                "neutral": 1,
+                "unresolved": 3
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.5695970695970696,
+            "directional": {
+              "predictions": 3,
+              "correct": 3,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          }
+        },
+        "by_group": {
+          "ellora": {
+            "total": 18,
+            "correct": 7,
+            "decided": 7,
+            "unresolved": 11,
+            "accuracy_counting_unresolved_as_incorrect": 0.3888888888888889,
+            "coverage": 0.3888888888888889,
+            "accuracy_when_decided": 1.0,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 0,
+                "correct": 0,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 6,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 1,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 5
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 6
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.42857142857142855,
+            "directional": {
+              "predictions": 1,
+              "correct": 1,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          },
+          "mars_orbiter": {
+            "total": 18,
+            "correct": 8,
+            "decided": 8,
+            "unresolved": 10,
+            "accuracy_counting_unresolved_as_incorrect": 0.4444444444444444,
+            "coverage": 0.4444444444444444,
+            "accuracy_when_decided": 1.0,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 6,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 1,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 5
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 1,
+                "neutral": 0,
+                "unresolved": 5
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.5238095238095238,
+            "directional": {
+              "predictions": 2,
+              "correct": 2,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          },
+          "sundarbans": {
+            "total": 18,
+            "correct": 8,
+            "decided": 10,
+            "unresolved": 8,
+            "accuracy_counting_unresolved_as_incorrect": 0.4444444444444444,
+            "coverage": 0.5555555555555556,
+            "accuracy_when_decided": 0.8,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 8,
+                "correct": 6,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 1,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 5
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 1,
+                "neutral": 2,
+                "unresolved": 3
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.47619047619047616,
+            "directional": {
+              "predictions": 2,
+              "correct": 2,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "frozen": {
+      "top1": {
+        "overall": {
+          "total": 54,
+          "correct": 34,
+          "decided": 54,
+          "unresolved": 0,
+          "accuracy_counting_unresolved_as_incorrect": 0.6296296296296297,
+          "coverage": 1.0,
+          "accuracy_when_decided": 0.6296296296296297,
+          "per_label": {
+            "entailment": {
+              "actual": 18,
+              "predicted": 24,
+              "correct": 14,
+              "precision": 0.5833333333333334,
+              "recall": 0.7777777777777778,
+              "f1": 0.6666666666666666
+            },
+            "contradiction": {
+              "actual": 18,
+              "predicted": 14,
+              "correct": 7,
+              "precision": 0.5,
+              "recall": 0.3888888888888889,
+              "f1": 0.43750000000000006
+            },
+            "neutral": {
+              "actual": 18,
+              "predicted": 16,
+              "correct": 13,
+              "precision": 0.8125,
+              "recall": 0.7222222222222222,
+              "f1": 0.7647058823529411
+            }
+          },
+          "confusion_matrix": {
+            "entailment": {
+              "entailment": 14,
+              "contradiction": 3,
+              "neutral": 1,
+              "unresolved": 0
+            },
+            "contradiction": {
+              "entailment": 9,
+              "contradiction": 7,
+              "neutral": 2,
+              "unresolved": 0
+            },
+            "neutral": {
+              "entailment": 1,
+              "contradiction": 4,
+              "neutral": 13,
+              "unresolved": 0
+            }
+          },
+          "macro_f1": 0.6229575163398693,
+          "directional": {
+            "predictions": 38,
+            "correct": 21,
+            "incorrect": 17,
+            "precision": 0.5526315789473685
+          }
+        },
+        "by_language": {
+          "en": {
+            "total": 18,
+            "correct": 10,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.5555555555555556,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.5555555555555556,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 4,
+                "precision": 0.5714285714285714,
+                "recall": 0.6666666666666666,
+                "f1": 0.6153846153846153
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 2,
+                "precision": 0.3333333333333333,
+                "recall": 0.3333333333333333,
+                "f1": 0.3333333333333333
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 4,
+                "precision": 0.8,
+                "recall": 0.6666666666666666,
+                "f1": 0.7272727272727272
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 4,
+                "contradiction": 2,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 3,
+                "contradiction": 2,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 2,
+                "neutral": 4,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.5586635586635587,
+            "directional": {
+              "predictions": 13,
+              "correct": 6,
+              "incorrect": 7,
+              "precision": 0.46153846153846156
+            }
+          },
+          "hi": {
+            "total": 18,
+            "correct": 11,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.6111111111111112,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.6111111111111112,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 4,
+                "precision": 0.5714285714285714,
+                "recall": 0.6666666666666666,
+                "f1": 0.6153846153846153
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 3,
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 4,
+                "precision": 0.8,
+                "recall": 0.6666666666666666,
+                "f1": 0.7272727272727272
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 4,
+                "contradiction": 1,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 3,
+                "contradiction": 3,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 2,
+                "neutral": 4,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.6142191142191141,
+            "directional": {
+              "predictions": 13,
+              "correct": 7,
+              "incorrect": 6,
+              "precision": 0.5384615384615384
+            }
+          },
+          "mr": {
+            "total": 18,
+            "correct": 13,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.7222222222222222,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.7222222222222222,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 10,
+                "correct": 6,
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.7499999999999999
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 5,
+                "precision": 0.8333333333333334,
+                "recall": 0.8333333333333334,
+                "f1": 0.8333333333333334
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 6,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 3,
+                "contradiction": 2,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 1,
+                "contradiction": 0,
+                "neutral": 5,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.6944444444444444,
+            "directional": {
+              "predictions": 12,
+              "correct": 8,
+              "incorrect": 4,
+              "precision": 0.6666666666666666
+            }
+          }
+        },
+        "by_group": {
+          "ocean": {
+            "total": 18,
+            "correct": 8,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.4444444444444444,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.4444444444444444,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 8,
+                "correct": 4,
+                "precision": 0.5,
+                "recall": 0.6666666666666666,
+                "f1": 0.5714285714285715
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 9,
+                "correct": 3,
+                "precision": 0.3333333333333333,
+                "recall": 0.5,
+                "f1": 0.4
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 4,
+                "contradiction": 2,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 3,
+                "contradiction": 3,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 1,
+                "contradiction": 4,
+                "neutral": 1,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.41904761904761906,
+            "directional": {
+              "predictions": 17,
+              "correct": 7,
+              "incorrect": 10,
+              "precision": 0.4117647058823529
+            }
+          },
+          "science_day": {
+            "total": 18,
+            "correct": 12,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.6666666666666666,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.6666666666666666,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 8,
+                "correct": 4,
+                "precision": 0.5,
+                "recall": 0.6666666666666666,
+                "f1": 0.5714285714285715
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 3,
+                "correct": 2,
+                "precision": 0.6666666666666666,
+                "recall": 0.3333333333333333,
+                "f1": 0.4444444444444444
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 6,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 4,
+                "contradiction": 1,
+                "neutral": 1,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 4,
+                "contradiction": 2,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.6463166463166463,
+            "directional": {
+              "predictions": 11,
+              "correct": 6,
+              "incorrect": 5,
+              "precision": 0.5454545454545454
+            }
+          },
+          "spadex": {
+            "total": 18,
+            "correct": 14,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.7777777777777778,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.7777777777777778,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 8,
+                "correct": 6,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 8,
+                "correct": 6,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 6,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 2,
+                "contradiction": 2,
+                "neutral": 2,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.738095238095238,
+            "directional": {
+              "predictions": 10,
+              "correct": 8,
+              "incorrect": 2,
+              "precision": 0.8
+            }
+          }
+        }
+      },
+      "runtime_gate": {
+        "overall": {
+          "total": 54,
+          "correct": 23,
+          "decided": 31,
+          "unresolved": 23,
+          "accuracy_counting_unresolved_as_incorrect": 0.42592592592592593,
+          "coverage": 0.5740740740740741,
+          "accuracy_when_decided": 0.7419354838709677,
+          "per_label": {
+            "entailment": {
+              "actual": 18,
+              "predicted": 17,
+              "correct": 11,
+              "precision": 0.6470588235294118,
+              "recall": 0.6111111111111112,
+              "f1": 0.6285714285714287
+            },
+            "contradiction": {
+              "actual": 18,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 0.2222222222222222,
+              "f1": 0.3478260869565218
+            },
+            "neutral": {
+              "actual": 18,
+              "predicted": 9,
+              "correct": 8,
+              "precision": 0.8888888888888888,
+              "recall": 0.4444444444444444,
+              "f1": 0.5925925925925926
+            }
+          },
+          "confusion_matrix": {
+            "entailment": {
+              "entailment": 11,
+              "contradiction": 0,
+              "neutral": 0,
+              "unresolved": 7
+            },
+            "contradiction": {
+              "entailment": 6,
+              "contradiction": 4,
+              "neutral": 1,
+              "unresolved": 7
+            },
+            "neutral": {
+              "entailment": 0,
+              "contradiction": 1,
+              "neutral": 8,
+              "unresolved": 9
+            }
+          },
+          "macro_f1": 0.5229967027068476,
+          "directional": {
+            "predictions": 22,
+            "correct": 15,
+            "incorrect": 7,
+            "precision": 0.6818181818181818
+          }
+        },
+        "by_language": {
+          "en": {
+            "total": 18,
+            "correct": 7,
+            "decided": 7,
+            "unresolved": 11,
+            "accuracy_counting_unresolved_as_incorrect": 0.3888888888888889,
+            "coverage": 0.3888888888888889,
+            "accuracy_when_decided": 1.0,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 4,
+                "correct": 4,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 4,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 2
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 1,
+                "neutral": 0,
+                "unresolved": 5
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 2,
+                "unresolved": 4
+              }
+            },
+            "macro_f1": 0.5285714285714286,
+            "directional": {
+              "predictions": 5,
+              "correct": 5,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          },
+          "hi": {
+            "total": 18,
+            "correct": 8,
+            "decided": 12,
+            "unresolved": 6,
+            "accuracy_counting_unresolved_as_incorrect": 0.4444444444444444,
+            "coverage": 0.6666666666666666,
+            "accuracy_when_decided": 0.6666666666666666,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 3,
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 3,
+                "correct": 2,
+                "precision": 0.6666666666666666,
+                "recall": 0.3333333333333333,
+                "f1": 0.4444444444444444
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 3,
+                "correct": 3,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 3,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 3
+              },
+              "contradiction": {
+                "entailment": 3,
+                "contradiction": 2,
+                "neutral": 0,
+                "unresolved": 1
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 1,
+                "neutral": 3,
+                "unresolved": 2
+              }
+            },
+            "macro_f1": 0.537037037037037,
+            "directional": {
+              "predictions": 9,
+              "correct": 5,
+              "incorrect": 4,
+              "precision": 0.5555555555555556
+            }
+          },
+          "mr": {
+            "total": 18,
+            "correct": 8,
+            "decided": 12,
+            "unresolved": 6,
+            "accuracy_counting_unresolved_as_incorrect": 0.4444444444444444,
+            "coverage": 0.6666666666666666,
+            "accuracy_when_decided": 0.6666666666666666,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 4,
+                "precision": 0.5714285714285714,
+                "recall": 0.6666666666666666,
+                "f1": 0.6153846153846153
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 4,
+                "correct": 3,
+                "precision": 0.75,
+                "recall": 0.5,
+                "f1": 0.6
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 4,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 2
+              },
+              "contradiction": {
+                "entailment": 3,
+                "contradiction": 1,
+                "neutral": 1,
+                "unresolved": 1
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 3,
+                "unresolved": 3
+              }
+            },
+            "macro_f1": 0.5003663003663004,
+            "directional": {
+              "predictions": 8,
+              "correct": 5,
+              "incorrect": 3,
+              "precision": 0.625
+            }
+          }
+        },
+        "by_group": {
+          "ocean": {
+            "total": 18,
+            "correct": 4,
+            "decided": 7,
+            "unresolved": 11,
+            "accuracy_counting_unresolved_as_incorrect": 0.2222222222222222,
+            "coverage": 0.3888888888888889,
+            "accuracy_when_decided": 0.5714285714285714,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 4,
+                "correct": 2,
+                "precision": 0.5,
+                "recall": 0.3333333333333333,
+                "f1": 0.4
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 3,
+                "correct": 2,
+                "precision": 0.6666666666666666,
+                "recall": 0.3333333333333333,
+                "f1": 0.4444444444444444
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 0,
+                "correct": 0,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 2,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 4
+              },
+              "contradiction": {
+                "entailment": 2,
+                "contradiction": 2,
+                "neutral": 0,
+                "unresolved": 2
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 1,
+                "neutral": 0,
+                "unresolved": 5
+              }
+            },
+            "macro_f1": 0.2814814814814815,
+            "directional": {
+              "predictions": 7,
+              "correct": 4,
+              "incorrect": 3,
+              "precision": 0.5714285714285714
+            }
+          },
+          "science_day": {
+            "total": 18,
+            "correct": 5,
+            "decided": 8,
+            "unresolved": 10,
+            "accuracy_counting_unresolved_as_incorrect": 0.2777777777777778,
+            "coverage": 0.4444444444444444,
+            "accuracy_when_decided": 0.625,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 3,
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 0,
+                "correct": 0,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 3,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 3
+              },
+              "contradiction": {
+                "entailment": 3,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 3
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 2,
+                "unresolved": 4
+              }
+            },
+            "macro_f1": 0.3333333333333333,
+            "directional": {
+              "predictions": 6,
+              "correct": 3,
+              "incorrect": 3,
+              "precision": 0.5
+            }
+          },
+          "spadex": {
+            "total": 18,
+            "correct": 14,
+            "decided": 16,
+            "unresolved": 2,
+            "accuracy_counting_unresolved_as_incorrect": 0.7777777777777778,
+            "coverage": 0.8888888888888888,
+            "accuracy_when_decided": 0.875,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 6,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 6,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 6,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 1,
+                "contradiction": 2,
+                "neutral": 1,
+                "unresolved": 2
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.782051282051282,
+            "directional": {
+              "predictions": 9,
+              "correct": 8,
+              "incorrect": 1,
+              "precision": 0.8888888888888888
+            }
+          }
+        }
+      }
+    },
+    "adapted": {
+      "top1": {
+        "overall": {
+          "total": 54,
+          "correct": 37,
+          "decided": 54,
+          "unresolved": 0,
+          "accuracy_counting_unresolved_as_incorrect": 0.6851851851851852,
+          "coverage": 1.0,
+          "accuracy_when_decided": 0.6851851851851852,
+          "per_label": {
+            "entailment": {
+              "actual": 18,
+              "predicted": 14,
+              "correct": 9,
+              "precision": 0.6428571428571429,
+              "recall": 0.5,
+              "f1": 0.5625000000000001
+            },
+            "contradiction": {
+              "actual": 18,
+              "predicted": 27,
+              "correct": 15,
+              "precision": 0.5555555555555556,
+              "recall": 0.8333333333333334,
+              "f1": 0.6666666666666667
+            },
+            "neutral": {
+              "actual": 18,
+              "predicted": 13,
+              "correct": 13,
+              "precision": 1.0,
+              "recall": 0.7222222222222222,
+              "f1": 0.8387096774193548
+            }
+          },
+          "confusion_matrix": {
+            "entailment": {
+              "entailment": 9,
+              "contradiction": 9,
+              "neutral": 0,
+              "unresolved": 0
+            },
+            "contradiction": {
+              "entailment": 3,
+              "contradiction": 15,
+              "neutral": 0,
+              "unresolved": 0
+            },
+            "neutral": {
+              "entailment": 2,
+              "contradiction": 3,
+              "neutral": 13,
+              "unresolved": 0
+            }
+          },
+          "macro_f1": 0.6892921146953406,
+          "directional": {
+            "predictions": 41,
+            "correct": 24,
+            "incorrect": 17,
+            "precision": 0.5853658536585366
+          }
+        },
+        "by_language": {
+          "en": {
+            "total": 18,
+            "correct": 12,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.6666666666666666,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.6666666666666666,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 3,
+                "correct": 2,
+                "precision": 0.6666666666666666,
+                "recall": 0.3333333333333333,
+                "f1": 0.4444444444444444
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 10,
+                "correct": 5,
+                "precision": 0.5,
+                "recall": 0.8333333333333334,
+                "f1": 0.625
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 5,
+                "precision": 1.0,
+                "recall": 0.8333333333333334,
+                "f1": 0.9090909090909091
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 2,
+                "contradiction": 4,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 1,
+                "contradiction": 5,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 1,
+                "neutral": 5,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.6595117845117845,
+            "directional": {
+              "predictions": 13,
+              "correct": 7,
+              "incorrect": 6,
+              "precision": 0.5384615384615384
+            }
+          },
+          "hi": {
+            "total": 18,
+            "correct": 11,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.6111111111111112,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.6111111111111112,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 3,
+                "precision": 0.6,
+                "recall": 0.5,
+                "f1": 0.5454545454545454
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 9,
+                "correct": 4,
+                "precision": 0.4444444444444444,
+                "recall": 0.6666666666666666,
+                "f1": 0.5333333333333333
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 4,
+                "correct": 4,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 3,
+                "contradiction": 3,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 2,
+                "contradiction": 4,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 2,
+                "neutral": 4,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.6262626262626263,
+            "directional": {
+              "predictions": 14,
+              "correct": 7,
+              "incorrect": 7,
+              "precision": 0.5
+            }
+          },
+          "mr": {
+            "total": 18,
+            "correct": 14,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.7777777777777778,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.7777777777777778,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 4,
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1": 0.6666666666666666
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 8,
+                "correct": 6,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 4,
+                "correct": 4,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 4,
+                "contradiction": 2,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 6,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 2,
+                "contradiction": 0,
+                "neutral": 4,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.7746031746031746,
+            "directional": {
+              "predictions": 14,
+              "correct": 10,
+              "incorrect": 4,
+              "precision": 0.7142857142857143
+            }
+          }
+        },
+        "by_group": {
+          "ocean": {
+            "total": 18,
+            "correct": 9,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.5,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.5,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 4,
+                "correct": 2,
+                "precision": 0.5,
+                "recall": 0.3333333333333333,
+                "f1": 0.4
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 13,
+                "correct": 6,
+                "precision": 0.46153846153846156,
+                "recall": 1.0,
+                "f1": 0.631578947368421
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 2,
+                "contradiction": 4,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 6,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 2,
+                "contradiction": 3,
+                "neutral": 1,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.43909774436090226,
+            "directional": {
+              "predictions": 17,
+              "correct": 8,
+              "incorrect": 9,
+              "precision": 0.47058823529411764
+            }
+          },
+          "science_day": {
+            "total": 18,
+            "correct": 15,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.8333333333333334,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.8333333333333334,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 4,
+                "precision": 0.8,
+                "recall": 0.6666666666666666,
+                "f1": 0.7272727272727272
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 5,
+                "precision": 0.7142857142857143,
+                "recall": 0.8333333333333334,
+                "f1": 0.7692307692307692
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 6,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 4,
+                "contradiction": 2,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 1,
+                "contradiction": 5,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.8321678321678321,
+            "directional": {
+              "predictions": 12,
+              "correct": 9,
+              "incorrect": 3,
+              "precision": 0.75
+            }
+          },
+          "spadex": {
+            "total": 18,
+            "correct": 13,
+            "decided": 18,
+            "unresolved": 0,
+            "accuracy_counting_unresolved_as_incorrect": 0.7222222222222222,
+            "coverage": 1.0,
+            "accuracy_when_decided": 0.7222222222222222,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 3,
+                "precision": 0.6,
+                "recall": 0.5,
+                "f1": 0.5454545454545454
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 7,
+                "correct": 4,
+                "precision": 0.5714285714285714,
+                "recall": 0.6666666666666666,
+                "f1": 0.6153846153846153
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 6,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 3,
+                "contradiction": 3,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "contradiction": {
+                "entailment": 2,
+                "contradiction": 4,
+                "neutral": 0,
+                "unresolved": 0
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.7202797202797202,
+            "directional": {
+              "predictions": 12,
+              "correct": 7,
+              "incorrect": 5,
+              "precision": 0.5833333333333334
+            }
+          }
+        }
+      },
+      "runtime_gate": {
+        "overall": {
+          "total": 54,
+          "correct": 27,
+          "decided": 27,
+          "unresolved": 27,
+          "accuracy_counting_unresolved_as_incorrect": 0.5,
+          "coverage": 0.5,
+          "accuracy_when_decided": 1.0,
+          "per_label": {
+            "entailment": {
+              "actual": 18,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 0.2222222222222222,
+              "f1": 0.3636363636363636
+            },
+            "contradiction": {
+              "actual": 18,
+              "predicted": 11,
+              "correct": 11,
+              "precision": 1.0,
+              "recall": 0.6111111111111112,
+              "f1": 0.7586206896551725
+            },
+            "neutral": {
+              "actual": 18,
+              "predicted": 12,
+              "correct": 12,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            }
+          },
+          "confusion_matrix": {
+            "entailment": {
+              "entailment": 4,
+              "contradiction": 0,
+              "neutral": 0,
+              "unresolved": 14
+            },
+            "contradiction": {
+              "entailment": 0,
+              "contradiction": 11,
+              "neutral": 0,
+              "unresolved": 7
+            },
+            "neutral": {
+              "entailment": 0,
+              "contradiction": 0,
+              "neutral": 12,
+              "unresolved": 6
+            }
+          },
+          "macro_f1": 0.6407523510971787,
+          "directional": {
+            "predictions": 15,
+            "correct": 15,
+            "incorrect": 0,
+            "precision": 1.0
+          }
+        },
+        "by_language": {
+          "en": {
+            "total": 18,
+            "correct": 6,
+            "decided": 6,
+            "unresolved": 12,
+            "accuracy_counting_unresolved_as_incorrect": 0.3333333333333333,
+            "coverage": 0.3333333333333333,
+            "accuracy_when_decided": 1.0,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 0,
+                "correct": 0,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 4,
+                "correct": 4,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 6
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 2,
+                "neutral": 0,
+                "unresolved": 4
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 4,
+                "unresolved": 2
+              }
+            },
+            "macro_f1": 0.43333333333333335,
+            "directional": {
+              "predictions": 2,
+              "correct": 2,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          },
+          "hi": {
+            "total": 18,
+            "correct": 10,
+            "decided": 10,
+            "unresolved": 8,
+            "accuracy_counting_unresolved_as_incorrect": 0.5555555555555556,
+            "coverage": 0.5555555555555556,
+            "accuracy_when_decided": 1.0,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 4,
+                "correct": 4,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 4,
+                "correct": 4,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 2,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 4
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 4,
+                "neutral": 0,
+                "unresolved": 2
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 4,
+                "unresolved": 2
+              }
+            },
+            "macro_f1": 0.7000000000000001,
+            "directional": {
+              "predictions": 6,
+              "correct": 6,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          },
+          "mr": {
+            "total": 18,
+            "correct": 11,
+            "decided": 11,
+            "unresolved": 7,
+            "accuracy_counting_unresolved_as_incorrect": 0.6111111111111112,
+            "coverage": 0.6111111111111112,
+            "accuracy_when_decided": 1.0,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 5,
+                "precision": 1.0,
+                "recall": 0.8333333333333334,
+                "f1": 0.9090909090909091
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 4,
+                "correct": 4,
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1": 0.8
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 2,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 4
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 5,
+                "neutral": 0,
+                "unresolved": 1
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 4,
+                "unresolved": 2
+              }
+            },
+            "macro_f1": 0.7363636363636363,
+            "directional": {
+              "predictions": 7,
+              "correct": 7,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          }
+        },
+        "by_group": {
+          "ocean": {
+            "total": 18,
+            "correct": 6,
+            "decided": 6,
+            "unresolved": 12,
+            "accuracy_counting_unresolved_as_incorrect": 0.3333333333333333,
+            "coverage": 0.3333333333333333,
+            "accuracy_when_decided": 1.0,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 5,
+                "correct": 5,
+                "precision": 1.0,
+                "recall": 0.8333333333333334,
+                "f1": 0.9090909090909091
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 0,
+                "correct": 0,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 1,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 5
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 5,
+                "neutral": 0,
+                "unresolved": 1
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 6
+              }
+            },
+            "macro_f1": 0.39826839826839827,
+            "directional": {
+              "predictions": 6,
+              "correct": 6,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          },
+          "science_day": {
+            "total": 18,
+            "correct": 11,
+            "decided": 11,
+            "unresolved": 7,
+            "accuracy_counting_unresolved_as_incorrect": 0.6111111111111112,
+            "coverage": 0.6111111111111112,
+            "accuracy_when_decided": 1.0,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 2,
+                "correct": 2,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 3,
+                "correct": 3,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 6,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 2,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 4
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 3,
+                "neutral": 0,
+                "unresolved": 3
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.7222222222222222,
+            "directional": {
+              "predictions": 5,
+              "correct": 5,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          },
+          "spadex": {
+            "total": 18,
+            "correct": 10,
+            "decided": 10,
+            "unresolved": 8,
+            "accuracy_counting_unresolved_as_incorrect": 0.5555555555555556,
+            "coverage": 0.5555555555555556,
+            "accuracy_when_decided": 1.0,
+            "per_label": {
+              "entailment": {
+                "actual": 6,
+                "predicted": 1,
+                "correct": 1,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "f1": 0.2857142857142857
+              },
+              "contradiction": {
+                "actual": 6,
+                "predicted": 3,
+                "correct": 3,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "neutral": {
+                "actual": 6,
+                "predicted": 6,
+                "correct": 6,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "confusion_matrix": {
+              "entailment": {
+                "entailment": 1,
+                "contradiction": 0,
+                "neutral": 0,
+                "unresolved": 5
+              },
+              "contradiction": {
+                "entailment": 0,
+                "contradiction": 3,
+                "neutral": 0,
+                "unresolved": 3
+              },
+              "neutral": {
+                "entailment": 0,
+                "contradiction": 0,
+                "neutral": 6,
+                "unresolved": 0
+              }
+            },
+            "macro_f1": 0.6507936507936508,
+            "directional": {
+              "predictions": 4,
+              "correct": 4,
+              "incorrect": 0,
+              "precision": 1.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "runtime_gate": {
+    "top_score": 0.85,
+    "margin": 0.2,
+    "unchanged": true
+  },
+  "external_regression": {
+    "status": "not_run",
+    "reason": "Public benchmark input files not locally available; prior frozen-model results do not establish candidate generalization."
+  },
+  "limitations": [
+    "Author-labeled constructed pairs, not independently reviewed.",
+    "Only three source/event groups and 18 claim families in test; translated pairs are correlated.",
+    "No outside-domain candidate regression testing or independent blind test.",
+    "A high-confidence NLI label is not evidence of real-world truth."
+  ],
+  "promotion": {
+    "decision": "keep_frozen_baseline",
+    "reason": "Independent labels and external regression evaluation are required before deployment."
+  },
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.51.3",
+    "safetensors": "0.5.3",
+    "machine": "x86_64",
+    "train_and_evaluation_seconds": 45.47
+  }
+}

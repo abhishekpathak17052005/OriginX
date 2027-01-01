@@ -113,6 +113,8 @@ The Evidence Reasoning Lab contains a recorded real CPU NLI evaluation over exte
 
 [OriginX Claim–Evidence v1](datasets/originx_claim_evidence_v1/README.md) is a source-grounded pilot of 324 labeled English, Hindi and Marathi pairs (108 claim families across 18 source/events), with grouped 216/54/54 train, validation and test splits. The authored translations, deliberately constructed claim variants and evidence summaries remain pending independent review; they are not observed viral claims. Model-ready JSONL, source citations, audit rationales, reproducibility and actual validation baseline are included.
 
+[OriginX NLI v1 experimental adapter](backend/model_adapters/originx-nli-v1/README.md) records actual low-rank CPU training, validation-only checkpoint selection, event-held-out comparison, downloadable safetensors weights, and replay instructions. Results are also visible in the Evidence Reasoning Lab. The frozen runtime remains unchanged; independent annotation and external regression are pending.
+
 ## Interpreting findings
 
 - **Check the cited passages.** Scores and rule outputs help prioritize review. Coverage gaps, contradictory reports, and shared reporting affect what the evidence supports.
