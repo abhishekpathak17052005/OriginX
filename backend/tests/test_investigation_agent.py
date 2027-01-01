@@ -93,7 +93,7 @@ def test_live_missing_key_retains_submitted_evidence(client, monkeypatch):
 
 def test_live_provider_failure_partial_results_and_no_passage_leak(client, monkeypatch):
     calls = []
-    async def provider(query, part, round_number):
+    async def provider(query, part, round_number, page, limit):
         calls.append((query, part, round_number))
         if part == 1 and round_number == 1:
             return [{"text": "The training lasts 150 minutes.", "publisher": "Publisher", "url": "https://example.org/news?id=1", "field": "description"}]
@@ -120,14 +120,14 @@ def test_live_provider_failure_partial_results_and_no_passage_leak(client, monke
 
 def test_budget_query_limit_and_duplicate_observations():
     calls = []
-    async def noisy(query, part, round_number):
+    async def noisy(query, part, round_number, page, limit):
         calls.append(query)
         return [{"text": f"Distinct {part} {round_number} {i}"} for i in range(10)]
-    report = asyncio.run(agent.investigate("live", ";".join(["x" * 490] * 4), ["duplicate", " DUPLICATE "], noisy))
+    report = asyncio.run(agent.investigate("live", ";".join(["x" * 499] * 4), ["duplicate", " DUPLICATE "], noisy))
     assert len(calls) == 8 and all(len(q) <= 500 for q in calls)
     assert report["coverage"]["unique_passages"] == 17
     assert len(report["evidence"][0]["observations"]) == 2
-    assert all(q["returned"] == 2 for q in report["trace"])
+    assert all(q["returned"] <= q["candidate_limit"] and q["selected_observations"] == 2 for q in report["trace"])
     assert any(q["query_truncated"] for q in report["trace"])
 
 
@@ -209,3 +209,74 @@ def test_actual_adapter_rejection(monkeypatch, status):
     monkeypatch.setattr(agent.httpx, "AsyncClient", lambda **kwargs: real_client(transport=transport, **kwargs))
     with pytest.raises(agent.ProviderBlocked):
         asyncio.run(agent.newsapi_provider("training", 1, 1))
+
+def test_unaligned_first_search_continues_neutral_ranking():
+    calls = []
+    async def provider(query, part, round_number, page, limit):
+        calls.append((query, page, limit))
+        return [{"text": f"Unrelated passage page {page} item {i}"} for i in range(limit)]
+    report = asyncio.run(agent.investigate("live", "The road closes tomorrow.", provider=provider))
+    assert calls == [("The road closes tomorrow", 1, 2), ("The road closes tomorrow", 2, 2)]
+    assert report["trace"][1]["strategy"] == "neutral_continuation"
+    assert report["trace"][1]["new_passages"] == 2
+    assert report["coverage"]["unique_passages"] == 4
+    assert report["parts"][0]["state"] == "insufficient"
+
+
+def test_directional_followup_prefers_distinct_novel_snippets():
+    first = "The training lasts 150 minutes."
+    second = "The training lasts 120 minutes."
+    calls = []
+    async def provider(query, part, round_number, page, limit):
+        calls.append((query, page, limit))
+        if round_number == 1:
+            return [{"text": first}, {"text": "Unrelated notice"}]
+        return [{"text": first}, {"text": second}, {"text": second.upper()}, {"text": "Another source statement."}]
+    report = asyncio.run(agent.investigate("live", first, provider=provider))
+    assert "correction" in calls[1][0] and calls[1][1:] == (1, 4)
+    assert report["trace"][1]["returned"] == 4
+    assert report["trace"][1]["new_passages"] == 2
+    assert report["trace"][1]["selected_observations"] == 2
+    assert [item["text"] for item in report["evidence"]] == [first, "Unrelated notice", second, "Another source statement."]
+    assert report["parts"][0]["state"] == "conflicting_candidates"
+
+
+def test_no_initial_results_get_adaptive_query_not_next_page():
+    calls = []
+    async def provider(query, part, round_number, page, limit):
+        calls.append((query, page, limit))
+        return []
+    report = asyncio.run(agent.investigate("live", "The library will close.", provider=provider))
+    assert calls[1][1:] == (1, 4)
+    assert "notice OR records OR evidence" in calls[1][0]
+    assert report["trace"][1]["new_passages"] == 0
+
+
+def test_repeats_are_retained_if_no_novel_candidates():
+    async def provider(query, part, round_number, page, limit):
+        return [{"text": "The training lasts 150 minutes.", "publisher": f"Publication {round_number}"}]
+    report = asyncio.run(agent.investigate("live", "The training lasts 150 minutes.", provider=provider))
+    assert report["trace"][1]["new_passages"] == 0
+    assert report["trace"][1]["selected_observations"] == 1
+    assert len(report["evidence"][0]["observations"]) == 2
+
+
+def test_newsapi_pagination_and_followup_limit(monkeypatch):
+    monkeypatch.setattr(settings, "NEWSAPI_KEY", "fake-key")
+    requests = []
+    def handler(request):
+        requests.append((request.url.params["page"], request.url.params["pageSize"]))
+        return httpx.Response(200, json={"status": "ok", "articles": [{"title": f"Notice {i}"} for i in range(8)]})
+    real_client = httpx.AsyncClient
+    transport = httpx.MockTransport(handler)
+    monkeypatch.setattr(agent.httpx, "AsyncClient", lambda **kwargs: real_client(transport=transport, **kwargs))
+    assert len(asyncio.run(agent.newsapi_provider("training", 1, 2, 2, 2))) == 2
+    assert len(asyncio.run(agent.newsapi_provider("training", 1, 2, 1, 4))) == 4
+    assert requests == [("2", "2"), ("1", "4")]
+    with pytest.raises(ValueError):
+        asyncio.run(agent.newsapi_provider("training", 1, 2, 2, 4))
+
+
+def test_legacy_replay_cannot_be_used_with_default_live_provider():
+    with pytest.raises(ValueError):
+        asyncio.run(agent.investigate("live", "One claim.", replay_legacy=True))

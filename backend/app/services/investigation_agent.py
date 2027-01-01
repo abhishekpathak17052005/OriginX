@@ -16,6 +16,7 @@ from app.services.news_verification import _NEWSAPI_ENDPOINT
 
 MAX_PARTS = 4
 MAX_RESULTS = 2
+MAX_FOLLOWUP_CANDIDATES = 4
 MAX_QUERY = 500
 QUERY_TIMEOUT = 6
 MAX_PROVIDER_BYTES = 256 * 1024
@@ -30,10 +31,11 @@ LIMITATIONS = [
     "Decomposition uses explicit semicolons or line breaks; it does not resolve conjunctions, pronouns, context, or implicit assumptions. Review each part.",
     "Candidate relations describe wording only. Confirm event identity, absolute dates, full source context and authenticity manually.",
     "Exact normalized copies share an evidence ID; publisher labels and URL hosts are self-reported hints, not proof of independent reporting.",
+    "When the first search supplies no aligned evidence, the live agent continues the neutral ranking; otherwise it prioritizes novel passages from bounded follow-up candidates.",
     "Live retrieval searches English NewsAPI snippets only, not full articles. Ranking and query wording may miss important evidence. No results never means a claim is false.",
     "Only explicitly authorized live mode sends claim queries externally. Submitted passages are never sent; this endpoint has no storage or model inference.",
 ]
-Provider = Callable[[str, int, int], Awaitable[list[dict[str, Any]]]]
+Provider = Callable[[str, int, int, int, int], Awaitable[list[dict[str, Any]]]]
 
 
 class ProviderUnavailable(Exception):
@@ -92,14 +94,16 @@ def _query(part: str, state: str | None) -> tuple[str, bool]:
     return (f"({phrase}){suffix}" if suffix else phrase), len(phrase) < len(words)
 
 
-async def newsapi_provider(query: str, _part: int, _round: int) -> list[dict[str, Any]]:
+async def newsapi_provider(query: str, _part: int, _round: int, page: int = 1, limit: int = MAX_RESULTS) -> list[dict[str, Any]]:
+    if page not in {1, 2} or limit not in {MAX_RESULTS, MAX_FOLLOWUP_CANDIDATES} or (page == 2 and limit != MAX_RESULTS):
+        raise ValueError("Invalid bounded retrieval plan.")
     if not settings.NEWSAPI_KEY:
         raise ProviderUnavailable
     # Fixed HTTPS host; no redirects, no environment proxy, bounded bytes and results.
     async with httpx.AsyncClient(timeout=QUERY_TIMEOUT, follow_redirects=False, trust_env=False) as client:
         async with client.stream(
             "GET", _NEWSAPI_ENDPOINT,
-            params={"q": query, "language": "en", "sortBy": "relevancy", "pageSize": MAX_RESULTS},
+            params={"q": query, "language": "en", "sortBy": "relevancy", "pageSize": limit, "page": page},
             headers={"X-Api-Key": settings.NEWSAPI_KEY, "Accept": "application/json", "Accept-Encoding": "identity"},
         ) as response:
             if response.status_code in {401, 403, 429}:
@@ -114,7 +118,7 @@ async def newsapi_provider(query: str, _part: int, _round: int) -> list[dict[str
     if not isinstance(payload, dict) or payload.get("status") != "ok" or not isinstance(payload.get("articles"), list):
         raise ValueError("Invalid provider response")
     results = []
-    for item in payload["articles"][:MAX_RESULTS]:
+    for item in payload["articles"][:limit]:
         if not isinstance(item, dict):
             continue
         description = _string(item.get("description"), 2001)
@@ -133,7 +137,7 @@ async def newsapi_provider(query: str, _part: int, _round: int) -> list[dict[str
     return results
 
 
-async def demo_provider(_query: str, part: int, round_number: int) -> list[dict[str, Any]]:
+async def demo_provider(_query: str, part: int, round_number: int, _page: int, _limit: int) -> list[dict[str, Any]]:
     fixtures = {
         (1, 1): [
             ("Fictional transit bulletin", "The road will be closed for 2 hours tomorrow for maintenance."),
@@ -165,7 +169,9 @@ def _summarize(part: str, evidence: list[dict]) -> dict:
 
 
 async def investigate(mode: str, claim: str = "", passages: list[str] | None = None,
-                      provider: Provider | None = None) -> dict:
+                      provider: Provider | None = None, *, replay_legacy: bool = False) -> dict:
+    if replay_legacy and (mode != "live" or provider is None):
+        raise ValueError("Legacy policy is restricted to an injected research provider.")
     if mode == "demo":
         claim = DEMO_CLAIM
         provider = demo_provider
@@ -209,16 +215,29 @@ async def investigate(mode: str, claim: str = "", passages: list[str] | None = N
 
     blocked = False
     unavailable = False
+    initial_status: dict[int, str] = {}
     for round_number in (1, 2):
         # Snapshot the coverage at the end of the previous round before planning.
         summaries = [_summarize(part, evidence) for part in parts]
         for index, part in enumerate(parts, 1):
-            query, truncated = _query(part, summaries[index - 1]["state"] if round_number == 2 else None)
+            state = summaries[index - 1]["state"]
+            # Generic follow-up suffixes often repeat initial results. When the
+            # initial search returned usable snippets but none align, continue
+            # the neutral ranking instead of repeatedly querying its first page.
+            strategy = "neutral_initial" if round_number == 1 else "adaptive_followup"
+            page, limit = 1, MAX_RESULTS
+            if round_number == 2 and mode == "live" and not replay_legacy:
+                if state == "insufficient" and initial_status.get(index) == "completed":
+                    strategy, page = "neutral_continuation", 2
+                else:
+                    limit = MAX_FOLLOWUP_CANDIDATES
+            query, truncated = _query(part, state if strategy == "adaptive_followup" else None)
             entry = {
                 "id": f"Q{len(trace) + 1}", "round": round_number, "part_id": f"C{index}",
                 "purpose": "Initial neutral search" if round_number == 1 else summaries[index - 1]["gap"],
                 "query": query, "query_truncated": truncated, "status": "planned_only",
-                "evidence_ids": [], "returned": 0,
+                "strategy": strategy, "page": page, "candidate_limit": limit,
+                "evidence_ids": [], "returned": 0, "new_passages": 0, "selected_observations": 0,
             }
             trace.append(entry)
             if provider is None:
@@ -230,17 +249,37 @@ async def investigate(mode: str, claim: str = "", passages: list[str] | None = N
                 entry["status"] = "invalid_query"
                 continue
             try:
-                items = await asyncio.wait_for(provider(query, index, round_number), timeout=QUERY_TIMEOUT)
+                items = await asyncio.wait_for(provider(query, index, round_number, page, limit), timeout=QUERY_TIMEOUT)
                 if not isinstance(items, list):
                     raise ValueError("Invalid result shape")
-                entry["returned"] = min(len(items), MAX_RESULTS)
-                for item in items[:MAX_RESULTS]:
-                    if not isinstance(item, dict):
-                        continue
+                entry["returned"] = min(len(items), limit)
+                candidates = [item for item in items[:limit] if isinstance(item, dict)
+                              and isinstance(item.get("text"), str) and item["text"].strip()
+                              and len(item["text"]) <= 2000]
+                if round_number == 2 and mode == "live" and not replay_legacy:
+                    # Prefer distinct unseen passages, preserving provider order
+                    # within each group. Only fill spare slots with repeats.
+                    known = set(seen)
+                    fresh, repeat = [], []
+                    for item in candidates:
+                        key = _fingerprint(item["text"])
+                        if key in known:
+                            repeat.append(item)
+                        else:
+                            fresh.append(item)
+                            known.add(key)
+                    candidates = fresh + repeat
+                before = len(evidence)
+                for item in candidates[:MAX_RESULTS]:
                     evidence_id = add(item, "fictional" if mode == "demo" else "retrieved_snippet", entry["id"])
-                    if evidence_id and evidence_id not in entry["evidence_ids"]:
-                        entry["evidence_ids"].append(evidence_id)
+                    if evidence_id:
+                        entry["selected_observations"] += 1
+                        if evidence_id not in entry["evidence_ids"]:
+                            entry["evidence_ids"].append(evidence_id)
+                entry["new_passages"] = len(evidence) - before
                 entry["status"] = "completed" if entry["evidence_ids"] else "no_usable_results"
+                if round_number == 1:
+                    initial_status[index] = entry["status"]
             except ProviderBlocked:
                 blocked = True
                 entry["status"] = "provider_blocked"
@@ -253,7 +292,7 @@ async def investigate(mode: str, claim: str = "", passages: list[str] | None = N
                 entry["status"] = "provider_error"
     findings = [{"id": f"C{i}", "text": part, **_summarize(part, evidence)} for i, part in enumerate(parts, 1)]
     return {
-        "version": "investigation-agent-v1", "mode": mode, "claim": claim,
+        "version": "investigation-agent-v1" if replay_legacy else "investigation-agent-v2", "mode": mode, "claim": claim,
         "provider": {"demo": "fictional_fixture", "submitted": "none", "live": "newsapi"}[mode],
         "parts": findings, "evidence": evidence, "trace": trace,
         "coverage": {"parts": len(parts), "unique_passages": len(evidence),
@@ -262,7 +301,7 @@ async def investigate(mode: str, claim: str = "", passages: list[str] | None = N
                      "conflicting_parts": sum(p["state"] == "conflicting_candidates" for p in findings),
                      "insufficient_parts": sum(p["state"] == "insufficient" for p in findings)},
         "budget": {"max_parts": MAX_PARTS, "rounds": 2, "max_queries": MAX_PARTS * 2,
-                   "max_results_per_query": MAX_RESULTS, "query_timeout_seconds": QUERY_TIMEOUT, "max_unique_passages": MAX_PASSAGES},
+                   "max_results_per_query": MAX_RESULTS, "max_followup_candidates": MAX_FOLLOWUP_CANDIDATES, "query_timeout_seconds": QUERY_TIMEOUT, "max_unique_passages": MAX_PASSAGES},
         "stop_reason": "external_search_not_requested" if mode == "submitted" else "provider_unconfigured" if unavailable else "provider_rejected_or_quota" if blocked else "two_round_budget_completed",
         "limitations": LIMITATIONS,
     }

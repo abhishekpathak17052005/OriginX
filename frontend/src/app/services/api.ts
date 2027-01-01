@@ -729,9 +729,9 @@ export interface InvestigationAgentReport {
     published_at: string | null; field: string; origin: string; exact_text: string;
   }[]}[];
   trace: {id: string; round: number; part_id: string; purpose: string; query: string; query_truncated: boolean;
-    status: string; evidence_ids: string[]; returned: number}[];
+    status: string; evidence_ids: string[]; returned: number; strategy?: string; page?: number; candidate_limit?: number; new_passages?: number; selected_observations?: number}[];
   coverage: {parts: number; unique_passages: number; observations: number; queries_attempted: number; conflicting_parts: number; insufficient_parts: number};
-  budget: {max_parts: number; rounds: number; max_queries: number; max_results_per_query: number; query_timeout_seconds: number; max_unique_passages: number};
+  budget: {max_parts: number; rounds: number; max_queries: number; max_results_per_query: number; max_followup_candidates?: number; query_timeout_seconds: number; max_unique_passages: number};
   limitations: string[];
 }
 export function runInvestigationAgent(input: {

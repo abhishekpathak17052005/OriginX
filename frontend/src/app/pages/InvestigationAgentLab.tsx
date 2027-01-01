@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ListChecks, FlaskConical, Loader2, Download, Search, ShieldAlert } from 'lucide-react';
 import { Sidebar } from '../components/Sidebar';
 import { ReasoningResult } from '../components/ReasoningResult';
+import { InvestigationValidationPanel } from '../components/InvestigationValidationPanel';
 import { runInvestigationAgent, type AgentMode, type InvestigationAgentReport } from '../services/api';
 
 const states = {
@@ -51,6 +52,7 @@ export function InvestigationAgentLab() {
       <header><div className="flex items-center gap-2 text-sm font-medium text-blue-700"><ListChecks size={18}/> Investigation agent</div>
         <h1 className="mt-3 text-3xl font-bold">Investigate a multi-part claim</h1>
         <p className="mt-2 max-w-3xl text-slate-600">Separate claims, compare evidence, and plan a second search for the gaps. Inspect the exact passages and search trace rather than accepting a single truth score.</p>
+        <a href="#investigation-validation" className="mt-3 inline-flex text-sm font-medium text-blue-700 underline underline-offset-2">Review measured retrieval and reasoning limitations</a>
       </header>
       <section className="ox-card p-5 flex flex-wrap items-center justify-between gap-4">
         <div><h2 className="font-semibold flex items-center gap-2"><FlaskConical size={18} className="text-blue-700"/> Fictional investigation</h2>
@@ -83,7 +85,7 @@ export function InvestigationAgentLab() {
           {report.stop_reason === 'provider_unconfigured' && <p className="text-sm text-red-800" role="status">NewsAPI is not configured. No live search was performed; submitted evidence and query plans are retained.</p>}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{[
             ['Claim parts', report.coverage.parts], ['Unique passages', report.coverage.unique_passages],
-            ['Conflicting parts', report.coverage.conflicting_parts], ['Unresolved parts', report.coverage.insufficient_parts],
+            ['Conflicting parts', report.coverage.conflicting_parts], ['Insufficient parts', report.coverage.insufficient_parts],
           ].map(([label, count])=><div key={label} className="rounded-xl border p-3"><p className="text-sm text-slate-600">{label}</p><p className="font-bold text-2xl">{count}</p></div>)}</div>
           <p className="text-xs text-slate-500 break-words">{report.coverage.observations} observations · {report.coverage.queries_attempted}/{report.budget.max_queries} {report.mode === 'demo' ? 'simulated lookups' : 'search attempts'} · {report.stop_reason.replaceAll('_', ' ')}</p>
         </section>
@@ -98,8 +100,8 @@ export function InvestigationAgentLab() {
             {part.insufficient_count > 0 && <details className="rounded-lg border p-3 text-sm"><summary className="cursor-pointer">{part.insufficient_count} non-aligned passage comparisons</summary>{part.relations.filter(r=>r.label==='insufficient').map(row=><div key={row.evidence_id} className="border-t mt-2 pt-2"><a className="text-blue-700 underline" href={`#agent-${row.evidence_id}`}>{row.evidence_id}</a><ReasoningResult result={row}/></div>)}</details>}
           </article>)}
         </section>
-        <section className="ox-card p-5 space-y-3"><h2 className="font-semibold text-lg">Two-round search trace</h2><p className="text-sm text-slate-600">Round 1: neutral search. Round 2: adapt queries to the evidence gaps after the first round.</p>
-          {[1,2].map(round => <div key={round} className="space-y-2"><h3 className="font-medium text-sm">Round {round}</h3>{report.trace.filter(q=>q.round===round).map(q=><article key={q.id} className="rounded-lg border p-3 space-y-1"><div className="flex flex-wrap gap-2 items-center justify-between"><p className="text-sm font-medium">{q.id} · {q.part_id}</p><span className="text-xs bg-slate-100 rounded px-2 py-1">{statusLabels[q.status] || q.status}</span></div><p className="text-xs text-slate-600">{q.purpose}</p><p className="text-sm break-words">{q.query || 'No searchable terms'}{q.query_truncated ? ' (query shortened)' : ''}</p><div className="flex flex-wrap gap-2 text-xs text-blue-700">{q.evidence_ids.map(id=><a key={id} href={`#agent-${id}`} className="underline">{id}</a>)}</div></article>)}</div>)}
+        <section className="ox-card p-5 space-y-3"><h2 className="font-semibold text-lg">Two-round search trace</h2><p className="text-sm text-slate-600">Round 1: neutral search. Round 2: continue the neutral ranking when the first live search provides no aligned evidence, or adapt the query and prioritize novel passages.</p>
+          {[1,2].map(round => <div key={round} className="space-y-2"><h3 className="font-medium text-sm">Round {round}</h3>{report.trace.filter(q=>q.round===round).map(q=><article key={q.id} className="rounded-lg border p-3 space-y-1"><div className="flex flex-wrap gap-2 items-center justify-between"><p className="text-sm font-medium">{q.id} · {q.part_id}</p><span className="text-xs bg-slate-100 rounded px-2 py-1">{statusLabels[q.status] || q.status}</span></div><p className="text-xs text-slate-600">{q.purpose}</p>{q.strategy && <p className="text-xs text-slate-600">{q.strategy.replaceAll("_", " ")} · page {q.page} · {q.returned}/{q.candidate_limit} usable candidates returned · {q.new_passages} new passages</p>}<p className="text-sm break-words">{q.query || 'No searchable terms'}{q.query_truncated ? ' (query shortened)' : ''}</p><div className="flex flex-wrap gap-2 text-xs text-blue-700">{q.evidence_ids.map(id=><a key={id} href={`#agent-${id}`} className="underline">{id}</a>)}</div></article>)}</div>)}
         </section>
         <section className="space-y-3"><h2 className="font-semibold text-lg">Evidence register</h2>
           {!report.evidence.length && <p className="ox-card p-4 text-sm text-slate-600">No usable passages. Follow the search plan or add original source text.</p>}
@@ -110,5 +112,6 @@ export function InvestigationAgentLab() {
         </section>
         <details className="ox-card p-4"><summary className="font-medium cursor-pointer">Method and limitations</summary><ul className="list-disc pl-5 mt-3 space-y-2 text-sm text-slate-600">{report.limitations.map(l=><li key={l}>{l}</li>)}</ul></details>
       </>}
+      <InvestigationValidationPanel/>
     </main></div>;
 }

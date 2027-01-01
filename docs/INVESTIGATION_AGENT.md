@@ -1,6 +1,6 @@
 # Phase 17 — bounded investigation agent
 
-The new workspace at `/investigation-agent` runs a stateless, two-round investigation over up to four explicit claim parts. It uses the existing contextual reasoning engine (not the experimental NLI adapter). It does not issue a fact verdict.
+The workspace at `/investigation-agent` runs a stateless, two-round investigation over up to four explicit claim parts. It uses the existing contextual reasoning engine (not the experimental NLI adapter). It does not issue a fact verdict.
 
 ## Judge walkthrough (no keys)
 
@@ -27,10 +27,10 @@ Configure `NEWSAPI_KEY` on the backend for live mode. The UI calls out external 
 ## Agent design
 
 - **Plan:** explicit semicolon/newline decomposition, maximum four parts. No inferred conjunction split or generated claim content. Review decomposition in the UI.
-- **Retrieve:** one neutral search per part; snapshot all first-round evidence before planning the second round. The second query targets corrections/denials if only supporting candidates exist, original reports if only opposing candidates exist, official records/corrections if conflicting, or records/evidence if insufficient. Searches are English NewsAPI snippet searches, not exhaustive opposed-source retrieval.
+- **Retrieve:** one neutral search per part; snapshot all first-round evidence before planning the second round. Phase 18 continues the neutral ranking at page 2 when the first live search returned usable but unaligned snippets. Otherwise the follow-up targets corrections/denials for supporting candidates, original reports for opposing candidates, official records for conflicts, or records/evidence if insufficient. It inspects up to four adaptive candidates and prioritizes distinct unseen passage fingerprints, retaining at most two. Repeats can fill remaining slots; their observations preserve provenance. Searches are English NewsAPI snippet searches, not exhaustive opposed-source retrieval.
 - **Compare:** apply contextual passage reasoning to every claim part against every retained passage. Keep support, contradiction, and insufficient candidates separate. Keep conflicts instead of choosing a winning source.
-- **Trace:** each query records its part, purpose, search string, outcome, evidence IDs and whether the query was shortened. Each evidence ID groups exact normalized copies with original observed text, metadata, and query IDs. The register does not guarantee publisher identity, independent reporting or article authenticity.
-- **Stop:** two rounds, at most eight provider searches, two candidate snippets/search, a six-second timeout/search, a 256 KiB provider response cap, 28 total unique passages, 12 optional submitted passages. Up to two concurrent requests per worker; the existing analysis rate limiter covers the route. No redirects or user-selected network destinations in the adapter.
+- **Trace:** each query records its part, purpose, search string, outcome, strategy, page, candidate limit, returned usable candidates, selected observations, new passage count, evidence IDs and whether the query was shortened. Each evidence ID groups exact normalized copies with original observed text, metadata, and query IDs. The register does not guarantee publisher identity, independent reporting or article authenticity.
+- **Stop:** two rounds, at most eight provider searches, two retained snippets/search (up to four inspected for an adaptive live follow-up), a six-second timeout/search, a 256 KiB provider response cap, 28 total unique passages, 12 optional submitted passages. Up to two concurrent requests per worker; the existing analysis rate limiter covers the route. No redirects or user-selected network destinations in the adapter.
 
 No results, errors, unconfigured provider and timeouts are distinct. Authentication/authorization failures and quota rejection stop further provider requests for that investigation. An unresolved claim remains unresolved even if a search fails. Metadata links are not automatically opened. Query normalization and term limits can alter search recall; trace is available for human inspection. A claim matching a snippet is not proof of truth. Decomposition is deterministic, not a general-purpose semantic parser, and multi-clause or specialized paraphrases may remain unresolved. Real live source quality must be tested with an authorized provider key and reviewed against full primary documents.
 
@@ -44,3 +44,7 @@ npm run build
 ```
 
 Tests use fixed fixtures and HTTP mock transport; no live credentials are required. The offline investigation is a functional demonstration, not a real-world accuracy benchmark. Phase 16's experimental adapter remains unpromoted.
+
+## Phase 18 measured validation
+
+See [the real-data replay report and reproduction protocol](INVESTIGATION_VALIDATION.md). The Phase 18 policy matched the neutral fixed-ranking baseline and reduced repeated retrieval in the curated corpus. The contextual reasoner still abstained on all 486 development claims, including when given their attached answers. No live-provider accuracy or open-domain verdict readiness is claimed.

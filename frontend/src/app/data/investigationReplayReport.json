@@ -1,0 +1,163 @@
+{
+  "protocol": "originx-investigation-replay-v1",
+  "status": "completed_local_public_development_replay",
+  "dataset_revision": "7c62d1ec8df3fb560d6efe2b85fa191135636f81",
+  "dataset_license": "CC-BY-NC-4.0",
+  "development_sha256": "073296cf6b896bf2daff4c32f9a04f0ebe2d713b1ff505b3d6c2b1fc584405b6",
+  "eligible_cases": 486,
+  "input_cases": 486,
+  "excluded_cases": {},
+  "unique_answer_passages": 1251,
+  "excluded_answer_observations": 0,
+  "annotated_case_passage_links": 1256,
+  "method": {
+    "ranker": "Fixed BM25 answer-only, content-hash tie break; generated follow-up terms treated as soft expansion",
+    "initial": "Top 2 per part (identical for all arms)",
+    "neutral_top_four": "Next two from original ranking; fixed nonadaptive comparator",
+    "adaptive_top_two": "Top two from the adaptive query; Phase 17 candidate budget",
+    "coverage_aware_v2": "Continue neutral ranking when initial results have no aligned evidence; otherwise inspect up to four adaptive candidates and prioritize unseen passages",
+    "relevance": "Attached eligible QA answers by normalized passage fingerprint, not independent relevance or NLI labels",
+    "retention_budget": 4,
+    "provider_calls_per_part": 2,
+    "fitted_on_dev": false,
+    "policy_revised_after_dev_baseline": true,
+    "network": false
+  },
+  "metrics": {
+    "neutral_top_four": {
+      "overall": {
+        "cases": 486,
+        "first_hit": 0.5864197530864198,
+        "final_hit": 0.654320987654321,
+        "first_recall": 0.35446224443138025,
+        "final_recall": 0.4316170226664054,
+        "all_attached": 0.24074074074074073,
+        "no_novel_followup": 0,
+        "second_rescues_missed_case": 0.06790123456790123,
+        "all_parts_insufficient": 1,
+        "mean_second_new": 2.0041152263374484,
+        "mean_second_new_gold": 0.24074074074074073,
+        "mean_unique_passages": 4.008230452674897,
+        "mean_queries": 2.0041152263374484,
+        "part_states": {
+          "insufficient": 487
+        }
+      },
+      "location_IN_as_supplied": {
+        "cases": 57,
+        "first_hit": 0.6842105263157895,
+        "final_hit": 0.7192982456140351,
+        "first_recall": 0.39665831244778615,
+        "final_recall": 0.48613199665831247,
+        "all_attached": 0.2807017543859649,
+        "no_novel_followup": 0,
+        "second_rescues_missed_case": 0.03508771929824561,
+        "all_parts_insufficient": 1,
+        "mean_second_new": 2,
+        "mean_second_new_gold": 0.2631578947368421,
+        "mean_unique_passages": 4,
+        "mean_queries": 2,
+        "part_states": {
+          "insufficient": 57
+        }
+      }
+    },
+    "adaptive_top_two": {
+      "overall": {
+        "cases": 486,
+        "first_hit": 0.5864197530864198,
+        "final_hit": 0.5864197530864198,
+        "first_recall": 0.35446224443138025,
+        "final_recall": 0.35469086811679407,
+        "all_attached": 0.1831275720164609,
+        "no_novel_followup": 0.831275720164609,
+        "second_rescues_missed_case": 0,
+        "all_parts_insufficient": 1,
+        "mean_second_new": 0.18106995884773663,
+        "mean_second_new_gold": 0.00205761316872428,
+        "mean_unique_passages": 2.185185185185185,
+        "mean_queries": 2.0041152263374484,
+        "part_states": {
+          "insufficient": 487
+        }
+      },
+      "location_IN_as_supplied": {
+        "cases": 57,
+        "first_hit": 0.6842105263157895,
+        "final_hit": 0.6842105263157895,
+        "first_recall": 0.39665831244778615,
+        "final_recall": 0.39665831244778615,
+        "all_attached": 0.21052631578947367,
+        "no_novel_followup": 0.8421052631578947,
+        "second_rescues_missed_case": 0,
+        "all_parts_insufficient": 1,
+        "mean_second_new": 0.17543859649122806,
+        "mean_second_new_gold": 0,
+        "mean_unique_passages": 2.175438596491228,
+        "mean_queries": 2,
+        "part_states": {
+          "insufficient": 57
+        }
+      }
+    },
+    "coverage_aware_v2": {
+      "overall": {
+        "cases": 486,
+        "first_hit": 0.5864197530864198,
+        "final_hit": 0.654320987654321,
+        "first_recall": 0.35446224443138025,
+        "final_recall": 0.4316170226664054,
+        "all_attached": 0.24074074074074073,
+        "no_novel_followup": 0,
+        "second_rescues_missed_case": 0.06790123456790123,
+        "all_parts_insufficient": 1,
+        "mean_second_new": 2.0041152263374484,
+        "mean_second_new_gold": 0.24074074074074073,
+        "mean_unique_passages": 4.008230452674897,
+        "mean_queries": 2.0041152263374484,
+        "part_states": {
+          "insufficient": 487
+        }
+      },
+      "location_IN_as_supplied": {
+        "cases": 57,
+        "first_hit": 0.6842105263157895,
+        "final_hit": 0.7192982456140351,
+        "first_recall": 0.39665831244778615,
+        "final_recall": 0.48613199665831247,
+        "all_attached": 0.2807017543859649,
+        "no_novel_followup": 0,
+        "second_rescues_missed_case": 0.03508771929824561,
+        "all_parts_insufficient": 1,
+        "mean_second_new": 2,
+        "mean_second_new_gold": 0.2631578947368421,
+        "mean_unique_passages": 4,
+        "mean_queries": 2,
+        "part_states": {
+          "insufficient": 57
+        }
+      }
+    }
+  },
+  "attached_answer_diagnostic": {
+    "cases": 486,
+    "comparisons": 1258,
+    "candidate_counts": {
+      "insufficient": 1258
+    },
+    "cases_all_insufficient": 486
+  },
+  "authored_excerpt_diagnostic": {
+    "cases": 17,
+    "matches": 15,
+    "directional": 10,
+    "scope": "Previously known developer-authored public-excerpt contracts; not held-out accuracy."
+  },
+  "limitations": [
+    "Curated QA answer pool, not independent web evidence or live NewsAPI ranking. Boolean operators are approximated as soft lexical expansion.",
+    "Public development data is not blind. Other cases' answers are unlabeled for a query; attached answers can be incomplete.",
+    "Only aggregate metrics are exported; source observations, case labels and text remain private. India tag does not measure language performance.",
+    "Candidate coverage and rule abstention are descriptive, not verdict accuracy, NLI accuracy or a measure of source authenticity.",
+    "Coverage-aware arm may inspect up to four adaptive second-round candidates instead of two; retention and provider-call budgets are unchanged."
+  ]
+}
