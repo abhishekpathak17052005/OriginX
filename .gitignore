@@ -62,3 +62,6 @@ backend/benchmarks/local_result.json
 
 # Human review packets, responses, private token maps and unpublished labels.
 review_work/
+
+# Third-party research datasets, derived cases and unpublished evaluation details.
+research_work/

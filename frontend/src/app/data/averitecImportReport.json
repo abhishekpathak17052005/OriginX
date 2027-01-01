@@ -1,0 +1,162 @@
+{
+  "protocol": "originx-averitec-intake-v1",
+  "status": "real_upstream_train_and_dev_import_completed",
+  "dataset": {
+    "id": "AVeriTeC",
+    "repository": "https://github.com/MichSchli/AVeriTeC",
+    "revision": "7c62d1ec8df3fb560d6efe2b85fa191135636f81",
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source_paper": "https://openreview.net/forum?id=fKzSz0oyaI",
+    "source_sha256": {
+      "data/train.json": "ae5eda7c42ddf1695ef185a7ba1bc716928f5adf57103e4f78aae5f9afe00f9c",
+      "data/dev.json": "499793726b4a5406780928a3d9dedc48d6dd53de778f22437d129cacdb08e300",
+      "README.md": "8e1f5bff76c14672de04987fcaa6a0fcecfbb493f4c2b6c8f1c3443d91989fe5"
+    },
+    "use_scope": "noncommercial research only; no runtime promotion or raw republication"
+  },
+  "input": {
+    "cases": 3568,
+    "questions": 9272,
+    "qa_answers": 9878,
+    "usable_sourced_qa_answers": 8823,
+    "qa_answers_with_valid_source_url": 8824,
+    "case_verdict_counts": {
+      "Supported": 971,
+      "Refuted": 2047,
+      "Not Enough Evidence": 317,
+      "Conflicting Evidence/Cherrypicking": 233
+    },
+    "original_claim_url_count": 1718,
+    "fact_check_article_url_count": 3568,
+    "location_IN_as_supplied": 404,
+    "groups": 2357
+  },
+  "upstream_splits": {
+    "train": {
+      "cases": 3068,
+      "questions": 7985,
+      "qa_answers": 8479,
+      "usable_sourced_qa_answers": 7545,
+      "qa_answers_with_valid_source_url": 7546,
+      "case_verdict_counts": {
+        "Supported": 849,
+        "Refuted": 1742,
+        "Not Enough Evidence": 282,
+        "Conflicting Evidence/Cherrypicking": 195
+      },
+      "original_claim_url_count": 1456,
+      "fact_check_article_url_count": 3068,
+      "location_IN_as_supplied": 345,
+      "groups": 1992
+    },
+    "dev": {
+      "cases": 500,
+      "questions": 1287,
+      "qa_answers": 1399,
+      "usable_sourced_qa_answers": 1278,
+      "qa_answers_with_valid_source_url": 1278,
+      "case_verdict_counts": {
+        "Supported": 122,
+        "Refuted": 305,
+        "Not Enough Evidence": 35,
+        "Conflicting Evidence/Cherrypicking": 38
+      },
+      "original_claim_url_count": 262,
+      "fact_check_article_url_count": 500,
+      "location_IN_as_supplied": 59,
+      "groups": 370
+    }
+  },
+  "research_partitions": {
+    "train_candidate": {
+      "cases": 2462,
+      "questions": 6482,
+      "qa_answers": 6891,
+      "usable_sourced_qa_answers": 6242,
+      "qa_answers_with_valid_source_url": 6243,
+      "case_verdict_counts": {
+        "Supported": 575,
+        "Refuted": 1512,
+        "Not Enough Evidence": 204,
+        "Conflicting Evidence/Cherrypicking": 171
+      },
+      "original_claim_url_count": 1209,
+      "fact_check_article_url_count": 2462,
+      "location_IN_as_supplied": 334,
+      "groups": 1883
+    },
+    "development_diagnostic": {
+      "cases": 486,
+      "questions": 1268,
+      "qa_answers": 1380,
+      "usable_sourced_qa_answers": 1278,
+      "qa_answers_with_valid_source_url": 1278,
+      "case_verdict_counts": {
+        "Supported": 120,
+        "Refuted": 295,
+        "Not Enough Evidence": 33,
+        "Conflicting Evidence/Cherrypicking": 38
+      },
+      "original_claim_url_count": 253,
+      "fact_check_article_url_count": 486,
+      "location_IN_as_supplied": 57,
+      "groups": 361
+    },
+    "quarantine": {
+      "cases": 620,
+      "questions": 1522,
+      "qa_answers": 1607,
+      "usable_sourced_qa_answers": 1303,
+      "qa_answers_with_valid_source_url": 1303,
+      "case_verdict_counts": {
+        "Supported": 276,
+        "Refuted": 240,
+        "Not Enough Evidence": 80,
+        "Conflicting Evidence/Cherrypicking": 24
+      },
+      "original_claim_url_count": 256,
+      "fact_check_article_url_count": 620,
+      "location_IN_as_supplied": 13,
+      "groups": 122
+    }
+  },
+  "quarantine_by_reason": {
+    "claim_or_source_component_overlaps_dev": 21,
+    "component_contains_unusable_case": 519,
+    "component_shares_evidence_url_with_dev": 309,
+    "missing_claim_or_factcheck_url": 1,
+    "no_usable_sourced_qa": 105
+  },
+  "leakage_audit": {
+    "identity_reuse_links": {
+      "source_identity": 1804,
+      "claim": 126
+    },
+    "near_duplicate_edges": 304,
+    "identity_components": 2357,
+    "cross_split_identity_components": 5,
+    "train_cases_in_cross_split_components": 21,
+    "train_cases_directly_sharing_dev_evidence_url": 41,
+    "train_cases_held_for_component_shared_evidence": 309,
+    "cases_missing_claim_or_factcheck_url": 1,
+    "cases_without_usable_sourced_qa": 105,
+    "near_duplicate_method": "NFKC casefold word trigrams, Jaccard >= 0.8, minimum 3 distinct trigrams",
+    "url_method": "HTTP(S) URL identity, strip fragments/tracking, unify www/scheme, preserve path and remaining query"
+  },
+  "local_artifact_sha256": {
+    "train_candidate.jsonl": "48cadcde9070353e7892ed6886c7fa9ab58d0c4bfffe6893d95e8fe0dafbed86",
+    "development_diagnostic.jsonl": "073296cf6b896bf2daff4c32f9a04f0ebe2d713b1ff505b3d6c2b1fc584405b6",
+    "quarantine.jsonl": "af7405448d7d00794179f69eeb7b487ab9d02bca18cc6ffa12ea2b5f4f844260"
+  },
+  "limitations": [
+    "Public upstream development is a diagnostic, not a fresh blind test.",
+    "Case verdicts cannot be used as gold NLI labels for individual QA answers.",
+    "Heuristic identity clustering misses paraphrases, translations, shared events and URL aliases.",
+    "External source URLs are syntax-checked, not fetched or verified live.",
+    "No independent OriginX human labels added; no model trained or evaluated by this importer.",
+    "India is publisher-supplied location metadata, not an Indian-language dataset."
+  ],
+  "raw_case_text_published": false,
+  "production_model_changed": false
+}

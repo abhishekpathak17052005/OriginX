@@ -117,6 +117,8 @@ The Evidence Reasoning Lab contains a recorded real CPU NLI evaluation over exte
 
 [Dataset review workflow](docs/DATASET_REVIEW.md): generate shuffled private reviewer packets for two independent first-pass judgments per row, review them locally in the Evidence Reasoning Lab browser workbench, compute agreement, adjudicate conflicts, and export reviewed candidates only after resolution. No human annotation is claimed yet; candidate files and reviewer notes stay outside Git.
 
+[AVeriTeC external research intake](docs/AVERITEC_RESEARCH.md) records the actual import of 3,568 real-world cases and 9,878 annotated QA answers, conservative overlap quarantine, and a fixed public-development lexical retrieval diagnostic. The CC BY-NC 4.0 source and per-case outputs remain in ignored noncommercial research storage; only aggregate reports are published. No external case verdicts are treated as NLI labels and no runtime model is changed.
+
 ## Interpreting findings
 
 - **Check the cited passages.** Scores and rule outputs help prioritize review. Coverage gaps, contradictory reports, and shared reporting affect what the evidence supports.
