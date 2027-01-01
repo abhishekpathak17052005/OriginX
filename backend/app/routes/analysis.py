@@ -10,6 +10,7 @@ from app.services.evidence_reasoning import reason_passages, synthetic_reasoning
 from app.services.contextual_reasoning import contextual_passages, review_model_comparison
 from app.services.local_nli import score_pairs, NliUnavailable
 from app.services.demo_case import build_demo_case
+from app.services.investigation_agent import decompose, investigate
 from app.services.domain_security import analyze_claim_urls, analyze_domain_risk
 from app.services.image_ocr import extract_text_from_image_bytes
 from app.services.news_verification import fetch_trending_daily_news, search_news_sources
@@ -28,6 +29,7 @@ from app.services.risk_alerts import build_risk_alerts, synthetic_risk_alerts
 
 router = APIRouter(prefix="/analysis", tags=["analysis"])
 _media_slots = BoundedSemaphore(2)
+_investigation_slots = BoundedSemaphore(2)
 
 
 def _raise_internal_server_error() -> None:
@@ -258,6 +260,36 @@ def evidence_reasoning(payload: EvidenceReasoningRequest) -> dict[str, Any]:
             result["nli_status"] = "unavailable"
             result["nli_message"] = "Local NLI unavailable, busy or failed. Offline results retained; no model predictions returned."
     return result
+
+
+class InvestigationAgentRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mode: Literal["demo", "submitted", "live"] = "submitted"
+    claim: str = Field(default="", max_length=2000)
+    passages: list[str] = Field(default_factory=list, max_length=12)
+    allow_external_search: bool = Field(default=False, strict=True)
+
+
+@router.post("/investigation-agent")
+async def investigation_agent(payload: InvestigationAgentRequest) -> dict[str, Any]:
+    if payload.mode == "demo":
+        if payload.claim or payload.passages or payload.allow_external_search:
+            raise HTTPException(status_code=422, detail="The fictional demo only accepts its fixed fixture.")
+    else:
+        try:
+            decompose(payload.claim)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        if any(not p.strip() or len(p) > 2000 for p in payload.passages):
+            raise HTTPException(status_code=422, detail="Passages must be non-empty and at most 2,000 characters.")
+        if (payload.mode == "live") != payload.allow_external_search:
+            raise HTTPException(status_code=422, detail="Live search requires explicit external-search consent.")
+    if not _investigation_slots.acquire(blocking=False):
+        raise HTTPException(status_code=503, detail="Investigation workers are busy. Try again shortly.")
+    try:
+        return await investigate(payload.mode, payload.claim.strip(), payload.passages)
+    finally:
+        _investigation_slots.release()
 
 
 class DemoCaseRequest(BaseModel):

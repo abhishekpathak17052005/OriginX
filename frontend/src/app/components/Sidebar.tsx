@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router';
 import { useState, useEffect } from 'react';
-import { LayoutDashboard, Search, History, Settings, Fingerprint, Newspaper, Link2, Dna, Network, Scale, Route, Activity, BellRing, ScanSearch, FlaskConical, FolderOpen, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Search, History, Settings, Fingerprint, Newspaper, Link2, Dna, Network, Scale, Route, Activity, BellRing, ScanSearch, FlaskConical, FolderOpen, ListChecks, Menu, X } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
 
 export function Sidebar() {
@@ -17,6 +17,7 @@ export function Sidebar() {
   const groups = [
     { title: 'WORKSPACE', items: [
       { icon: FlaskConical, label: 'Guided investigation', path: '/demo' },
+      { icon: ListChecks, label: 'Investigation agent', path: '/investigation-agent' },
       { icon: FolderOpen, label: 'Private investigations', path: '/investigations' },
       { icon: LayoutDashboard, label: t('navDashboard'), path: '/dashboard' },
       { icon: Newspaper, label: t('navTrending'), path: '/trending' },

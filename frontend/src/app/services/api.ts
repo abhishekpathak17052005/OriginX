@@ -714,3 +714,30 @@ export const addCaseDocument = (token:string,id:string,document:ProvenanceInput,
 export const deleteCaseDocument = (token:string,id:string,documentId:string,version:number) => caseRequest<CaseDetail>(`/cases/${id}/documents/${documentId}`,token,"DELETE",{version});
 export const analyzeCase = (token:string,id:string,version:number) => caseRequest<CaseDetail>(`/cases/${id}/analyze`,token,"POST",{version});
 export const deleteCase = (token:string,id:string,version:number) => caseRequest<{status:string}>(`/cases/${id}`,token,"DELETE",{version});
+
+export type AgentMode = "demo" | "submitted" | "live";
+export interface InvestigationAgentReport {
+  version: string; mode: AgentMode; claim: string; provider: string; stop_reason: string;
+  parts: {
+    id: string; text: string;
+    state: "conflicting_candidates" | "support_candidates_only" | "contradiction_candidates_only" | "insufficient";
+    gap: string; support_ids: string[]; contradiction_ids: string[]; insufficient_count: number;
+    relations: (ReasoningResult & { evidence_id: string })[];
+  }[];
+  evidence: {id: string; text: string; normalized_sha256: string; observations: {
+    query_id: string | null; publisher: string | null; title: string | null; url: string | null;
+    published_at: string | null; field: string; origin: string; exact_text: string;
+  }[]}[];
+  trace: {id: string; round: number; part_id: string; purpose: string; query: string; query_truncated: boolean;
+    status: string; evidence_ids: string[]; returned: number}[];
+  coverage: {parts: number; unique_passages: number; observations: number; queries_attempted: number; conflicting_parts: number; insufficient_parts: number};
+  budget: {max_parts: number; rounds: number; max_queries: number; max_results_per_query: number; query_timeout_seconds: number; max_unique_passages: number};
+  limitations: string[];
+}
+export function runInvestigationAgent(input: {
+  mode: AgentMode; claim?: string; passages?: string[]; allow_external_search?: boolean;
+}): Promise<InvestigationAgentReport> {
+  return requestJson<InvestigationAgentReport>("/analysis/investigation-agent", {
+    method: "POST", body: JSON.stringify(input), signal: AbortSignal.timeout(75000),
+  });
+}

@@ -14,12 +14,15 @@ The [local demo](http://127.0.0.1:5173/demo) runs a complete fictional investiga
 4. **Compare the images and documents.** Use the split slider and difference map to locate the changed wording. Inspect the source trail for matching text, explicit references, and uncertain dates.
 5. **Export the report.** Review the findings and their limitations in one downloadable record.
 
+Try the [investigation agent](http://127.0.0.1:5173/investigation-agent) for a separate three-part fictional case with duplicate evidence, a conflicting notice, and an unresolved statement.
+
 See the [demo and verification guide](docs/PRODUCTION_READINESS.md) for the full walkthrough.
 
 ## Investigation tools
 
 | Workspace | What you can investigate |
 | --- | --- |
+| **Investigation Agent** (`/investigation-agent`) | Break a multi-part claim into explicit statements, compare evidence, execute or plan two bounded search rounds, preserve conflicts and export the trace. Offline fictional demo, submitted passages, or consented live NewsAPI snippets. [Method](docs/INVESTIGATION_AGENT.md) |
 | **Verify Claim** (`/verify`) | Check a headline or claim against available reporting. Review cited evidence, the assessment, and coverage gaps. |
 | **Evidence Intelligence** (`/evidence-graph`) | Explore cited snippets, publication dates, and groups of possibly shared reporting. [Method](docs/EVIDENCE_INTELLIGENCE_GRAPH.md) |
 | **Evidence Reasoning** (`/evidence-reasoning`) | Compare claims and passages for candidate support or contradiction, using typed scope, normalized measurements and limited multilingual paraphrases. Compare against the original rules or optional local neural NLI without overriding offline results. [Method](docs/CONTEXTUAL_EVIDENCE_REASONING.md) · [Actual model evaluation](docs/NLI_VALIDATION.md) |
