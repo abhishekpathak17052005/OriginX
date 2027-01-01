@@ -3,6 +3,8 @@ import { ListChecks, FlaskConical, Loader2, Download, Search, ShieldAlert } from
 import { Sidebar } from '../components/Sidebar';
 import { ReasoningResult } from '../components/ReasoningResult';
 import { InvestigationValidationPanel } from '../components/InvestigationValidationPanel';
+import { InvestigationSemanticReviewPanel } from '../components/InvestigationSemanticReviewPanel';
+import { SemanticReviewValidationPanel } from '../components/SemanticReviewValidationPanel';
 import { runInvestigationAgent, type AgentMode, type InvestigationAgentReport } from '../services/api';
 
 const states = {
@@ -89,6 +91,7 @@ export function InvestigationAgentLab() {
           ].map(([label, count])=><div key={label} className="rounded-xl border p-3"><p className="text-sm text-slate-600">{label}</p><p className="font-bold text-2xl">{count}</p></div>)}</div>
           <p className="text-xs text-slate-500 break-words">{report.coverage.observations} observations · {report.coverage.queries_attempted}/{report.budget.max_queries} {report.mode === 'demo' ? 'simulated lookups' : 'search attempts'} · {report.stop_reason.replaceAll('_', ' ')}</p>
         </section>
+        <InvestigationSemanticReviewPanel investigation={report}/>
         <section className="space-y-3"><h2 className="text-lg font-semibold">Findings and remaining evidence gaps</h2>
           {report.parts.map(part => <article className="ox-card p-5 space-y-3" key={part.id}>
             <div className="flex flex-wrap items-center gap-2"><span className="text-xs font-medium text-slate-500">{part.id}</span><span className={`rounded-md border px-2 py-1 text-xs font-medium ${states[part.state][1]}`}>{states[part.state][0]}</span></div>
@@ -113,5 +116,6 @@ export function InvestigationAgentLab() {
         <details className="ox-card p-4"><summary className="font-medium cursor-pointer">Method and limitations</summary><ul className="list-disc pl-5 mt-3 space-y-2 text-sm text-slate-600">{report.limitations.map(l=><li key={l}>{l}</li>)}</ul></details>
       </>}
       <InvestigationValidationPanel/>
+      <SemanticReviewValidationPanel/>
     </main></div>;
 }

@@ -741,3 +741,25 @@ export function runInvestigationAgent(input: {
     method: "POST", body: JSON.stringify(input), signal: AbortSignal.timeout(75000),
   });
 }
+
+export interface SemanticReviewReport {
+  version: string; status: "completed" | "unavailable"; message?: string;
+  total_pairs: number; selected_pairs: number; unselected_pairs: number; completed_pairs: number; max_review_pairs: number;
+  model: string; revision: string; counts: Record<string, number>; limitations: string[];
+  directional_forward?: number; reciprocal_review_leads?: number; reverse_comparisons?: number;
+  rows: {
+    part_id: string; evidence_id: string; rule_label: ReasoningLabel; rule: string;
+    forward: SemanticModelDirection; reverse: SemanticModelDirection | null;
+    review_category: string; scope_markers: string[]; reciprocal_direction: "entailment" | "contradiction" | null;
+  }[];
+}
+export interface SemanticModelDirection {
+  status: "scored" | "abstained" | "input_too_long";
+  prediction: "entailment" | "contradiction" | "neutral" | null;
+  scores: Record<"entailment" | "contradiction" | "neutral", number> | null;
+}
+export function runInvestigationSemanticReview(claim: string, passages: string[]): Promise<SemanticReviewReport> {
+  return requestJson<SemanticReviewReport>("/analysis/investigation-semantic-review", {
+    method: "POST", body: JSON.stringify({claim, passages, allow_local_model: true}), signal: AbortSignal.timeout(120000),
+  });
+}

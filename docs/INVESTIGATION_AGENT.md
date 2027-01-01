@@ -48,3 +48,7 @@ Tests use fixed fixtures and HTTP mock transport; no live credentials are requir
 ## Phase 18 measured validation
 
 See [the real-data replay report and reproduction protocol](INVESTIGATION_VALIDATION.md). The Phase 18 policy matched the neutral fixed-ranking baseline and reduced repeated retrieval in the curated corpus. The contextual reasoner still abstained on all 486 development claims, including when given their attached answers. No live-provider accuracy or open-domain verdict readiness is claimed.
+
+## Phase 19 optional semantic review
+
+After completing a report, the user may explicitly run a separate pinned local NLI second opinion. See [the semantic review protocol, actual frozen-model results and remaining blockers](INVESTIGATION_SEMANTIC_REVIEW.md). Rule findings and search traces are unchanged; the model is not authorized to issue factual decisions.

@@ -1,0 +1,503 @@
+{
+  "protocol": "originx-investigation-semantic-review-v1",
+  "status": "completed_actual_frozen_model_research",
+  "model": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+  "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+  "weights_sha256": "91b323ccf247ec1e3b5925d566230bae7c52de8147e6062b42e250089a3fc80b",
+  "external_selection_sha256": {
+    "xnli_held_out": "08d7878bc665283c33dedc0d68d6a60a6266781de88222d87a2360284395370f",
+    "nan_nli": "1f9018b522231abe6dd78ccdc1c894864b38c5eb97b16c89c4a32df12f7a29e7",
+    "indic_mr": "055078ba6c2e4b3b3b5344739ac95cc1976daaa3792a66187c30a878f16c0dec"
+  },
+  "method": {
+    "forward_gate": {
+      "minimum_top_score": 0.85,
+      "minimum_margin": 0.2
+    },
+    "reciprocal": "Same gated direction in reversed order; block typed scope mismatch and opposing directional rule.",
+    "scope_guard": "Manual review hold for explicit negation, numeric or qualifier/time markers without directional rule alignment. Added after initial diagnostic; not a blind policy evaluation.",
+    "trained": false,
+    "new_blind_data": false,
+    "runtime_promotion": false
+  },
+  "labeled_diagnostics": {
+    "xnli_held_out": {
+      "overall": {
+        "one_way": {
+          "pairs": 300,
+          "directional_leads": 114,
+          "correct_directional": 101,
+          "wrong_directional": 13,
+          "directional_precision": 0.8859649122807017,
+          "directional_coverage": 0.38,
+          "contradiction_as_entailment": 2,
+          "neutral_as_directional": 10
+        },
+        "reciprocal_only": {
+          "pairs": 300,
+          "directional_leads": 18,
+          "correct_directional": 16,
+          "wrong_directional": 2,
+          "directional_precision": 0.8888888888888888,
+          "directional_coverage": 0.06,
+          "contradiction_as_entailment": 0,
+          "neutral_as_directional": 1
+        },
+        "guarded_reciprocal": {
+          "pairs": 300,
+          "directional_leads": 6,
+          "correct_directional": 4,
+          "wrong_directional": 2,
+          "directional_precision": 0.6666666666666666,
+          "directional_coverage": 0.02,
+          "contradiction_as_entailment": 0,
+          "neutral_as_directional": 1
+        },
+        "review_categories": {
+          "model_abstained": 122,
+          "model_neutral": 64,
+          "one_way_model_only_review": 34,
+          "reciprocal_model_only_review": 6,
+          "scope_sensitive_model_review": 74
+        },
+        "forward_input_too_long": 0
+      },
+      "by_language": {
+        "en": {
+          "one_way": {
+            "pairs": 150,
+            "directional_leads": 51,
+            "correct_directional": 49,
+            "wrong_directional": 2,
+            "directional_precision": 0.9607843137254902,
+            "directional_coverage": 0.34,
+            "contradiction_as_entailment": 0,
+            "neutral_as_directional": 2
+          },
+          "reciprocal_only": {
+            "pairs": 150,
+            "directional_leads": 9,
+            "correct_directional": 9,
+            "wrong_directional": 0,
+            "directional_precision": 1.0,
+            "directional_coverage": 0.06,
+            "contradiction_as_entailment": 0,
+            "neutral_as_directional": 0
+          },
+          "guarded_reciprocal": {
+            "pairs": 150,
+            "directional_leads": 1,
+            "correct_directional": 1,
+            "wrong_directional": 0,
+            "directional_precision": 1.0,
+            "directional_coverage": 0.006666666666666667,
+            "contradiction_as_entailment": 0,
+            "neutral_as_directional": 0
+          },
+          "review_categories": {
+            "model_abstained": 72,
+            "model_neutral": 27,
+            "one_way_model_only_review": 14,
+            "reciprocal_model_only_review": 1,
+            "scope_sensitive_model_review": 36
+          },
+          "forward_input_too_long": 0
+        },
+        "hi": {
+          "one_way": {
+            "pairs": 150,
+            "directional_leads": 63,
+            "correct_directional": 52,
+            "wrong_directional": 11,
+            "directional_precision": 0.8253968253968254,
+            "directional_coverage": 0.42,
+            "contradiction_as_entailment": 2,
+            "neutral_as_directional": 8
+          },
+          "reciprocal_only": {
+            "pairs": 150,
+            "directional_leads": 9,
+            "correct_directional": 7,
+            "wrong_directional": 2,
+            "directional_precision": 0.7777777777777778,
+            "directional_coverage": 0.06,
+            "contradiction_as_entailment": 0,
+            "neutral_as_directional": 1
+          },
+          "guarded_reciprocal": {
+            "pairs": 150,
+            "directional_leads": 5,
+            "correct_directional": 3,
+            "wrong_directional": 2,
+            "directional_precision": 0.6,
+            "directional_coverage": 0.03333333333333333,
+            "contradiction_as_entailment": 0,
+            "neutral_as_directional": 1
+          },
+          "review_categories": {
+            "model_abstained": 50,
+            "model_neutral": 37,
+            "one_way_model_only_review": 20,
+            "reciprocal_model_only_review": 5,
+            "scope_sensitive_model_review": 38
+          },
+          "forward_input_too_long": 0
+        }
+      }
+    },
+    "nan_nli": {
+      "overall": {
+        "one_way": {
+          "pairs": 258,
+          "directional_leads": 172,
+          "correct_directional": 103,
+          "wrong_directional": 69,
+          "directional_precision": 0.5988372093023255,
+          "directional_coverage": 0.6666666666666666,
+          "contradiction_as_entailment": 39,
+          "neutral_as_directional": 25
+        },
+        "reciprocal_only": {
+          "pairs": 258,
+          "directional_leads": 129,
+          "correct_directional": 76,
+          "wrong_directional": 53,
+          "directional_precision": 0.5891472868217055,
+          "directional_coverage": 0.5,
+          "contradiction_as_entailment": 30,
+          "neutral_as_directional": 21
+        },
+        "guarded_reciprocal": {
+          "pairs": 258,
+          "directional_leads": 1,
+          "correct_directional": 1,
+          "wrong_directional": 0,
+          "directional_precision": 1.0,
+          "directional_coverage": 0.003875968992248062,
+          "contradiction_as_entailment": 0,
+          "neutral_as_directional": 0
+        },
+        "review_categories": {
+          "model_abstained": 82,
+          "model_neutral": 4,
+          "reciprocal_model_only_review": 1,
+          "scope_sensitive_model_review": 171
+        },
+        "forward_input_too_long": 0
+      },
+      "by_language": {
+        "en": {
+          "one_way": {
+            "pairs": 258,
+            "directional_leads": 172,
+            "correct_directional": 103,
+            "wrong_directional": 69,
+            "directional_precision": 0.5988372093023255,
+            "directional_coverage": 0.6666666666666666,
+            "contradiction_as_entailment": 39,
+            "neutral_as_directional": 25
+          },
+          "reciprocal_only": {
+            "pairs": 258,
+            "directional_leads": 129,
+            "correct_directional": 76,
+            "wrong_directional": 53,
+            "directional_precision": 0.5891472868217055,
+            "directional_coverage": 0.5,
+            "contradiction_as_entailment": 30,
+            "neutral_as_directional": 21
+          },
+          "guarded_reciprocal": {
+            "pairs": 258,
+            "directional_leads": 1,
+            "correct_directional": 1,
+            "wrong_directional": 0,
+            "directional_precision": 1.0,
+            "directional_coverage": 0.003875968992248062,
+            "contradiction_as_entailment": 0,
+            "neutral_as_directional": 0
+          },
+          "review_categories": {
+            "model_abstained": 82,
+            "model_neutral": 4,
+            "reciprocal_model_only_review": 1,
+            "scope_sensitive_model_review": 171
+          },
+          "forward_input_too_long": 0
+        }
+      }
+    },
+    "indic_mr": {
+      "overall": {
+        "one_way": {
+          "pairs": 150,
+          "directional_leads": 57,
+          "correct_directional": 39,
+          "wrong_directional": 18,
+          "directional_precision": 0.6842105263157895,
+          "directional_coverage": 0.38,
+          "contradiction_as_entailment": 3,
+          "neutral_as_directional": 11
+        },
+        "reciprocal_only": {
+          "pairs": 150,
+          "directional_leads": 19,
+          "correct_directional": 12,
+          "wrong_directional": 7,
+          "directional_precision": 0.631578947368421,
+          "directional_coverage": 0.12666666666666668,
+          "contradiction_as_entailment": 1,
+          "neutral_as_directional": 4
+        },
+        "guarded_reciprocal": {
+          "pairs": 150,
+          "directional_leads": 7,
+          "correct_directional": 4,
+          "wrong_directional": 3,
+          "directional_precision": 0.5714285714285714,
+          "directional_coverage": 0.04666666666666667,
+          "contradiction_as_entailment": 0,
+          "neutral_as_directional": 3
+        },
+        "review_categories": {
+          "model_abstained": 54,
+          "model_neutral": 39,
+          "one_way_model_only_review": 17,
+          "reciprocal_model_only_review": 7,
+          "scope_sensitive_model_review": 33
+        },
+        "forward_input_too_long": 0
+      },
+      "by_language": {
+        "mr": {
+          "one_way": {
+            "pairs": 150,
+            "directional_leads": 57,
+            "correct_directional": 39,
+            "wrong_directional": 18,
+            "directional_precision": 0.6842105263157895,
+            "directional_coverage": 0.38,
+            "contradiction_as_entailment": 3,
+            "neutral_as_directional": 11
+          },
+          "reciprocal_only": {
+            "pairs": 150,
+            "directional_leads": 19,
+            "correct_directional": 12,
+            "wrong_directional": 7,
+            "directional_precision": 0.631578947368421,
+            "directional_coverage": 0.12666666666666668,
+            "contradiction_as_entailment": 1,
+            "neutral_as_directional": 4
+          },
+          "guarded_reciprocal": {
+            "pairs": 150,
+            "directional_leads": 7,
+            "correct_directional": 4,
+            "wrong_directional": 3,
+            "directional_precision": 0.5714285714285714,
+            "directional_coverage": 0.04666666666666667,
+            "contradiction_as_entailment": 0,
+            "neutral_as_directional": 3
+          },
+          "review_categories": {
+            "model_abstained": 54,
+            "model_neutral": 39,
+            "one_way_model_only_review": 17,
+            "reciprocal_model_only_review": 7,
+            "scope_sensitive_model_review": 33
+          },
+          "forward_input_too_long": 0
+        }
+      }
+    },
+    "fictional_contrast": {
+      "overall": {
+        "one_way": {
+          "pairs": 72,
+          "directional_leads": 32,
+          "correct_directional": 24,
+          "wrong_directional": 8,
+          "directional_precision": 0.75,
+          "directional_coverage": 0.4444444444444444,
+          "contradiction_as_entailment": 4,
+          "neutral_as_directional": 4
+        },
+        "reciprocal_only": {
+          "pairs": 72,
+          "directional_leads": 5,
+          "correct_directional": 4,
+          "wrong_directional": 1,
+          "directional_precision": 0.8,
+          "directional_coverage": 0.06944444444444445,
+          "contradiction_as_entailment": 0,
+          "neutral_as_directional": 1
+        },
+        "guarded_reciprocal": {
+          "pairs": 72,
+          "directional_leads": 0,
+          "correct_directional": 0,
+          "wrong_directional": 0,
+          "directional_precision": null,
+          "directional_coverage": 0.0,
+          "contradiction_as_entailment": 0,
+          "neutral_as_directional": 0
+        },
+        "review_categories": {
+          "model_abstained": 30,
+          "model_neutral": 10,
+          "scope_sensitive_model_review": 32
+        },
+        "forward_input_too_long": 0
+      },
+      "by_language": {
+        "en": {
+          "one_way": {
+            "pairs": 24,
+            "directional_leads": 8,
+            "correct_directional": 6,
+            "wrong_directional": 2,
+            "directional_precision": 0.75,
+            "directional_coverage": 0.3333333333333333,
+            "contradiction_as_entailment": 1,
+            "neutral_as_directional": 1
+          },
+          "reciprocal_only": {
+            "pairs": 24,
+            "directional_leads": 1,
+            "correct_directional": 1,
+            "wrong_directional": 0,
+            "directional_precision": 1.0,
+            "directional_coverage": 0.041666666666666664,
+            "contradiction_as_entailment": 0,
+            "neutral_as_directional": 0
+          },
+          "guarded_reciprocal": {
+            "pairs": 24,
+            "directional_leads": 0,
+            "correct_directional": 0,
+            "wrong_directional": 0,
+            "directional_precision": null,
+            "directional_coverage": 0.0,
+            "contradiction_as_entailment": 0,
+            "neutral_as_directional": 0
+          },
+          "review_categories": {
+            "model_abstained": 13,
+            "model_neutral": 3,
+            "scope_sensitive_model_review": 8
+          },
+          "forward_input_too_long": 0
+        },
+        "hi": {
+          "one_way": {
+            "pairs": 24,
+            "directional_leads": 13,
+            "correct_directional": 10,
+            "wrong_directional": 3,
+            "directional_precision": 0.7692307692307693,
+            "directional_coverage": 0.5416666666666666,
+            "contradiction_as_entailment": 2,
+            "neutral_as_directional": 1
+          },
+          "reciprocal_only": {
+            "pairs": 24,
+            "directional_leads": 3,
+            "correct_directional": 2,
+            "wrong_directional": 1,
+            "directional_precision": 0.6666666666666666,
+            "directional_coverage": 0.125,
+            "contradiction_as_entailment": 0,
+            "neutral_as_directional": 1
+          },
+          "guarded_reciprocal": {
+            "pairs": 24,
+            "directional_leads": 0,
+            "correct_directional": 0,
+            "wrong_directional": 0,
+            "directional_precision": null,
+            "directional_coverage": 0.0,
+            "contradiction_as_entailment": 0,
+            "neutral_as_directional": 0
+          },
+          "review_categories": {
+            "model_abstained": 7,
+            "model_neutral": 4,
+            "scope_sensitive_model_review": 13
+          },
+          "forward_input_too_long": 0
+        },
+        "mr": {
+          "one_way": {
+            "pairs": 24,
+            "directional_leads": 11,
+            "correct_directional": 8,
+            "wrong_directional": 3,
+            "directional_precision": 0.7272727272727273,
+            "directional_coverage": 0.4583333333333333,
+            "contradiction_as_entailment": 1,
+            "neutral_as_directional": 2
+          },
+          "reciprocal_only": {
+            "pairs": 24,
+            "directional_leads": 1,
+            "correct_directional": 1,
+            "wrong_directional": 0,
+            "directional_precision": 1.0,
+            "directional_coverage": 0.041666666666666664,
+            "contradiction_as_entailment": 0,
+            "neutral_as_directional": 0
+          },
+          "guarded_reciprocal": {
+            "pairs": 24,
+            "directional_leads": 0,
+            "correct_directional": 0,
+            "wrong_directional": 0,
+            "directional_precision": null,
+            "directional_coverage": 0.0,
+            "contradiction_as_entailment": 0,
+            "neutral_as_directional": 0
+          },
+          "review_categories": {
+            "model_abstained": 10,
+            "model_neutral": 3,
+            "scope_sensitive_model_review": 11
+          },
+          "forward_input_too_long": 0
+        }
+      }
+    }
+  },
+  "attached_answer_diagnostic": {
+    "development_sha256": "073296cf6b896bf2daff4c32f9a04f0ebe2d713b1ff505b3d6c2b1fc584405b6",
+    "excluded_answer_observations": 0,
+    "cases": 486,
+    "cases_with_rule_directional": 0,
+    "cases_with_one_way_directional": 67,
+    "cases_with_reciprocal_only": 25,
+    "cases_with_guarded_reciprocal": 6,
+    "pairs": 1258,
+    "rule_directional": 0,
+    "one_way_directional": 94,
+    "reciprocal_only": 30,
+    "guarded_reciprocal": 6,
+    "forward_input_too_long": 2,
+    "review_categories": {
+      "input_too_long": 2,
+      "model_abstained": 751,
+      "model_neutral": 411,
+      "one_way_model_only_review": 10,
+      "reciprocal_model_only_review": 6,
+      "scope_sensitive_model_review": 78
+    },
+    "scope": "Case-attached QA comparison coverage only; no pair relation labels or accuracy."
+  },
+  "limitations": [
+    "Previously evaluated public sentence-pair selections and a fictional challenge, not independent OriginX fact-check validation.",
+    "Reciprocal gating changes directional coverage, not the underlying model. Asymmetric entailment may be rejected.",
+    "Marker hold is a finite heuristic chosen after the initial evaluation. It cannot certify safety; unmarked text may still be wrong.",
+    "AVeriTeC attached QA has no pairwise gold labels, so model-only candidate counts cannot be described as correct predictions.",
+    "Attached QA research compares all eligible pairs; the interactive UI instead selects at most 12 pairs.",
+    "No raw text, case IDs or individual model scores are exported; no experimental adapter is promoted."
+  ]
+}

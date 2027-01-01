@@ -22,7 +22,7 @@ See the [demo and verification guide](docs/PRODUCTION_READINESS.md) for the full
 
 | Workspace | What you can investigate |
 | --- | --- |
-| **Investigation Agent** (`/investigation-agent`) | Break a multi-part claim into explicit statements, compare evidence, execute or plan two bounded search rounds, preserve conflicts and export the trace. Offline fictional demo, submitted passages, or consented live NewsAPI snippets. [Method](docs/INVESTIGATION_AGENT.md) · [Measured real-data validation](docs/INVESTIGATION_VALIDATION.md) |
+| **Investigation Agent** (`/investigation-agent`) | Break a multi-part claim into explicit statements, compare evidence, execute or plan two bounded search rounds, preserve conflicts and export the trace. Offline fictional demo, submitted passages, or consented live NewsAPI snippets. [Method](docs/INVESTIGATION_AGENT.md) · [Measured real-data validation](docs/INVESTIGATION_VALIDATION.md) · [Guarded local semantic review](docs/INVESTIGATION_SEMANTIC_REVIEW.md) |
 | **Verify Claim** (`/verify`) | Check a headline or claim against available reporting. Review cited evidence, the assessment, and coverage gaps. |
 | **Evidence Intelligence** (`/evidence-graph`) | Explore cited snippets, publication dates, and groups of possibly shared reporting. [Method](docs/EVIDENCE_INTELLIGENCE_GRAPH.md) |
 | **Evidence Reasoning** (`/evidence-reasoning`) | Compare claims and passages for candidate support or contradiction, using typed scope, normalized measurements and limited multilingual paraphrases. Compare against the original rules or optional local neural NLI without overriding offline results. [Method](docs/CONTEXTUAL_EVIDENCE_REASONING.md) · [Actual model evaluation](docs/NLI_VALIDATION.md) |

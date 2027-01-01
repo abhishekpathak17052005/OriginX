@@ -23,6 +23,7 @@ def _rules() -> tuple[RateLimitRule, ...]:
         RateLimitRule("GET", "/dashboard/monthly-count", settings.RATE_LIMIT_DASHBOARD_PER_WINDOW, "dashboard-monthly"),
         RateLimitRule("GET", "/dashboard/summary", settings.RATE_LIMIT_DASHBOARD_PER_WINDOW, "dashboard-summary"),
         RateLimitRule("GET", "/history/verifications", settings.RATE_LIMIT_HISTORY_PER_WINDOW, "history-verifications"),
+        RateLimitRule("POST", "/analysis/investigation-semantic-review", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "investigation-semantic-review"),
         RateLimitRule("POST", "/analysis/investigation-agent", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "investigation-agent"),
         RateLimitRule("POST", "/analysis/demo-case", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "analysis-demo-case"),
         RateLimitRule("POST", "/analysis/media-forensics", settings.RATE_LIMIT_ANALYSIS_PER_WINDOW, "analysis-media-forensics"),

@@ -14,6 +14,24 @@ MAX_TOKENS = 512
 _LOCK = Lock()
 _MODEL = None
 _PATH = None
+_MODEL_IS_REVIEWED_FROZEN = False
+REVIEWED_MODEL = "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli"
+REVIEWED_REVISION = "0a71e92a985b6e1ad1828cf67ce9c459639c1dca"
+REVIEWED_FILES = {
+    "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "tokenizer_config.json": "86139ce1f39e814bcdb99a6fe30c0c4983911508aad07417e616d994fb74eb25",
+    "special_tokens_map.json": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+    "README.md": "f28aebb1babf603b5c5c107670645f2b00e09a2e9a39132293ad0a9a7ab6fa34",
+    "model.safetensors": "91b323ccf247ec1e3b5925d566230bae7c52de8147e6062b42e250089a3fc80b",
+    "config.json": "79862295be1538a947e0f56d495ef8d658c3eaebcfb42c7ad96229d195ca745d",
+    "tokenizer.json": "098c131bb4423163db239755e309facaa6850059f850f9f3d88a78344a4b631c",
+}
+
+
+def is_reviewed_frozen_manifest(manifest: dict) -> bool:
+    return (manifest.get("model") == REVIEWED_MODEL and manifest.get("revision") == REVIEWED_REVISION
+            and manifest.get("id2label") == {"0": "entailment", "1": "neutral", "2": "contradiction"}
+            and manifest.get("files") == REVIEWED_FILES)
 
 
 class NliUnavailable(RuntimeError):
@@ -48,13 +66,15 @@ def verify_manifest_files(directory: Path, manifest: dict) -> None:
         raise ValueError("Unlisted loader inputs or incomplete model inventory")
 
 
-def _load_model():
-    global _MODEL, _PATH
+def _load_model(*, require_frozen: bool = False):
+    global _MODEL, _PATH, _MODEL_IS_REVIEWED_FROZEN
     path = os.environ.get("EVIDENCE_NLI_MODEL_DIR", "").strip()
     if not path:
         raise NliUnavailable("Local NLI model not configured.")
     directory = Path(path).expanduser().resolve()
     if _MODEL is not None and _PATH == directory:
+        if require_frozen and not _MODEL_IS_REVIEWED_FROZEN:
+            raise NliUnavailable("Semantic review requires the pinned frozen model.")
         return _MODEL
     try:
         manifest = json.loads((directory / "originx-nli.json").read_text(encoding="utf-8"))
@@ -66,6 +86,9 @@ def _load_model():
             raise ValueError("Invalid NLI class mapping")
         if not (directory / "model.safetensors").is_file() and not (directory / "model.safetensors.index.json").is_file():
             raise ValueError("Missing local safetensors")
+        reviewed_frozen = is_reviewed_frozen_manifest(manifest)
+        if require_frozen and not reviewed_frozen:
+            raise NliUnavailable("Semantic review requires the pinned frozen model.")
         verify_manifest_files(directory, manifest)
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
         tokenizer = AutoTokenizer.from_pretrained(str(directory), local_files_only=True, trust_remote_code=False)
@@ -79,18 +102,21 @@ def _load_model():
             if declared in LABELS and ids[str(index)] != declared:
                 raise ValueError("Manifest and model label mapping conflict")
         _MODEL, _PATH = (tokenizer, model, ids, model_id, revision), directory
+        _MODEL_IS_REVIEWED_FROZEN = reviewed_frozen
         return _MODEL
+    except NliUnavailable:
+        raise
     except Exception as exc:
         raise NliUnavailable("Local NLI model could not be loaded. Check the reviewed manifest, dependencies and weights.") from exc
 
 
-def score_pairs(claim: str, passages: list[str]) -> dict[str, Any]:
+def score_pairs(claim: str, passages: list[str], *, require_frozen: bool = False) -> dict[str, Any]:
     if not passages or len(passages) > 12 or max([len(claim), *map(len, passages)]) > 2000:
         raise NliUnavailable("NLI input exceeds the bounded batch.")
     if not _LOCK.acquire(blocking=False):
         raise NliUnavailable("Local NLI engine busy. Retry shortly.")
     try:
-        tokenizer, model, ids, model_id, revision = _load_model()
+        tokenizer, model, ids, model_id, revision = _load_model(require_frozen=True) if require_frozen else _load_model()
         import torch
         max_tokens = min(MAX_TOKENS, int(getattr(tokenizer, "model_max_length", MAX_TOKENS)),
                          int(getattr(model.config, "max_position_embeddings", MAX_TOKENS)))

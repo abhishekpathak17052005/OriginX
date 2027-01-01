@@ -10,7 +10,8 @@ from app.services.evidence_reasoning import reason_passages, synthetic_reasoning
 from app.services.contextual_reasoning import contextual_passages, review_model_comparison
 from app.services.local_nli import score_pairs, NliUnavailable
 from app.services.demo_case import build_demo_case
-from app.services.investigation_agent import decompose, investigate
+from app.services.investigation_agent import decompose, investigate, MAX_PASSAGES
+from app.services.investigation_semantic_review import review_investigation
 from app.services.domain_security import analyze_claim_urls, analyze_domain_risk
 from app.services.image_ocr import extract_text_from_image_bytes
 from app.services.news_verification import fetch_trending_daily_news, search_news_sources
@@ -30,6 +31,7 @@ from app.services.risk_alerts import build_risk_alerts, synthetic_risk_alerts
 router = APIRouter(prefix="/analysis", tags=["analysis"])
 _media_slots = BoundedSemaphore(2)
 _investigation_slots = BoundedSemaphore(2)
+_semantic_review_slots = BoundedSemaphore(1)
 
 
 def _raise_internal_server_error() -> None:
@@ -290,6 +292,28 @@ async def investigation_agent(payload: InvestigationAgentRequest) -> dict[str, A
         return await investigate(payload.mode, payload.claim.strip(), payload.passages)
     finally:
         _investigation_slots.release()
+
+
+class InvestigationSemanticReviewRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    claim: str = Field(min_length=1, max_length=2000)
+    passages: list[str] = Field(min_length=1, max_length=MAX_PASSAGES)
+    allow_local_model: bool = Field(default=False, strict=True)
+
+
+@router.post("/investigation-semantic-review")
+def investigation_semantic_review(payload: InvestigationSemanticReviewRequest) -> dict[str, Any]:
+    """Explicit separate local-model review; no retrieval, verdict or storage."""
+    if not payload.allow_local_model:
+        raise HTTPException(status_code=422, detail="Explicit local model review is required.")
+    if not _semantic_review_slots.acquire(blocking=False):
+        raise HTTPException(status_code=503, detail="Semantic review is busy. Try again shortly.")
+    try:
+        return review_investigation(payload.claim.strip(), payload.passages)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    finally:
+        _semantic_review_slots.release()
 
 
 class DemoCaseRequest(BaseModel):
