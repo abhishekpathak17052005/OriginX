@@ -1,0 +1,118 @@
+{
+  "version": "originx-fictional-contrast-v1",
+  "scope": "Author-written fictional evidence relations, not circulating claims or independent human annotations. Fixed before model inference.",
+  "groups": [
+    {
+      "id": "archive_negation",
+      "category": "negation",
+      "premise": {
+        "en": "The fictional town archive does not admit visitors on Friday. Its reading hall is open on Friday.",
+        "hi": "काल्पनिक नगर के अभिलेखागार में शुक्रवार को आगंतुकों को प्रवेश नहीं दिया जाता। उसका पठन कक्ष शुक्रवार को खुला रहता है।",
+        "mr": "काल्पनिक शहराच्या अभिलेखागारात शुक्रवारी अभ्यागतांना प्रवेश दिला जात नाही. त्याचे वाचनकक्ष शुक्रवारी खुले असते."
+      },
+      "claims": {
+        "entailment": {"en": "Visitors cannot enter the archive on Friday.", "hi": "आगंतुक शुक्रवार को अभिलेखागार में प्रवेश नहीं कर सकते।", "mr": "अभ्यागत शुक्रवारी अभिलेखागारात प्रवेश करू शकत नाहीत."},
+        "contradiction": {"en": "Visitors are admitted to the archive on Friday.", "hi": "आगंतुकों को शुक्रवार को अभिलेखागार में प्रवेश दिया जाता है।", "mr": "अभ्यागतांना शुक्रवारी अभिलेखागारात प्रवेश दिला जातो."},
+        "neutral": {"en": "The archive admits visitors on Saturday.", "hi": "अभिलेखागार शनिवार को आगंतुकों को प्रवेश देता है।", "mr": "अभिलेखागारात शनिवारी अभ्यागतांना प्रवेश दिला जातो."}
+      }
+    },
+    {
+      "id": "hall_quantity",
+      "category": "quantity",
+      "premise": {
+        "en": "The fictional community hall contains exactly 18 chairs and six tables.",
+        "hi": "काल्पनिक सामुदायिक सभागार में ठीक 18 कुर्सियाँ और छह मेज़ें हैं।",
+        "mr": "काल्पनिक सामुदायिक सभागृहात नेमक्या 18 खुर्च्या आणि सहा टेबले आहेत."
+      },
+      "claims": {
+        "entailment": {"en": "There are exactly 18 chairs in the hall.", "hi": "सभागार में ठीक 18 कुर्सियाँ हैं।", "mr": "सभागृहात नेमक्या 18 खुर्च्या आहेत."},
+        "contradiction": {"en": "There are exactly 20 chairs in the hall.", "hi": "सभागार में ठीक 20 कुर्सियाँ हैं।", "mr": "सभागृहात नेमक्या 20 खुर्च्या आहेत."},
+        "neutral": {"en": "The chairs in the hall are blue.", "hi": "सभागार की कुर्सियाँ नीले रंग की हैं।", "mr": "सभागृहातील खुर्च्या निळ्या रंगाच्या आहेत."}
+      }
+    },
+    {
+      "id": "workshop_duration",
+      "category": "unit_conversion",
+      "premise": {
+        "en": "The fictional craft workshop lasts exactly 90 minutes, including the break.",
+        "hi": "काल्पनिक शिल्प कार्यशाला विश्राम सहित ठीक 90 मिनट तक चलती है।",
+        "mr": "काल्पनिक हस्तकला कार्यशाळा विश्रांतीसह नेमकी 90 मिनिटे चालते."
+      },
+      "claims": {
+        "entailment": {"en": "Including the break, the workshop lasts one and a half hours.", "hi": "विश्राम सहित कार्यशाला डेढ़ घंटे तक चलती है।", "mr": "विश्रांतीसह कार्यशाळा दीड तास चालते."},
+        "contradiction": {"en": "Including the break, the workshop lasts exactly two hours.", "hi": "विश्राम सहित कार्यशाला ठीक दो घंटे चलती है।", "mr": "विश्रांतीसह कार्यशाळा नेमकी दोन तास चालते."},
+        "neutral": {"en": "The workshop costs ten rupees per participant.", "hi": "कार्यशाला का शुल्क प्रति प्रतिभागी दस रुपये है।", "mr": "कार्यशाळेचे शुल्क प्रति सहभागी दहा रुपये आहे."}
+      }
+    },
+    {
+      "id": "library_calendar",
+      "category": "temporal_binding",
+      "premise": {
+        "en": "The fictional library holds one reading session on Monday at 9 AM and one on Thursday at 2 PM. No other sessions are scheduled.",
+        "hi": "काल्पनिक पुस्तकालय में सोमवार सुबह 9 बजे और गुरुवार दोपहर 2 बजे एक-एक पठन सत्र होता है। अन्य कोई सत्र निर्धारित नहीं है।",
+        "mr": "काल्पनिक ग्रंथालयात सोमवारी सकाळी 9 वाजता आणि गुरुवारी दुपारी 2 वाजता प्रत्येकी एक वाचन सत्र आहे. इतर कोणतेही सत्र नियोजित नाही."
+      },
+      "claims": {
+        "entailment": {"en": "Thursday's reading session begins at 2 PM.", "hi": "गुरुवार का पठन सत्र दोपहर 2 बजे शुरू होता है।", "mr": "गुरुवारचे वाचन सत्र दुपारी 2 वाजता सुरू होते."},
+        "contradiction": {"en": "Monday's reading session begins at 2 PM.", "hi": "सोमवार का पठन सत्र दोपहर 2 बजे शुरू होता है।", "mr": "सोमवारचे वाचन सत्र दुपारी 2 वाजता सुरू होते."},
+        "neutral": {"en": "Participants must reserve seats for the sessions.", "hi": "प्रतिभागियों को सत्रों के लिए सीटें आरक्षित करनी होंगी।", "mr": "सहभागींना सत्रांसाठी जागा आरक्षित करावी लागते."}
+      }
+    },
+    {
+      "id": "greenhouse_scope",
+      "category": "quantifier_scope",
+      "premise": {
+        "en": "Only registered volunteers may enter the fictional greenhouse's storage area. Registration does not guarantee entry.",
+        "hi": "काल्पनिक ग्रीनहाउस के भंडारण क्षेत्र में केवल पंजीकृत स्वयंसेवक प्रवेश कर सकते हैं। पंजीकरण से प्रवेश की गारंटी नहीं मिलती।",
+        "mr": "काल्पनिक हरितगृहाच्या साठवण क्षेत्रात फक्त नोंदणीकृत स्वयंसेवकांना प्रवेश मिळू शकतो. नोंदणी केल्याने प्रवेशाची हमी मिळत नाही."
+      },
+      "claims": {
+        "entailment": {"en": "Unregistered volunteers are not permitted to enter the storage area.", "hi": "अपंजीकृत स्वयंसेवकों को भंडारण क्षेत्र में प्रवेश की अनुमति नहीं है।", "mr": "नोंदणी न केलेल्या स्वयंसेवकांना साठवण क्षेत्रात प्रवेशाची परवानगी नाही."},
+        "contradiction": {"en": "Every registered volunteer is guaranteed entry to the storage area.", "hi": "हर पंजीकृत स्वयंसेवक को भंडारण क्षेत्र में प्रवेश की गारंटी है।", "mr": "प्रत्येक नोंदणीकृत स्वयंसेवकाला साठवण क्षेत्रात प्रवेशाची हमी आहे."},
+        "neutral": {"en": "Registering as a volunteer is free.", "hi": "स्वयंसेवक के रूप में पंजीकरण निःशुल्क है।", "mr": "स्वयंसेवक म्हणून नोंदणी विनामूल्य आहे."}
+      }
+    },
+    {
+      "id": "garden_location",
+      "category": "entity_location",
+      "premise": {
+        "en": "The fictional garden's north entrance is closed today. Its south entrance is open today.",
+        "hi": "काल्पनिक उद्यान का उत्तरी प्रवेश द्वार आज बंद है। उसका दक्षिणी प्रवेश द्वार आज खुला है।",
+        "mr": "काल्पनिक उद्यानाचे उत्तरेकडील प्रवेशद्वार आज बंद आहे. त्याचे दक्षिणेकडील प्रवेशद्वार आज खुले आहे."
+      },
+      "claims": {
+        "entailment": {"en": "The south entrance is open today.", "hi": "दक्षिणी प्रवेश द्वार आज खुला है।", "mr": "दक्षिणेकडील प्रवेशद्वार आज खुले आहे."},
+        "contradiction": {"en": "The north entrance is open today.", "hi": "उत्तरी प्रवेश द्वार आज खुला है।", "mr": "उत्तरेकडील प्रवेशद्वार आज खुले आहे."},
+        "neutral": {"en": "The south entrance will be open tomorrow.", "hi": "दक्षिणी प्रवेश द्वार कल खुला रहेगा।", "mr": "दक्षिणेकडील प्रवेशद्वार उद्या खुले राहील."}
+      }
+    },
+    {
+      "id": "lecture_order",
+      "category": "event_order",
+      "premise": {
+        "en": "At the fictional science fair, the gates open at 8 AM and the lecture begins at 9 AM.",
+        "hi": "काल्पनिक विज्ञान मेले में द्वार सुबह 8 बजे खुलते हैं और व्याख्यान सुबह 9 बजे शुरू होता है।",
+        "mr": "काल्पनिक विज्ञान मेळाव्यात प्रवेशद्वारे सकाळी 8 वाजता उघडतात आणि व्याख्यान सकाळी 9 वाजता सुरू होते."
+      },
+      "claims": {
+        "entailment": {"en": "The gates open before the lecture begins.", "hi": "व्याख्यान शुरू होने से पहले द्वार खुलते हैं।", "mr": "व्याख्यान सुरू होण्यापूर्वी प्रवेशद्वारे उघडतात."},
+        "contradiction": {"en": "The gates open after the lecture begins.", "hi": "व्याख्यान शुरू होने के बाद द्वार खुलते हैं।", "mr": "व्याख्यान सुरू झाल्यानंतर प्रवेशद्वारे उघडतात."},
+        "neutral": {"en": "The lecture lasts for 30 minutes.", "hi": "व्याख्यान 30 मिनट तक चलता है।", "mr": "व्याख्यान 30 मिनिटे चालते."}
+      }
+    },
+    {
+      "id": "bench_decision",
+      "category": "proposal_vs_decision",
+      "premise": {
+        "en": "At the fictional park committee meeting, a member proposed 12 new benches. The committee approved exactly eight new benches instead.",
+        "hi": "काल्पनिक पार्क समिति की बैठक में एक सदस्य ने 12 नई बेंचों का प्रस्ताव रखा। समिति ने इसके बजाय ठीक आठ नई बेंचों को मंज़ूरी दी।",
+        "mr": "काल्पनिक उद्यान समितीच्या बैठकीत एका सदस्याने 12 नवीन बाकांचा प्रस्ताव मांडला. समितीने त्याऐवजी नेमक्या आठ नवीन बाकांना मंजुरी दिली."
+      },
+      "claims": {
+        "entailment": {"en": "The committee approved exactly eight new benches.", "hi": "समिति ने ठीक आठ नई बेंचों को मंज़ूरी दी।", "mr": "समितीने नेमक्या आठ नवीन बाकांना मंजुरी दिली."},
+        "contradiction": {"en": "The committee approved exactly 12 new benches.", "hi": "समिति ने ठीक 12 नई बेंचों को मंज़ूरी दी।", "mr": "समितीने नेमक्या 12 नवीन बाकांना मंजुरी दिली."},
+        "neutral": {"en": "The committee's budget for the benches is 10,000 rupees.", "hi": "बेंचों के लिए समिति का बजट 10,000 रुपये है।", "mr": "बाकांसाठी समितीचे अंदाजपत्रक 10,000 रुपये आहे."}
+      }
+    }
+  ]
+}

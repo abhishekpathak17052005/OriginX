@@ -3,6 +3,7 @@ import { FlaskConical, Scale, Loader2, Download } from 'lucide-react';
 import { Sidebar } from '../components/Sidebar';
 import { NliValidationPanel } from '../components/NliValidationPanel';
 import { NliTrainingPanel } from '../components/NliTrainingPanel';
+import { NliRegressionPanel } from '../components/NliRegressionPanel';
 import { DatasetReviewPanel } from '../components/DatasetReviewPanel';
 import { ExternalResearchPanel } from '../components/ExternalResearchPanel';
 import { ReasoningResult, reasoningLabels } from '../components/ReasoningResult';
@@ -42,6 +43,7 @@ export function EvidenceReasoningLab() {
       </header>
       <NliValidationPanel/>
       <NliTrainingPanel/>
+      <NliRegressionPanel/>
       <DatasetReviewPanel/>
       <ExternalResearchPanel/>
       <section className="ox-card p-5 space-y-4">

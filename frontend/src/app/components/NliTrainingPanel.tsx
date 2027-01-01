@@ -36,7 +36,7 @@ export function NliTrainingPanel() {
       <p className="mt-2 text-xs text-slate-500">¹ Contradiction gold labels predicted as entailment. Gated accuracy counts unresolved pairs as incorrect; lower coverage can hide errors.</p>
     </div>
     <div className="flex gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
-      <ShieldAlert size={19} className="mt-0.5 shrink-0"/><p>Keep the frozen baseline. This is a small author-labeled pilot, not an independently verified misinformation benchmark. External regression testing and independent annotation review are pending.</p>
+      <ShieldAlert size={19} className="mt-0.5 shrink-0"/><p>Keep the frozen baseline. This is a small author-labeled pilot, not an independently verified misinformation benchmark. The subsequent external regression failed its research screen; independent annotation review is pending.</p>
     </div>
     <a href="https://github.com/abhishekpathak17052005/OriginX/tree/main/backend/model_adapters/originx-nli-v1" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm text-blue-700 underline">Training report and reproducible adapter <ExternalLink size={14}/></a>
   </section>;

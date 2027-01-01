@@ -113,11 +113,13 @@ The Evidence Reasoning Lab contains a recorded real CPU NLI evaluation over exte
 
 [OriginX Claim–Evidence v1](datasets/originx_claim_evidence_v1/README.md) is a source-grounded pilot of 324 labeled English, Hindi and Marathi pairs (108 claim families across 18 source/events), with grouped 216/54/54 train, validation and test splits. The authored translations, deliberately constructed claim variants and evidence summaries remain pending independent review; they are not observed viral claims. Model-ready JSONL, source citations, audit rationales, reproducibility and actual validation baseline are included.
 
-[OriginX NLI v1 experimental adapter](backend/model_adapters/originx-nli-v1/README.md) records actual low-rank CPU training, validation-only checkpoint selection, event-held-out comparison, downloadable safetensors weights, and replay instructions. Results are also visible in the Evidence Reasoning Lab. The frozen runtime remains unchanged; independent annotation and external regression are pending.
+[OriginX NLI v1 experimental adapter](backend/model_adapters/originx-nli-v1/README.md) records actual low-rank CPU training, validation-only checkpoint selection, event-held-out comparison, downloadable safetensors weights, and replay instructions. Results are also visible in the Evidence Reasoning Lab. The frozen runtime remains unchanged; independent annotation is pending and the subsequent external regression failed the promotion screen.
 
 [Dataset review workflow](docs/DATASET_REVIEW.md): generate shuffled private reviewer packets for two independent first-pass judgments per row, review them locally in the Evidence Reasoning Lab browser workbench, compute agreement, adjudicate conflicts, and export reviewed candidates only after resolution. No human annotation is claimed yet; candidate files and reviewer notes stay outside Git.
 
 [AVeriTeC external research intake](docs/AVERITEC_RESEARCH.md) records the actual import of 3,568 real-world cases and 9,878 annotated QA answers, conservative overlap quarantine, and a fixed public-development lexical retrieval diagnostic. The CC BY-NC 4.0 source and per-case outputs remain in ignored noncommercial research storage; only aggregate reports are published. No external case verdicts are treated as NLI labels and no runtime model is changed.
+
+[External NLI regression and calibration](docs/NLI_REGRESSION.md) compares the frozen MiniLM and fixed experimental adapter on 708 prior public diagnostic pairs, 120 separate calibration pairs and 72 fictional multilingual contrasts. The adapter failed the predeclared research screen and remains undeployed. Actual aggregate reports and paired/error/coverage comparisons are shown in the Evidence Reasoning Lab.
 
 ## Interpreting findings
 

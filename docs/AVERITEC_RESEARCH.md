@@ -68,4 +68,4 @@ Artifacts created locally: `train_candidate.jsonl`, `development_diagnostic.json
 
 ## Future promotion gate
 
-Complete actual human annotation for OriginX v1, assemble a separately permissioned, fresh, event-held-out evaluation set (including independently verified multilingual pair labels), and run the frozen and candidate NLI models on external NLI/negation diagnostics before promoting any adapter. AVeriTeC's case-level labels and the curated QA retrieval results cannot substitute for these gates.
+Complete actual human annotation for OriginX v1, assemble a separately permissioned, fresh, event-held-out evaluation set (including independently verified multilingual pair labels), and require the frozen and candidate NLI models to pass external NLI/negation regression diagnostics before promoting any adapter. The [Phase 16 evaluation](NLI_REGRESSION.md) completed the public regression and the current adapter failed its research screen. AVeriTeC's case-level labels and the curated QA retrieval results cannot substitute for these gates.
