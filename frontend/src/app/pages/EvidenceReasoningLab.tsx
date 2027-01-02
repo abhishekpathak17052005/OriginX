@@ -4,6 +4,7 @@ import { Sidebar } from '../components/Sidebar';
 import { NliValidationPanel } from '../components/NliValidationPanel';
 import { NliTrainingPanel } from '../components/NliTrainingPanel';
 import { NliRegressionPanel } from '../components/NliRegressionPanel';
+import { DomainCorpusPanel } from '../components/DomainCorpusPanel';
 import { ModelReleaseGatePanel } from '../components/ModelReleaseGatePanel';
 import { DatasetReviewPanel } from '../components/DatasetReviewPanel';
 import { ExternalResearchPanel } from '../components/ExternalResearchPanel';
@@ -46,6 +47,7 @@ export function EvidenceReasoningLab() {
       <NliTrainingPanel/>
       <NliRegressionPanel/>
       <ModelReleaseGatePanel/>
+      <DomainCorpusPanel/>
       <DatasetReviewPanel/>
       <ExternalResearchPanel/>
       <section className="ox-card p-5 space-y-4">

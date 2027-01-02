@@ -126,6 +126,8 @@ The Evidence Reasoning Lab contains a recorded real CPU NLI evaluation over exte
 
 [Private model release gate](docs/MODEL_RELEASE_GATE.md) adds a separate double-review, event-held-out corpus intake and frozen candidate seal. Actual newly selected public NLI diagnostics cover 810 inputs across English, Hindi and translated Marathi; neither model passed the per-language screen. Fresh independently reviewed domain data is still missing; no model has been promoted.
 
+[Domain evidence collection](docs/DOMAIN_CORPUS_COLLECTION.md) prepares 591 unreviewed real public-source English candidate pairs and 12,388 pinned AVeriTeC exposure records for leakage screening. The independent private intake uses a local reviewer workbench and separate adjudication; no public case verdicts become NLI labels and no raw dataset or private reviewer files enter Git.
+
 ## Interpreting findings
 
 - **Check the cited passages.** Scores and rule outputs help prioritize review. Coverage gaps, contradictory reports, and shared reporting affect what the evidence supports.

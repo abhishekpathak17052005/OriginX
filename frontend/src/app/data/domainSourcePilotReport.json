@@ -1,0 +1,51 @@
+{
+  "protocol": "originx-domain-source-pilot-v1",
+  "status": "public_annotation_pilot_prepared_not_private_holdout",
+  "upstream": {
+    "dataset": "AVeriTeC",
+    "repository": "https://github.com/MichSchli/AVeriTeC",
+    "revision": "7c62d1ec8df3fb560d6efe2b85fa191135636f81",
+    "license": "CC-BY-NC-4.0",
+    "cases": 3568
+  },
+  "pilot": {
+    "candidate_rows": 591,
+    "language_counts": {
+      "en": 591,
+      "hi": 0,
+      "mr": 0
+    },
+    "identity_groups": 591,
+    "india_location_as_supplied": 81,
+    "upstream_extractive_answers": 591,
+    "human_reviewed": 0,
+    "gold_pair_labels": 0,
+    "live_sources_verified": 0,
+    "eligible_for_private_release": 0
+  },
+  "exposure": {
+    "rows": 12388,
+    "claim_markers": 3567,
+    "qa_rows": 8821,
+    "skipped_by_reason": {
+      "invalid_claim": 1
+    }
+  },
+  "private_release": {
+    "reviewed_rows": 0,
+    "minimum_rows": 1170,
+    "status": "blocked_no_fresh_private_corpus"
+  },
+  "artifact_sha256": {
+    "public_pilot.jsonl": "b39530f1226e1f7e8133a28cb66a7b0ee7828c793b768ae39bc1c6f6c7f35f1f",
+    "averitec_known_exposure.jsonl": "4ba32f551f0311ad60cee539d9d16be18ffd55b18faed006279ef4d64d734e5b"
+  },
+  "limitations": [
+    "Public, previously imported noncommercial research data; not blind and never a private release holdout.",
+    "Source URLs, dates and extractive tags are upstream metadata, not independent source verification or third-party rights clearance.",
+    "English claim/passage candidates; India location metadata does not establish Hindi or Marathi language.",
+    "No upstream case verdict copied into a pair label; no OriginX reviewer judgments fabricated.",
+    "Exposure inventory is bounded to known upstream claims and usable sourced answers, not complete pretraining exposure."
+  ],
+  "production_model_changed": false
+}

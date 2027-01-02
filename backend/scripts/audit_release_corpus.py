@@ -26,6 +26,9 @@ SPLITS = ("calibration", "heldout")
 MAX_ROWS = 4000
 MAX_EXPOSURE = 20000
 MAX_BYTES = 48 * 1024 * 1024
+# Phase 21 pinned complete bounded AVeriTeC exposure inventory (not a holdout).
+PUBLIC_EXPOSURE_ROWS = 12388
+PUBLIC_EXPOSURE_DIGEST = "8d72a89d21bfcb2d90986302dd18fc83edef91a2b851623c5ed05dd1be218424"
 REVIEW_FIELDS = {"reviewer_id","relation","source_fidelity","language_fidelity","independent","reviewed_date","rationale"}
 ROW_FIELDS = {"id","event_id","family_id","language","split","premise","hypothesis","claim_url","evidence_urls","observed_date","rights_reference","reviews","adjudication"}
 EXPOSURE_FIELDS = {"id","event_id","family_id","language","premise","hypothesis","source_urls"}
@@ -202,6 +205,11 @@ def overlap_audit(rows, exposure):
     return {key:len(values) for key,values in sorted(affected.items())}
 
 
+def public_exposure_complete(rows):
+    known = sorted((r for r in rows if r["id"].startswith("averitec-")), key=lambda r: r["id"])
+    return len(known) == PUBLIC_EXPOSURE_ROWS and digest(known) == PUBLIC_EXPOSURE_DIGEST
+
+
 def audit(rows, declared_exposure, *, include_v1=True):
     labels={}
     ids=set(); family_keys=set(); event_by_family={}; pairs=set(); event_by_claim_url={}
@@ -225,7 +233,8 @@ def audit(rows, declared_exposure, *, include_v1=True):
     if len({r["id"] for r in exposure})!=len(exposure):
         raise ValueError("Duplicate declared exposure ID.")
     builtin=known_v1() if include_v1 else []
-    overlap=overlap_audit(rows,builtin+exposure)
+    public_complete=public_exposure_complete(exposure) if include_v1 else None
+    overlap=overlap_audit(rows,builtin+exposure) if rows else {}
     family_labels=defaultdict(set)
     for row in rows:
         label=labels[row["id"]]
@@ -250,6 +259,7 @@ def audit(rows, declared_exposure, *, include_v1=True):
     blockers=[]
     unresolved=sum(label is None for label in labels.values())
     if not rows: blockers.append("no_fresh_corpus_records")
+    if public_complete is False: blockers.append("missing_or_modified_pinned_averitec_exposure")
     if unresolved: blockers.append("unresolved_review_records")
     if overlap: blockers.append("detected_cross_split_or_exposure_overlap")
     if conflicting_families: blockers.append("inconsistent_translation_family_labels")
@@ -257,6 +267,7 @@ def audit(rows, declared_exposure, *, include_v1=True):
     return {"protocol":PROTOCOL,"status":"ready_to_seal" if not blockers else "blocked",
             "input_rows":len(rows),"self_attested_reviewed_rows":len(rows)-unresolved,"unresolved_rows":unresolved,
             "known_v1_exposure_rows":len(builtin),"declared_exposure_rows":len(exposure),
+            "pinned_averitec_exposure_complete":public_complete,
             "overlap_affected_records_by_reason":overlap,"conflicting_translation_families":conflicting_families,
             "minima":MINIMA,"coverage":metrics,"deficits":deficits,"blockers":blockers,
             "limitations":["Distinct reviewer IDs, rights references and self-attestations are not identity, license or independence verification.",

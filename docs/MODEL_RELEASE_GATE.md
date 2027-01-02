@@ -28,7 +28,7 @@ Each review/adjudication object must have exactly these fields. These placeholde
 
 Reviewers work separately without model suggestions or other reviews. Use two distinct pseudonymous IDs (lowercase letters, numbers, underscore or hyphen, 3–32 characters starting with a letter) and keep identity mappings privately. Consensus is accepted only when both reviewers verify source and language fidelity and agree on a relation. Otherwise a distinct third reviewer must verify both fidelities and adjudicate; unresolved records block the seal. Do not convert unresolved judgments to neutral. No adjudicator may overwrite verified consensus. Structurally valid self-attestation is not proof of independence or reviewer identity.
 
-Record additional known exposure using this separate schema (the pinned OriginX v1 inventory is added automatically):
+**Phase 21 update:** the audit now requires the pinned 12,388-row AVeriTeC exposure inventory, in addition to the automatically loaded OriginX v1 inventory. Generate it and seed the exposure file using [Domain corpus collection](DOMAIN_CORPUS_COLLECTION.md). This intentionally blocks older incomplete inventories and invalidates their seals. Append additional known exposure using this separate schema:
 ```json
 {"id":"<known exposed pair ID>","event_id":"<known event group>","family_id":"<known family>","language":"<en|hi|mr>","premise":"<exposed evidence>","hypothesis":"<exposed claim>","source_urls":["<known source URL>"]}
 ```
@@ -37,7 +37,9 @@ Use project root commands from Git Bash, with the same Python environment as the
 
 ```bash
 mkdir -p review_work/phase20-release-intake
-touch review_work/phase20-release-intake/{corpus,exposure}.jsonl
+touch review_work/phase20-release-intake/corpus.jsonl
+# Generate the pinned public inventory using DOMAIN_CORPUS_COLLECTION.md, then:
+cp research_work/phase21-domain-pilot/averitec_known_exposure.jsonl review_work/phase20-release-intake/exposure.jsonl
 python backend/scripts/audit_release_corpus.py \
   --corpus review_work/phase20-release-intake/corpus.jsonl \
   --exposure review_work/phase20-release-intake/exposure.jsonl \
