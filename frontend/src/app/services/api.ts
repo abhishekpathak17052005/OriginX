@@ -802,3 +802,32 @@ export function runAdaptiveDiscovery(input: {mode: DiscoveryMode; claim: string;
     method: "POST", body: JSON.stringify(input), signal: AbortSignal.timeout(70000),
   });
 }
+
+export interface EvidenceQualityInput {passage:string; publisher:string; url:string; published_on:string}
+export interface QualitySpan {start:number;end:number;text:string}
+export interface QualityDate extends QualitySpan {value:string|null;kind:string}
+export interface QualityNumber extends QualitySpan {value:string;unit:string}
+export interface QualityRow {
+  evidence_id:string;
+  lexical:{matched:string[];missing:string[]};
+  entities:{anchor:string;claim_span:QualitySpan;match:QualitySpan|null}[];
+  dates:{claim:QualityDate;status:string;matches:QualityDate[]}[];
+  passage_dates:QualityDate[];
+  publication_dates:{record_number:number;published_on:string;relative_to_claim_dates:{claim_date:string;order:string}[]}[];
+  numbers:{claim:QualityNumber;status:string;matches:QualityNumber[];other_literals:QualityNumber[]}[];
+  passage_numbers:QualityNumber[];
+  quotes:{claim_quote:QualitySpan;status:string;match:QualitySpan|null;context:QualitySpan|null}[];
+  passage_quote_count:number;scope_markers:string[];
+  cue_counts:{dates:number;numbers:number;claim_dates:number;claim_numbers:number;claim_quotes:number};
+  relation:ReasoningResult;
+}
+export interface EvidenceQualityReport {
+  version:string;claim:string;input_records:number;unique_passages:number;limitations:string[];
+  records:{id:string;passage:string;normalized_sha256:string;observations:{record_number:number;publisher:string;url:string|null;published_on:string|null;exact_text:string}[]}[];
+  parts:{id:string;claim:string;rows:QualityRow[];opposing_candidates:{support_id:string;challenge_id:string;direct_reciprocal_conflict:boolean;forward_rule:string;reverse_rule:string}[]}[];
+}
+export function runEvidenceQuality(claim:string, records:EvidenceQualityInput[], anchors:string[]) {
+  return requestJson<EvidenceQualityReport>("/analysis/evidence-quality", {
+    method:"POST",body:JSON.stringify({claim,records,anchors}),signal:AbortSignal.timeout(30000),
+  });
+}

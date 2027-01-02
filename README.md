@@ -22,6 +22,7 @@ See the [demo and verification guide](docs/PRODUCTION_READINESS.md) for the full
 
 | Workspace | What you can investigate |
 | --- | --- |
+| **Evidence quality and scope audit** (`/investigation-agent#evidence-quality`) | Inspect literal entity anchors, date and quantity mentions, quotation wording/context, opposing passage-only candidates and an optional guarded local model review. [Method and controlled checks](docs/EVIDENCE_QUALITY_INTELLIGENCE.md) |
 | **Adaptive evidence discovery** (`/investigation-agent#adaptive-discovery`) | Generate scoped question plans and discover distinct passages with bounded local or explicitly consented live searches. Review before/after lexical gaps and trace. [Method and equal-budget benchmark](docs/ADAPTIVE_EVIDENCE_DISCOVERY.md) |
 | **Question-aware evidence triage** (`/investigation-agent#evidence-context`) | Compare answer-only and question-aware passage relevance; inspect exact matched spans and missing claim terms. Questions are ranking metadata, never evidence for a relation. [Method and public benchmark](docs/EVIDENCE_CONTEXT_TRIAGE.md) |
 | **Investigation Agent** (`/investigation-agent`) | Break a multi-part claim into explicit statements, compare evidence, execute or plan two bounded search rounds, preserve conflicts and export the trace. Offline fictional demo, submitted passages, or consented live NewsAPI snippets. [Method](docs/INVESTIGATION_AGENT.md) · [Measured real-data validation](docs/INVESTIGATION_VALIDATION.md) · [Guarded local semantic review](docs/INVESTIGATION_SEMANTIC_REVIEW.md) |
@@ -135,6 +136,8 @@ The Evidence Reasoning Lab contains a recorded real CPU NLI evaluation over exte
 [Question-aware evidence triage](docs/EVIDENCE_CONTEXT_TRIAGE.md) compares lexical retrieval on 591 pinned public English cases. Top-1 known-attachment retrieval rises from 303 to 412 on the full pool; 48 cases regress. Upstream questions are privileged metadata; this is not a fact-check accuracy or blind live retrieval result.
 
 [Adaptive evidence discovery](docs/ADAPTIVE_EVIDENCE_DISCOVERY.md) adds gap-driven follow-up questions and bounded offline/local or consented NewsAPI retrieval. Equal-budget answer-only replay on 591 public claims increased mean lexical coverage from 59.87% to 65.11%, while known attachment retrieval declined from 400 to 399; it remains optional, not a replacement for neutral retrieval.
+
+[Evidence quality and scope audit](docs/EVIDENCE_QUALITY_INTELLIGENCE.md) profiles literal cues across 591 public research records and records 960 controlled cue checks on 240 fictional marker variants plus 240 passage-only relation invariance checks. It does not authenticate source claims or establish model accuracy.
 
 ## Interpreting findings
 

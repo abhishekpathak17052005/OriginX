@@ -14,6 +14,7 @@ from app.services.investigation_agent import decompose, investigate, MAX_PASSAGE
 from app.services.investigation_semantic_review import review_investigation
 from app.services.evidence_context import review_context, MAX_RECORDS
 from app.services.adaptive_discovery import discover, MAX_SEEDS, MAX_POOL
+from app.services.evidence_quality import review_quality, MAX_RECORDS as MAX_QUALITY_RECORDS, MAX_ANCHORS
 from app.services.domain_security import analyze_claim_urls, analyze_domain_risk
 from app.services.image_ocr import extract_text_from_image_bytes
 from app.services.news_verification import fetch_trending_daily_news, search_news_sources
@@ -337,6 +338,29 @@ async def adaptive_discovery(payload: AdaptiveDiscoveryRequest) -> dict[str, Any
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     finally:
         _discovery_slots.release()
+
+
+class EvidenceQualityRecord(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    passage: str = Field(min_length=1, max_length=2000)
+    publisher: str = Field(default="", max_length=200)
+    url: str = Field(default="", max_length=1800)
+    published_on: str = Field(default="", max_length=10)
+
+
+class EvidenceQualityRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    claim: str = Field(min_length=1, max_length=2000)
+    records: list[EvidenceQualityRecord] = Field(min_length=1, max_length=MAX_QUALITY_RECORDS)
+    anchors: list[str] = Field(default_factory=list, max_length=MAX_ANCHORS)
+
+
+@router.post("/evidence-quality")
+def evidence_quality(payload: EvidenceQualityRequest) -> dict[str, Any]:
+    try:
+        return review_quality(payload.claim, [r.model_dump() for r in payload.records], payload.anchors)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 class InvestigationSemanticReviewRequest(BaseModel):

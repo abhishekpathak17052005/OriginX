@@ -1,0 +1,47 @@
+{
+  "version": "originx-evidence-quality-v1",
+  "input_sha256": "b39530f1226e1f7e8133a28cb66a7b0ee7828c793b768ae39bc1c6f6c7f35f1f",
+  "source_revision": "7c62d1ec8df3fb560d6efe2b85fa191135636f81",
+  "records": 591,
+  "license": "CC-BY-NC-4.0",
+  "observed_profile": {
+    "claim_explicit_date": 5,
+    "passage_explicit_date": 33,
+    "claim_unresolved_date": 6,
+    "claim_numeric_literal": 240,
+    "passage_numeric_literal": 301,
+    "claim_direct_quote": 55,
+    "passage_direct_quote": 100,
+    "at_least_one_verbatim_quote_in_passage": 2,
+    "both_have_absolute_date": 2,
+    "shared_absolute_date_mention": 1
+  },
+  "controlled_cases": 120,
+  "controlled_variants": 240,
+  "controlled_checks": {
+    "exact_entity_checks": 120,
+    "exact_entity_passed": 120,
+    "exact_date_checks": 120,
+    "exact_date_passed": 120,
+    "exact_number_checks": 120,
+    "exact_number_passed": 120,
+    "exact_quote_checks": 120,
+    "exact_quote_passed": 120,
+    "relation_invariance_checks": 240,
+    "relation_invariance_passed": 240,
+    "changed_entity_checks": 120,
+    "changed_entity_passed": 120,
+    "changed_date_checks": 120,
+    "changed_date_passed": 120,
+    "changed_number_checks": 120,
+    "changed_number_passed": 120,
+    "changed_quote_checks": 120,
+    "changed_quote_passed": 120
+  },
+  "limitations": [
+    "Observed public profile counts literal cues only; upstream questions, verdicts and pair labels are not used.",
+    "Controlled contrasts append explicitly fictional date, numeric, anchor and quote markers to real candidate excerpts; they are synthetic extraction contracts, not independent real-world scope-error labels.",
+    "Public English pilot is previously exposed; no fresh held-out evaluation, source verification, entity disambiguation, semantic quality accuracy, or multilingual generalization is measured.",
+    "Only aggregate outputs are committed; raw licensed research texts remain outside Git."
+  ]
+}
