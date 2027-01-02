@@ -280,3 +280,35 @@ def test_newsapi_pagination_and_followup_limit(monkeypatch):
 def test_legacy_replay_cannot_be_used_with_default_live_provider():
     with pytest.raises(ValueError):
         asyncio.run(agent.investigate("live", "One claim.", replay_legacy=True))
+
+
+@pytest.mark.parametrize("passage", ["\ud800", "\udfff", "before\x00after"])
+def test_malformed_passage_fails_closed_before_investigation(client, monkeypatch, passage):
+    import json
+    monkeypatch.setattr(agent, "newsapi_provider", forbidden)
+    payload = json.dumps({"mode": "submitted", "claim": "QA fixture", "passages": [passage]})
+    response = client.post("/analysis/investigation-agent", content=payload,
+                           headers={"Content-Type": "application/json", "Origin": "http://localhost:5173"})
+    assert response.status_code == 422
+    assert response.headers["Cache-Control"] == "no-store"
+    assert response.headers["X-Request-ID"]
+    assert response.headers["Access-Control-Allow-Origin"] == "http://localhost:5173"
+
+
+def test_malformed_provider_strings_cannot_poison_valid_results(client, monkeypatch):
+    async def provider(*args):
+        return [
+            {"text": "\ud800", "publisher": "invalid"},
+            {"text": "The training lasts 150 minutes.", "publisher": "\udfff",
+             "title": "bad\x00title", "published_at": "\ud800", "url": "https://example.org/\ud800", "field": []},
+        ]
+    monkeypatch.setattr(agent, "newsapi_provider", provider)
+    r = client.post("/analysis/investigation-agent", json={"mode": "live",
+                    "claim": "The training lasts 150 minutes.", "allow_external_search": True})
+    assert r.status_code == 200
+    report = r.json()
+    assert report["coverage"]["unique_passages"] == 1
+    assert report["parts"][0]["state"] == "support_candidates_only"
+    for item in report["evidence"][0]["observations"]:
+        assert all(item[k] is None for k in ("publisher", "title", "published_at", "url"))
+        assert item["field"] == "unknown"

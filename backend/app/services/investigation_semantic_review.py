@@ -8,7 +8,7 @@ import unicodedata
 from typing import Any
 
 from app.services.contextual_reasoning import contextual_pair
-from app.services.investigation_agent import MAX_PASSAGES, _fingerprint, decompose
+from app.services.investigation_agent import MAX_PASSAGES, _fingerprint, decompose, valid_text
 from app.services.local_nli import LABELS, REVIEWED_MODEL, REVIEWED_REVISION, NliUnavailable, score_pairs
 
 MAX_REVIEW_PAIRS = 12
@@ -48,7 +48,7 @@ def plan_pairs(claim: str, passages: list[str]):
     if not isinstance(claim, str) or len(claim) > 2000:
         raise ValueError("Claim exceeds review input limit.")
     parts = decompose(claim)
-    if not 1 <= len(passages) <= MAX_PASSAGES or any(not isinstance(p, str) or not p.strip() or len(p) > 2000 for p in passages):
+    if not 1 <= len(passages) <= MAX_PASSAGES or any(not valid_text(p) or not p.strip() or len(p) > 2000 for p in passages):
         raise ValueError("Supply 1–28 nonempty passages of at most 2,000 characters.")
     if len({_fingerprint(p) for p in passages}) != len(passages):
         raise ValueError("Evidence register must contain unique normalized passages.")

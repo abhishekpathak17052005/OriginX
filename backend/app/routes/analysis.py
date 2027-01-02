@@ -10,7 +10,7 @@ from app.services.evidence_reasoning import reason_passages, synthetic_reasoning
 from app.services.contextual_reasoning import contextual_passages, review_model_comparison
 from app.services.local_nli import score_pairs, NliUnavailable
 from app.services.demo_case import build_demo_case
-from app.services.investigation_agent import decompose, investigate, MAX_PASSAGES
+from app.services.investigation_agent import decompose, investigate, MAX_PASSAGES, valid_text
 from app.services.investigation_semantic_review import review_investigation
 from app.services.domain_security import analyze_claim_urls, analyze_domain_risk
 from app.services.image_ocr import extract_text_from_image_bytes
@@ -244,7 +244,7 @@ def evidence_reasoning(payload: EvidenceReasoningRequest) -> dict[str, Any]:
             return {**contextual_passages(demo["claim"], [row["text"] for row in demo["rows"]]), "provenance": "synthetic", "language": payload.language or "en", "nli": None}
         return demo
     claim = payload.claim.strip()
-    if payload.language is not None or not claim or not payload.passages or any(not p.strip() or len(p) > 2000 for p in payload.passages):
+    if payload.language is not None or not valid_text(claim) or not claim or not payload.passages or any(not valid_text(p) or not p.strip() or len(p) > 2000 for p in payload.passages):
         raise HTTPException(status_code=422, detail="Provide a claim and 1–12 non-empty passages of at most 2,000 characters each.")
     passages = [p.strip() for p in payload.passages]
     contextual = payload.comparison.startswith("contextual")
@@ -282,8 +282,8 @@ async def investigation_agent(payload: InvestigationAgentRequest) -> dict[str, A
             decompose(payload.claim)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
-        if any(not p.strip() or len(p) > 2000 for p in payload.passages):
-            raise HTTPException(status_code=422, detail="Passages must be non-empty and at most 2,000 characters.")
+        if any(not valid_text(p) or not p.strip() or len(p) > 2000 for p in payload.passages):
+            raise HTTPException(status_code=422, detail="Passages must be valid nonempty text of at most 2,000 characters.")
         if (payload.mode == "live") != payload.allow_external_search:
             raise HTTPException(status_code=422, detail="Live search requires explicit external-search consent.")
     if not _investigation_slots.acquire(blocking=False):

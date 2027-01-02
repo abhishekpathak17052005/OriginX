@@ -26,6 +26,7 @@ jobs:
       - run: python scripts/benchmark_contextual_reasoning.py --check
       - run: python scripts/build_originx_dataset.py --check
       - run: python scripts/verify_demo.py --iterations 3
+      - run: python scripts/verify_investigation_http.py
   frontend:
     runs-on: ubuntu-latest
     defaults:

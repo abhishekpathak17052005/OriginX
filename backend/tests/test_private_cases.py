@@ -294,3 +294,39 @@ def test_bounded_audit_and_session_count(workspace, monkeypatch):
         assert r.status_code==200
         a=r.json()
     assert len(a["audit"])==3 and a["audit"][0]["seq"]==6
+
+
+@pytest.mark.parametrize("corruption", ["body", "json", "metadata", "wrong_shape"])
+def test_corrupt_saved_document_refused_on_read_and_analyze(workspace, corruption):
+    c = workspace
+    h = header(c)
+    case = analyze(c, h, add(c, h, create(c, h)))
+    path = f'/cases/{case["id"]}'
+    document_id = case["documents"][0]["id"]
+    with store.database() as db, store.transaction(db):
+        raw = db.execute("SELECT data FROM documents WHERE id=?", (document_id,)).fetchone()["data"]
+        data = json.loads(raw)
+        if corruption == "body":
+            data["body"] = "Changed fixture"
+        elif corruption == "metadata":
+            data["links"] = False
+        elif corruption == "wrong_shape":
+            data = {"body": data["body"]}
+        raw = "not-json" if corruption == "json" else store.dump(data)
+        db.execute("UPDATE documents SET data=? WHERE id=?", (raw, document_id))
+    for r in (c.get(path, headers=h), c.post(path+"/analyze", headers=h, json={"version": case["version"]})):
+        assert r.status_code == 409 and "snapshot or fingerprint mismatch" in r.json()["detail"]
+        assert "Changed fixture" not in r.text
+    # No write/report mutation from rejected reads or analyses.
+    with store.database() as db:
+        stored = db.execute("SELECT version,report_sha256 FROM cases WHERE id=?", (case["id"],)).fetchone()
+        assert stored["version"] == case["version"] and stored["report_sha256"] == case["report_sha256"]
+
+
+def test_corrupt_report_matching_digest_still_not_exported(workspace):
+    c = workspace; h = header(c); case = analyze(c, h, add(c, h, create(c, h)))
+    with store.database() as db, store.transaction(db):
+        raw = "not-json"
+        db.execute("UPDATE cases SET report=?,report_sha256=? WHERE id=?", (raw, store.text_hash(raw), case["id"]))
+    r = c.get(f'/cases/{case["id"]}', headers=h)
+    assert r.status_code == 409 and "snapshot or fingerprint mismatch" in r.json()["detail"]

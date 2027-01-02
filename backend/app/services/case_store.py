@@ -283,12 +283,51 @@ def list_cases(db, owner: str) -> list[dict]:
     return [summary(row, row["document_count"]) for row in rows]
 
 
+def verified_document(row) -> dict:
+    """Check the stored JSON and exact body fingerprint on reads and analysis."""
+    try:
+        record = json.loads(row["data"])
+        if not isinstance(record, dict) or not isinstance(record.get("body"), str):
+            raise ValueError("Invalid document snapshot")
+        if text_hash(record["body"]) != row["body_sha256"]:
+            raise ValueError("Body fingerprint differs")
+        # Reject malformed persisted metadata before serializing or using it.
+        fields = {"url", "title", "publisher", "author", "published_at", "modified_at", "role", "body", "links"}
+        if (set(record) != fields or record["role"] not in ("primary", "secondary", "unknown")
+                or any(not isinstance(record[k], str) for k in ("title", "publisher"))
+                or any(record[k] is not None and not isinstance(record[k], str)
+                       for k in ("url", "author", "published_at", "modified_at"))
+                or not isinstance(record["links"], list)
+                or not all(isinstance(link, str) for link in record["links"])):
+            raise ValueError("Invalid document metadata")
+        dump(record).encode("utf-8")
+        return record
+    except (ValueError, TypeError, KeyError, UnicodeError):
+        raise CaseError(409, "Stored document snapshot or fingerprint mismatch. Review the evidence.") from None
+
+
+def verified_report(row):
+    if row["report"] is None:
+        if row["report_sha256"] is not None or row["report_at"] is not None:
+            raise CaseError(409, "Saved report metadata mismatch. Review the investigation.")
+        return None
+    try:
+        if text_hash(row["report"]) != row["report_sha256"]:
+            raise ValueError("Report fingerprint differs")
+        report = json.loads(row["report"])
+        if not isinstance(report, dict):
+            raise ValueError("Invalid report")
+        dump(report).encode("utf-8")
+        return report
+    except (ValueError, TypeError, UnicodeError):
+        raise CaseError(409, "Saved report snapshot or fingerprint mismatch. Review the investigation.") from None
+
+
 def detail(db, owner: str, case_id: str) -> dict:
     row = scoped_case(db, owner, case_id)
-    if row["report"] is not None and text_hash(row["report"]) != row["report_sha256"]:
-        raise CaseError(409, "Saved report fingerprint mismatch. Review the investigation.")
+    report = verified_report(row)
     docs = db.execute("SELECT id,data,body_sha256,created_at FROM documents WHERE case_id=? ORDER BY created_at,id", (case_id,)).fetchall()
     audit = db.execute("SELECT seq,event,document_id,created_at FROM audit WHERE case_id=? ORDER BY seq DESC", (case_id,)).fetchall()
     return {**summary(row, len(docs)), "notes": row["notes"],
-            "documents": [{"id": d["id"], "document": json.loads(d["data"]), "body_sha256": d["body_sha256"], "created_at": d["created_at"]} for d in docs],
-            "audit": [dict(a) for a in audit], "report": json.loads(row["report"]) if row["report"] else None}
+            "documents": [{"id": d["id"], "document": verified_document(d), "body_sha256": d["body_sha256"], "created_at": d["created_at"]} for d in docs],
+            "audit": [dict(a) for a in audit], "report": report}

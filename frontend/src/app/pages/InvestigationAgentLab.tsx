@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ListChecks, FlaskConical, Loader2, Download, Search, ShieldAlert } from 'lucide-react';
 import { Sidebar } from '../components/Sidebar';
 import { ReasoningResult } from '../components/ReasoningResult';
+import { InvestigationQaPanel } from '../components/InvestigationQaPanel';
 import { InvestigationValidationPanel } from '../components/InvestigationValidationPanel';
 import { InvestigationSemanticReviewPanel } from '../components/InvestigationSemanticReviewPanel';
 import { SemanticReviewValidationPanel } from '../components/SemanticReviewValidationPanel';
@@ -115,6 +116,7 @@ export function InvestigationAgentLab() {
         </section>
         <details className="ox-card p-4"><summary className="font-medium cursor-pointer">Method and limitations</summary><ul className="list-disc pl-5 mt-3 space-y-2 text-sm text-slate-600">{report.limitations.map(l=><li key={l}>{l}</li>)}</ul></details>
       </>}
+      <InvestigationQaPanel/>
       <InvestigationValidationPanel/>
       <SemanticReviewValidationPanel/>
     </main></div>;

@@ -1,0 +1,142 @@
+{
+  "protocol": "originx-investigation-http-qa-v1",
+  "status": "passed",
+  "transport": "real loopback HTTP to isolated Uvicorn server",
+  "measured_requests": 138,
+  "expected_status_counts": {
+    "200": 118,
+    "503": 1,
+    "422": 5,
+    "413": 1,
+    "401": 2,
+    "201": 2,
+    "404": 3,
+    "409": 6
+  },
+  "request_groups": {
+    "health": {
+      "requests": 2,
+      "median_ms": 29.21,
+      "p95_ms_nearest_rank": 43.05,
+      "largest_response_bytes": 357
+    },
+    "offline_demo": {
+      "requests": 5,
+      "median_ms": 43.86,
+      "p95_ms_nearest_rank": 140.44,
+      "largest_response_bytes": 174475
+    },
+    "provider_unavailable": {
+      "requests": 6,
+      "median_ms": 45.92,
+      "p95_ms_nearest_rank": 47.95,
+      "largest_response_bytes": 3871
+    },
+    "validation": {
+      "requests": 6,
+      "median_ms": 43.9,
+      "p95_ms_nearest_rank": 44.05,
+      "largest_response_bytes": 85
+    },
+    "private_case_lifecycle": {
+      "requests": 23,
+      "median_ms": 44.23,
+      "p95_ms_nearest_rank": 119.43,
+      "largest_response_bytes": 4938
+    },
+    "public_reasoning": {
+      "requests": 24,
+      "median_ms": 43.87,
+      "p95_ms_nearest_rank": 45.59,
+      "largest_response_bytes": 2530
+    },
+    "public_investigation": {
+      "requests": 24,
+      "median_ms": 43.93,
+      "p95_ms_nearest_rank": 44.11,
+      "largest_response_bytes": 4735
+    },
+    "public_provenance": {
+      "requests": 24,
+      "median_ms": 43.91,
+      "p95_ms_nearest_rank": 47.78,
+      "largest_response_bytes": 5575
+    },
+    "public_frozen_review": {
+      "requests": 24,
+      "median_ms": 67.92,
+      "p95_ms_nearest_rank": 103.91,
+      "largest_response_bytes": 1588
+    }
+  },
+  "key_free_workflows": {
+    "browser_preflight_passed": true,
+    "provider_mode": "keys_disabled",
+    "synthetic_demo_mode": true
+  },
+  "private_workflow": {
+    "owner_isolation": true,
+    "saved_document_fingerprints": true,
+    "corrupted_snapshot_refused": true,
+    "stale_version_and_closed_case": true,
+    "report_invalidation": true,
+    "delete_and_logout": true,
+    "database": "temporary_test_fixture_only"
+  },
+  "public_replay": {
+    "source": "pinned Phase 21 AVeriTeC public practice candidates (CC BY-NC 4.0)",
+    "input_sha256": "b39530f1226e1f7e8133a28cb66a7b0ee7828c793b768ae39bc1c6f6c7f35f1f",
+    "eligible_rows": 583,
+    "cases": 24,
+    "india_location_as_supplied": 12,
+    "other_location_or_unknown": 12,
+    "selection_sha256": "fa47b20e2656053564888e625cafb20466dc947558a51d9ed3daba5bde0bb98c",
+    "api_calls": 72,
+    "cross_route_rule_agreement": 24,
+    "exact_document_fingerprints_checked": 24,
+    "whole_pair_labels": {
+      "insufficient": 24
+    },
+    "investigation_states": {
+      "insufficient": 24
+    },
+    "provenance_passage_counts": {
+      "passages_returned": 55,
+      "support_candidates": 0,
+      "contradiction_candidates": 0,
+      "insufficient_passages": 55
+    },
+    "accuracy_measured": false,
+    "source_live_verified": false
+  },
+  "frozen_review": {
+    "model": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+    "pairs": 24,
+    "completed_pairs": 24,
+    "raw_gate_predictions": {
+      "abstained_or_unscored": 16,
+      "neutral": 7,
+      "contradiction": 1
+    },
+    "review_categories": {
+      "model_abstained": 16,
+      "model_neutral": 7,
+      "one_way_model_only_review": 1
+    },
+    "directional_forward": 1,
+    "reciprocal_review_leads": 0,
+    "reverse_comparisons": 1,
+    "independent_pair_labels": 0,
+    "accuracy_measured": false,
+    "production_model_changed": false
+  },
+  "browser_rendering_tested": false,
+  "live_providers_tested": false,
+  "production_data_modified": false,
+  "limitations": [
+    "Local sequential timings exclude deployment, provider and browser latency; not a load test.",
+    "Previously exposed English public practice data is not an independent benchmark; rule agreement is not accuracy.",
+    "Synthetic private lifecycle and deliberate corruption in an isolated temporary database only."
+  ]
+}

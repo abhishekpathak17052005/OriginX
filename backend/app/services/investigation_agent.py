@@ -46,7 +46,20 @@ class ProviderBlocked(Exception):
     """Provider rejected credentials or quota; do not retry for this investigation."""
 
 
+def valid_text(value: Any) -> bool:
+    """Reject invalid Unicode scalars and embedded NUL before hashing/JSON encoding."""
+    if not isinstance(value, str) or "\x00" in value:
+        return False
+    try:
+        value.encode("utf-8")
+    except UnicodeError:
+        return False
+    return True
+
+
 def decompose(claim: str) -> list[str]:
+    if not valid_text(claim):
+        raise ValueError("Claim contains invalid text encoding.")
     # Do not split on 'and', periods (decimal/abbreviation), or commas.
     parts = [p.strip() for p in re.split(r"[;\n]+", claim) if p.strip()]
     if not parts or len(parts) > MAX_PARTS:
@@ -56,7 +69,7 @@ def decompose(claim: str) -> list[str]:
 
 def clean_url(value: Any) -> str | None:
     """Keep safe HTTP(S) metadata only. No URL from a result is fetched."""
-    if not isinstance(value, str) or len(value) > 1800 or any(c.isspace() or ord(c) < 32 for c in value):
+    if not valid_text(value) or len(value) > 1800 or any(c.isspace() or ord(c) < 32 for c in value):
         return None
     try:
         parsed = urlsplit(value)
@@ -70,7 +83,7 @@ def clean_url(value: Any) -> str | None:
 
 
 def _string(value: Any, limit: int) -> str:
-    return value.strip()[:limit] if isinstance(value, str) else ""
+    return value.strip()[:limit] if valid_text(value) else ""
 
 
 def _fingerprint(text: str) -> str:
@@ -180,13 +193,15 @@ async def investigate(mode: str, claim: str = "", passages: list[str] | None = N
     else:
         provider = None
     parts = decompose(claim)
+    if any(not valid_text(p) or not p.strip() or len(p) > 2000 for p in passages or []):
+        raise ValueError("Passages must be valid nonempty text of at most 2,000 characters.")
     evidence: list[dict] = []
     seen: dict[str, dict] = {}
     trace: list[dict] = []
 
     def add(item: dict, origin: str, query_id: str | None) -> str | None:
         passage = item.get("text")
-        if not isinstance(passage, str) or not passage.strip() or len(passage) > 2000:
+        if not valid_text(passage) or not passage.strip() or len(passage) > 2000:
             return None
         passage = passage.strip()
         digest = _fingerprint(passage)
@@ -195,7 +210,7 @@ async def investigate(mode: str, claim: str = "", passages: list[str] | None = N
             "title": _string(item.get("title"), 500) or None,
             "url": clean_url(item.get("url")),
             "published_at": _string(item.get("published_at"), 80) or None,
-            "field": item.get("field") if item.get("field") in {"submitted", "fixture", "description", "title"} else "unknown",
+            "field": item.get("field") if isinstance(item.get("field"), str) and item["field"] in {"submitted", "fixture", "description", "title"} else "unknown",
             "origin": origin, "exact_text": passage,
         }
         if digest in seen:
@@ -254,7 +269,7 @@ async def investigate(mode: str, claim: str = "", passages: list[str] | None = N
                     raise ValueError("Invalid result shape")
                 entry["returned"] = min(len(items), limit)
                 candidates = [item for item in items[:limit] if isinstance(item, dict)
-                              and isinstance(item.get("text"), str) and item["text"].strip()
+                              and valid_text(item.get("text")) and item["text"].strip()
                               and len(item["text"]) <= 2000]
                 if round_number == 2 and mode == "live" and not replay_legacy:
                     # Prefer distinct unseen passages, preserving provider order

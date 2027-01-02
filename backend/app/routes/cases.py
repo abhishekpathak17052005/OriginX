@@ -2,7 +2,6 @@
 from contextlib import contextmanager
 from typing import Annotated, Literal
 from uuid import uuid4
-import json
 
 from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
@@ -194,9 +193,7 @@ def analyze(case_id: str, payload: Version, authorization: Auth = None):
         db.commit()
         if not docs:
             raise store.CaseError(422, "Save at least one document first.")
-        records = [json.loads(d["data"]) for d in docs]
-        if any(store.text_hash(r["body"]) != d["body_sha256"] for r,d in zip(records,docs)):
-            raise store.CaseError(409, "Stored document fingerprint mismatch. Review the evidence.")
+        records = [store.verified_document(d) for d in docs]
         try:
             report = build_provenance(row["claim"], records, mode="submitted")
             encoded = store.dump(report)
