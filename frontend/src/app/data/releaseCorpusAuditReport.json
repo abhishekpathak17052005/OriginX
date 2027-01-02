@@ -1,0 +1,165 @@
+{
+  "protocol": "originx-private-release-corpus-v1",
+  "status": "blocked",
+  "input_rows": 0,
+  "self_attested_reviewed_rows": 0,
+  "unresolved_rows": 0,
+  "known_v1_exposure_rows": 324,
+  "declared_exposure_rows": 0,
+  "overlap_affected_records_by_reason": {},
+  "conflicting_translation_families": 0,
+  "minima": {
+    "calibration_pairs_per_language_label": 30,
+    "heldout_pairs_per_language_label": 100,
+    "calibration_event_groups_per_language": 15,
+    "calibration_event_groups_per_language_label": 10,
+    "heldout_event_groups_per_language": 30,
+    "heldout_event_groups_per_language_label": 20
+  },
+  "coverage": {
+    "calibration": {
+      "en": {
+        "reviewed_rows": 0,
+        "label_counts": {
+          "entailment": 0,
+          "contradiction": 0,
+          "neutral": 0
+        },
+        "event_groups": 0,
+        "event_groups_by_label": {
+          "entailment": 0,
+          "contradiction": 0,
+          "neutral": 0
+        }
+      },
+      "hi": {
+        "reviewed_rows": 0,
+        "label_counts": {
+          "entailment": 0,
+          "contradiction": 0,
+          "neutral": 0
+        },
+        "event_groups": 0,
+        "event_groups_by_label": {
+          "entailment": 0,
+          "contradiction": 0,
+          "neutral": 0
+        }
+      },
+      "mr": {
+        "reviewed_rows": 0,
+        "label_counts": {
+          "entailment": 0,
+          "contradiction": 0,
+          "neutral": 0
+        },
+        "event_groups": 0,
+        "event_groups_by_label": {
+          "entailment": 0,
+          "contradiction": 0,
+          "neutral": 0
+        }
+      }
+    },
+    "heldout": {
+      "en": {
+        "reviewed_rows": 0,
+        "label_counts": {
+          "entailment": 0,
+          "contradiction": 0,
+          "neutral": 0
+        },
+        "event_groups": 0,
+        "event_groups_by_label": {
+          "entailment": 0,
+          "contradiction": 0,
+          "neutral": 0
+        }
+      },
+      "hi": {
+        "reviewed_rows": 0,
+        "label_counts": {
+          "entailment": 0,
+          "contradiction": 0,
+          "neutral": 0
+        },
+        "event_groups": 0,
+        "event_groups_by_label": {
+          "entailment": 0,
+          "contradiction": 0,
+          "neutral": 0
+        }
+      },
+      "mr": {
+        "reviewed_rows": 0,
+        "label_counts": {
+          "entailment": 0,
+          "contradiction": 0,
+          "neutral": 0
+        },
+        "event_groups": 0,
+        "event_groups_by_label": {
+          "entailment": 0,
+          "contradiction": 0,
+          "neutral": 0
+        }
+      }
+    }
+  },
+  "deficits": [
+    "calibration.en.entailment.minimum_pairs",
+    "calibration.en.entailment.minimum_events",
+    "calibration.en.contradiction.minimum_pairs",
+    "calibration.en.contradiction.minimum_events",
+    "calibration.en.neutral.minimum_pairs",
+    "calibration.en.neutral.minimum_events",
+    "calibration.en.minimum_events",
+    "calibration.hi.entailment.minimum_pairs",
+    "calibration.hi.entailment.minimum_events",
+    "calibration.hi.contradiction.minimum_pairs",
+    "calibration.hi.contradiction.minimum_events",
+    "calibration.hi.neutral.minimum_pairs",
+    "calibration.hi.neutral.minimum_events",
+    "calibration.hi.minimum_events",
+    "calibration.mr.entailment.minimum_pairs",
+    "calibration.mr.entailment.minimum_events",
+    "calibration.mr.contradiction.minimum_pairs",
+    "calibration.mr.contradiction.minimum_events",
+    "calibration.mr.neutral.minimum_pairs",
+    "calibration.mr.neutral.minimum_events",
+    "calibration.mr.minimum_events",
+    "heldout.en.entailment.minimum_pairs",
+    "heldout.en.entailment.minimum_events",
+    "heldout.en.contradiction.minimum_pairs",
+    "heldout.en.contradiction.minimum_events",
+    "heldout.en.neutral.minimum_pairs",
+    "heldout.en.neutral.minimum_events",
+    "heldout.en.minimum_events",
+    "heldout.hi.entailment.minimum_pairs",
+    "heldout.hi.entailment.minimum_events",
+    "heldout.hi.contradiction.minimum_pairs",
+    "heldout.hi.contradiction.minimum_events",
+    "heldout.hi.neutral.minimum_pairs",
+    "heldout.hi.neutral.minimum_events",
+    "heldout.hi.minimum_events",
+    "heldout.mr.entailment.minimum_pairs",
+    "heldout.mr.entailment.minimum_events",
+    "heldout.mr.contradiction.minimum_pairs",
+    "heldout.mr.contradiction.minimum_events",
+    "heldout.mr.neutral.minimum_pairs",
+    "heldout.mr.neutral.minimum_events",
+    "heldout.mr.minimum_events"
+  ],
+  "blockers": [
+    "no_fresh_corpus_records",
+    "insufficient_language_label_event_coverage"
+  ],
+  "limitations": [
+    "Distinct reviewer IDs, rights references and self-attestations are not identity, license or independence verification.",
+    "Exact and near-text, source URL, event/family and declared exposure audits cannot prove unseen events, all pretraining exposure or semantic independence.",
+    "No model fitting, labeling, source retrieval or promotion occurs during audit."
+  ],
+  "corpus_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "declared_exposure_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "known_v1_manifest_sha256": "29bce58d4da606f3388201d28b87c0bed052f83e7cfff1017e478b4e3f97b6ab"
+}

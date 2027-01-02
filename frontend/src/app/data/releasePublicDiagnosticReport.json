@@ -1,0 +1,442 @@
+{
+  "protocol": "originx-release-public-diagnostic-v1",
+  "status": "completed_actual_public_diagnostic",
+  "input_sha256": {
+    "xnli_test": "22f944b571ebaa1762d962288f82b3415758ca0a5f67f5c9b5d85b724d9753ba",
+    "indic_mr": "2994d1068fc0928af02bac765892793ab7e568b089670cee3ee71757742d7419"
+  },
+  "selection_sha256": {
+    "en_calibration": "b1ab88a5d096b2b690fb155b2e68b8cf624109ce32fdd50bc0443e6313eaaab6",
+    "en_heldout": "7f2a62dffff9aff7d2dd8aaa0584dbac0dc16b3f146a981f46ec556db19c3942",
+    "hi_calibration": "05d9ee708e3be3af3ef3a63a94ecd40bc1ea638b51c0e9a70d29624424c00091",
+    "hi_heldout": "43bdd5a5ef8d7a577d32fbb17a49e88a3e6ca12db516d94d2996b7ccac7af479",
+    "mr_calibration": "c4630641ab141ea2293a4710ebe847c1952714971ef3bffd8249e1c874af8659",
+    "mr_heldout": "bba160552ddf0821f34efe0694b72234eeb2f632abd7c6fea3a6345eff9cfa3d"
+  },
+  "rows": {
+    "en_calibration": 90,
+    "en_heldout": 180,
+    "hi_calibration": 90,
+    "hi_heldout": 180,
+    "mr_calibration": 90,
+    "mr_heldout": 180
+  },
+  "model": {
+    "id": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+    "weights_sha256": "91b323ccf247ec1e3b5925d566230bae7c52de8147e6062b42e250089a3fc80b",
+    "adapter_sha256": "9fdb6d3868f32ed3cdff247ff067ee8a23fa1e7449d33fde3f963da21dca20bd"
+  },
+  "method": {
+    "new_selection": "Prior selected groups, IDs and normalized sentences excluded within each language/corpus; new calibration and heldout groups isolated.",
+    "calibration": "Fixed per-language temperature grid using disjoint calibration groups; heldout not used for calibration.",
+    "marathi": "Machine-translated local normalized-premise group; cross-language overlap cannot be ruled out.",
+    "gate": {
+      "top_score": 0.85,
+      "margin": 0.2
+    },
+    "thresholds": {
+      "minimum_top1_macro_f1": 0.8,
+      "minimum_directional_precision": 0.95,
+      "minimum_correct_directional_recall": 0.5,
+      "maximum_contradiction_as_entailment_rate": 0.02,
+      "minimum_decision_coverage": 0.5,
+      "maximum_ece": 0.1,
+      "minimum_scored_fraction": 0.95
+    }
+  },
+  "models": {
+    "frozen": {
+      "en": {
+        "calibration_pairs": 90,
+        "heldout_pairs": 180,
+        "temperature": 1.2,
+        "metrics": {
+          "top1_macro_f1": 0.7761588465557858,
+          "top1_correct": 140,
+          "gated_directional_precision": 0.9818181818181818,
+          "gated_correct_directional_recall": 0.45,
+          "gated_false_support_rate": 0.0,
+          "gated_false_support_count": 0,
+          "gated_decision_coverage": 0.5333333333333333,
+          "gated_directional_leads": 55,
+          "gated_wrong_directional": 1,
+          "heldout_calibrated_ece": 0.048393265206271234,
+          "score_fraction": 1.0,
+          "calibration_score_fraction": 1.0
+        },
+        "checks": {
+          "top1_macro_f1": false,
+          "directional_precision": true,
+          "correct_directional_recall": false,
+          "false_support_rate": true,
+          "decision_coverage": true,
+          "calibration_ece": true,
+          "score_fraction": true
+        },
+        "passes_metrics": false,
+        "raw_gate": {
+          "correct": 101,
+          "coverage": 0.6111111111111112,
+          "directional": {
+            "predictions": 66,
+            "correct": 63,
+            "incorrect": 3,
+            "precision": 0.9545454545454546
+          },
+          "false_support": 1
+        },
+        "calibrated_confusion": {
+          "entailment": {
+            "entailment": 24,
+            "contradiction": 1,
+            "neutral": 3,
+            "unresolved": 32
+          },
+          "contradiction": {
+            "entailment": 0,
+            "contradiction": 30,
+            "neutral": 2,
+            "unresolved": 28
+          },
+          "neutral": {
+            "entailment": 0,
+            "contradiction": 0,
+            "neutral": 36,
+            "unresolved": 24
+          }
+        }
+      },
+      "hi": {
+        "calibration_pairs": 90,
+        "heldout_pairs": 180,
+        "temperature": 1.8,
+        "metrics": {
+          "top1_macro_f1": 0.6994145072480445,
+          "top1_correct": 126,
+          "gated_directional_precision": 0.9333333333333333,
+          "gated_correct_directional_recall": 0.35,
+          "gated_false_support_rate": 0.03333333333333333,
+          "gated_false_support_count": 2,
+          "gated_decision_coverage": 0.4666666666666667,
+          "gated_directional_leads": 45,
+          "gated_wrong_directional": 3,
+          "heldout_calibrated_ece": 0.0938856663560385,
+          "score_fraction": 1.0,
+          "calibration_score_fraction": 1.0
+        },
+        "checks": {
+          "top1_macro_f1": false,
+          "directional_precision": false,
+          "correct_directional_recall": false,
+          "false_support_rate": false,
+          "decision_coverage": false,
+          "calibration_ece": true,
+          "score_fraction": true
+        },
+        "passes_metrics": false,
+        "raw_gate": {
+          "correct": 101,
+          "coverage": 0.6777777777777778,
+          "directional": {
+            "predictions": 71,
+            "correct": 62,
+            "incorrect": 9,
+            "precision": 0.8732394366197183
+          },
+          "false_support": 4
+        },
+        "calibrated_confusion": {
+          "entailment": {
+            "entailment": 15,
+            "contradiction": 1,
+            "neutral": 4,
+            "unresolved": 40
+          },
+          "contradiction": {
+            "entailment": 2,
+            "contradiction": 27,
+            "neutral": 3,
+            "unresolved": 28
+          },
+          "neutral": {
+            "entailment": 0,
+            "contradiction": 0,
+            "neutral": 32,
+            "unresolved": 28
+          }
+        }
+      },
+      "mr": {
+        "calibration_pairs": 90,
+        "heldout_pairs": 180,
+        "temperature": 2.35,
+        "metrics": {
+          "top1_macro_f1": 0.6003667190827381,
+          "top1_correct": 108,
+          "gated_directional_precision": 0.8947368421052632,
+          "gated_correct_directional_recall": 0.14166666666666666,
+          "gated_false_support_rate": 0.0,
+          "gated_false_support_count": 0,
+          "gated_decision_coverage": 0.1388888888888889,
+          "gated_directional_leads": 19,
+          "gated_wrong_directional": 2,
+          "heldout_calibrated_ece": 0.10334938880229765,
+          "score_fraction": 1.0,
+          "calibration_score_fraction": 1.0
+        },
+        "checks": {
+          "top1_macro_f1": false,
+          "directional_precision": false,
+          "correct_directional_recall": false,
+          "false_support_rate": true,
+          "decision_coverage": false,
+          "calibration_ece": false,
+          "score_fraction": true
+        },
+        "passes_metrics": false,
+        "raw_gate": {
+          "correct": 85,
+          "coverage": 0.6888888888888889,
+          "directional": {
+            "predictions": 76,
+            "correct": 54,
+            "incorrect": 22,
+            "precision": 0.7105263157894737
+          },
+          "false_support": 5
+        },
+        "calibrated_confusion": {
+          "entailment": {
+            "entailment": 4,
+            "contradiction": 2,
+            "neutral": 2,
+            "unresolved": 52
+          },
+          "contradiction": {
+            "entailment": 0,
+            "contradiction": 13,
+            "neutral": 0,
+            "unresolved": 47
+          },
+          "neutral": {
+            "entailment": 0,
+            "contradiction": 0,
+            "neutral": 4,
+            "unresolved": 56
+          }
+        }
+      }
+    },
+    "adapted": {
+      "en": {
+        "calibration_pairs": 90,
+        "heldout_pairs": 180,
+        "temperature": 1.35,
+        "metrics": {
+          "top1_macro_f1": 0.7623831852822679,
+          "top1_correct": 137,
+          "gated_directional_precision": 0.9545454545454546,
+          "gated_correct_directional_recall": 0.175,
+          "gated_false_support_rate": 0.0,
+          "gated_false_support_count": 0,
+          "gated_decision_coverage": 0.2777777777777778,
+          "gated_directional_leads": 22,
+          "gated_wrong_directional": 1,
+          "heldout_calibrated_ece": 0.0764668466978017,
+          "score_fraction": 1.0,
+          "calibration_score_fraction": 1.0
+        },
+        "checks": {
+          "top1_macro_f1": false,
+          "directional_precision": true,
+          "correct_directional_recall": false,
+          "false_support_rate": true,
+          "decision_coverage": false,
+          "calibration_ece": true,
+          "score_fraction": true
+        },
+        "passes_metrics": false,
+        "raw_gate": {
+          "correct": 73,
+          "coverage": 0.4444444444444444,
+          "directional": {
+            "predictions": 44,
+            "correct": 41,
+            "incorrect": 3,
+            "precision": 0.9318181818181818
+          },
+          "false_support": 0
+        },
+        "calibrated_confusion": {
+          "entailment": {
+            "entailment": 5,
+            "contradiction": 1,
+            "neutral": 0,
+            "unresolved": 54
+          },
+          "contradiction": {
+            "entailment": 0,
+            "contradiction": 16,
+            "neutral": 3,
+            "unresolved": 41
+          },
+          "neutral": {
+            "entailment": 0,
+            "contradiction": 0,
+            "neutral": 25,
+            "unresolved": 35
+          }
+        }
+      },
+      "hi": {
+        "calibration_pairs": 90,
+        "heldout_pairs": 180,
+        "temperature": 2.0,
+        "metrics": {
+          "top1_macro_f1": 0.654938100089531,
+          "top1_correct": 118,
+          "gated_directional_precision": 1.0,
+          "gated_correct_directional_recall": 0.016666666666666666,
+          "gated_false_support_rate": 0.0,
+          "gated_false_support_count": 0,
+          "gated_decision_coverage": 0.12777777777777777,
+          "gated_directional_leads": 2,
+          "gated_wrong_directional": 0,
+          "heldout_calibrated_ece": 0.07182221721590151,
+          "score_fraction": 1.0,
+          "calibration_score_fraction": 1.0
+        },
+        "checks": {
+          "top1_macro_f1": false,
+          "directional_precision": true,
+          "correct_directional_recall": false,
+          "false_support_rate": true,
+          "decision_coverage": false,
+          "calibration_ece": true,
+          "score_fraction": true
+        },
+        "passes_metrics": false,
+        "raw_gate": {
+          "correct": 81,
+          "coverage": 0.5666666666666667,
+          "directional": {
+            "predictions": 58,
+            "correct": 49,
+            "incorrect": 9,
+            "precision": 0.8448275862068966
+          },
+          "false_support": 1
+        },
+        "calibrated_confusion": {
+          "entailment": {
+            "entailment": 0,
+            "contradiction": 0,
+            "neutral": 0,
+            "unresolved": 60
+          },
+          "contradiction": {
+            "entailment": 0,
+            "contradiction": 2,
+            "neutral": 5,
+            "unresolved": 53
+          },
+          "neutral": {
+            "entailment": 0,
+            "contradiction": 0,
+            "neutral": 16,
+            "unresolved": 44
+          }
+        }
+      },
+      "mr": {
+        "calibration_pairs": 90,
+        "heldout_pairs": 180,
+        "temperature": 2.9,
+        "metrics": {
+          "top1_macro_f1": 0.5803001039964344,
+          "top1_correct": 105,
+          "gated_directional_precision": null,
+          "gated_correct_directional_recall": 0.0,
+          "gated_false_support_rate": 0.0,
+          "gated_false_support_count": 0,
+          "gated_decision_coverage": 0.0,
+          "gated_directional_leads": 0,
+          "gated_wrong_directional": 0,
+          "heldout_calibrated_ece": 0.08967226775701022,
+          "score_fraction": 1.0,
+          "calibration_score_fraction": 1.0
+        },
+        "checks": {
+          "top1_macro_f1": false,
+          "directional_precision": false,
+          "correct_directional_recall": false,
+          "false_support_rate": true,
+          "decision_coverage": false,
+          "calibration_ece": true,
+          "score_fraction": true
+        },
+        "passes_metrics": false,
+        "raw_gate": {
+          "correct": 71,
+          "coverage": 0.5944444444444444,
+          "directional": {
+            "predictions": 77,
+            "correct": 50,
+            "incorrect": 27,
+            "precision": 0.6493506493506493
+          },
+          "false_support": 4
+        },
+        "calibrated_confusion": {
+          "entailment": {
+            "entailment": 0,
+            "contradiction": 0,
+            "neutral": 0,
+            "unresolved": 60
+          },
+          "contradiction": {
+            "entailment": 0,
+            "contradiction": 0,
+            "neutral": 0,
+            "unresolved": 60
+          },
+          "neutral": {
+            "entailment": 0,
+            "contradiction": 0,
+            "neutral": 0,
+            "unresolved": 60
+          }
+        }
+      }
+    }
+  },
+  "adapted_vs_frozen": {
+    "en": {
+      "top1_not_lower": false,
+      "precision_not_lower": false,
+      "false_supports_not_higher": true,
+      "coverage_drop_at_most_5pp": false
+    },
+    "hi": {
+      "top1_not_lower": false,
+      "precision_not_lower": true,
+      "false_supports_not_higher": true,
+      "coverage_drop_at_most_5pp": false
+    },
+    "mr": {
+      "top1_not_lower": false,
+      "precision_not_lower": false,
+      "false_supports_not_higher": true,
+      "coverage_drop_at_most_5pp": false
+    }
+  },
+  "decision": "research_only_no_promotion",
+  "production_model_changed": false,
+  "limitations": [
+    "Public NLI labels are upstream sentence-pair labels, not independently reviewed misinformation evidence.",
+    "Within-corpus prior sample/group and exact-text exclusion is not a proof of pretraining independence or event isolation.",
+    "Marathi translations are not independently annotated Marathi and may overlap XNLI across languages.",
+    "Both artifacts are unchanged. Model calibration temperatures are research diagnostics only; no production threshold or model switch."
+  ]
+}
