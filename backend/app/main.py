@@ -11,6 +11,7 @@ from app.middleware.media_body_limit import RequestBodyLimitMiddleware
 from app.middleware.rate_limit import rate_limit_middleware
 from app.routes.analysis import router as analysis_router
 from app.routes.cases import router as cases_router
+from app.routes.human_reviews import router as human_reviews_router
 from app.routes.claims import router as claims_router
 from app.routes.health import router as health_router
 from app.routes.test_db import router as test_db_router
@@ -67,4 +68,5 @@ app.include_router(health_router)
 app.include_router(claims_router)
 app.include_router(test_db_router)
 app.include_router(analysis_router)
+app.include_router(human_reviews_router)
 app.include_router(cases_router)

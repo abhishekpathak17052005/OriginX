@@ -13,6 +13,10 @@ OriginX's public analyses remain stateless by default. The new `/investigations`
 - Explicit full-case JSON export includes the stored text, metadata, notes, activity and latest report. No session token or owner credential is included. Export files remain the user's responsibility.
 - Owner deletion removes case, documents, report and activity by foreign-key cascade. Expired cases are inaccessible and purged when their owner next uses an authenticated endpoint, or when the operator runs `purge-expired`. There is no built-in background scheduler; an operator must schedule the maintenance command for timely physical removal. Database deletion does not erase external backups, previously exported files or guarantee forensic erasure.
 
+## Phase 26 — assigned human review
+
+The optional [human evidence review workflow](HUMAN_EVIDENCE_REVIEW.md) extends the same private workspace. New databases include schema v2. Existing v1 case workflows continue to operate; an operator must stop the backend, back up the private database, then explicitly run `python scripts/manage_cases.py migrate-reviews` using the configured path to enable review assignments. Cases remain owner-only; assigned analysts can access only frozen review excerpts. Revoking an assignment or deleting its case/document/account cascades its judgments.
+
 ## Local setup (Windows Git Bash)
 
 Use a **new dedicated database outside the repository**, in a private directory. Do not point at an existing application database. Initialization refuses to overwrite an existing file; the application never creates a database implicitly. Keep `ORIGINX_SHARED_DEMO_HISTORY=false`.

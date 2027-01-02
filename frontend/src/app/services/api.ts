@@ -831,3 +831,41 @@ export function runEvidenceQuality(claim:string, records:EvidenceQualityInput[],
     method:"POST",body:JSON.stringify({claim,records,anchors}),signal:AbortSignal.timeout(30000),
   });
 }
+
+export type HumanScope = "aligned"|"mismatch"|"uncertain"|"not_applicable";
+export type HumanRelation = "entailment"|"contradiction"|"neutral"|"cannot_determine";
+export type HumanReviewState = "waiting_first_pass"|"needs_adjudication"|"consensus_retain"|"adjudicated_retain"|"adjudicated_exclude";
+export type HumanReviewRole = "owner"|"reviewer_a"|"reviewer_b"|"adjudicator";
+export interface HumanJudgment {
+  relation:HumanRelation; source_fidelity:"verified"|"issue"|"uncertain"; language_fidelity:"verified"|"issue"|"uncertain";
+  clarity:"clear"|"ambiguous"; dimensions:Record<"entity"|"date"|"number"|"quotation",HumanScope>;
+  rationale:string; independent:true; decision?:"retain"|"exclude";
+}
+export interface HumanReviewSummary {
+  id:string;role:HumanReviewRole;state:HumanReviewState;case_state:CaseState;case_id:string|null;
+  expires_at:number;created_at:number;submitted_count:number;own_submitted?:boolean;
+}
+export interface HumanReviewDetail extends HumanReviewSummary {
+  snapshot:{case_id:string;document_id:string;claim:string;passage:string;start:number;end:number;body_sha256:string;language:string;
+    source:{url:string|null;title:string;publisher:string;author:string|null;published_at:string|null;modified_at:string|null;role:string}}|null;
+  snapshot_sha256:string|null;own_judgment:HumanJudgment|null;
+  first_pass:{role:string;judgment:HumanJudgment;submitted_at:number}[];
+  final:HumanJudgment|null;assignments:Record<string,string>|null;
+}
+export interface HumanReviewMetrics {
+  version:string;tasks:number;states:Record<string,number>;paired:number;relation_agreement:number|null;cohen_kappa:number|null;
+  dimension_agreement:Record<string,number>;retained:number;export_ready:boolean;limitations:string[];
+  rule_comparison:{directional:number;correct_directional:number;wrong_directional:number;abstained:number;missed_directional:number;directional_on_neutral:number;opposite_directional:number;matrix:{human_relation:string;rule_candidate:string;count:number}[]};
+}
+export interface HumanReviewAssignment {
+  case_id:string;document_id:string;case_version:number;start:number;end:number;language:"en"|"hi"|"mr"|"other";
+  reviewer_a:string;reviewer_b:string;adjudicator:string;authorized:boolean;
+}
+export const humanReviewCapabilities=(token:string)=>caseRequest<{status:"ready"|"migration_required";max_tasks_per_case:number;page_size:number}>("/cases/reviews/capabilities",token);
+export const listHumanReviews=(token:string,offset=0,caseId?:string)=>caseRequest<{items:HumanReviewSummary[];next_offset:number|null}>(`/cases/reviews/tasks?offset=${offset}${caseId?'&case_id='+encodeURIComponent(caseId):''}`,token);
+export const createHumanReview=(token:string,input:HumanReviewAssignment)=>caseRequest<HumanReviewDetail>("/cases/reviews/tasks",token,"POST",input);
+export const readHumanReview=(token:string,id:string)=>caseRequest<HumanReviewDetail>(`/cases/reviews/tasks/${id}`,token);
+export const submitHumanReview=(token:string,id:string,snapshot_sha256:string,judgment:HumanJudgment,adjudicate:boolean)=>caseRequest<HumanReviewDetail>(`/cases/reviews/tasks/${id}/${adjudicate?'adjudicate':'first-pass'}`,token,"POST",{snapshot_sha256,judgment});
+export const deleteHumanReview=(token:string,id:string)=>caseRequest<{status:string}>(`/cases/reviews/tasks/${id}`,token,"DELETE");
+export const humanReviewMetrics=(token:string,caseId:string)=>caseRequest<HumanReviewMetrics>(`/cases/reviews/metrics/${caseId}`,token);
+export const exportHumanReviews=(token:string,caseId:string)=>caseRequest<{format:string;status:string;case_id:string;metrics:HumanReviewMetrics;candidates:unknown[]}>(`/cases/reviews/export/${caseId}`,token);

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Archive, CalendarClock, FileText, FolderOpen, LockKeyhole, LogOut, Plus, RefreshCw, Search, ShieldCheck, Trash2, Download } from 'lucide-react';
 import { Sidebar } from '../components/Sidebar';
 import { ProvenancePanel } from '../components/ProvenancePanel';
+import { HumanReviewPanel } from '../components/HumanReviewPanel';
 import { ApiError, caseCapabilities, caseLogin, caseLogout, listCases, createCase, readCase, changeCase, addCaseDocument, deleteCaseDocument, analyzeCase, deleteCase, type CaseSession, type CaseSummary, type CaseDetail, type CaseState, type ProvenanceInput } from '../services/api';
 
 const field = 'w-full rounded-lg border bg-slate-50 p-2.5 text-sm';
@@ -113,6 +114,7 @@ export function InvestigationWorkspace() {
       </form>}
       <p className="text-xs text-slate-500">Accounts are created by the operator. Sign-in tokens remain in browser memory; a refresh requires signing in again.</p>
     </section>:<>
+    <HumanReviewPanel key={selected?.id||"queue"} token={session.access_token} selected={selected} onUnauthorized={()=>{clear();setError('Session expired. Sign in again.');}}/>
     <div className="grid sm:grid-cols-3 gap-3">
       {[[rows.length,'Saved cases',FolderOpen],[rows.filter(r=>r.state!=='closed').length,'Active cases',FileText],[rows.filter(r=>r.state==='closed').length,'Closed cases',Archive]].map(([value,label,Icon])=>{const MetricIcon=Icon as typeof FolderOpen;return <div key={String(label)} className="ox-card p-4 flex justify-between items-center"><div><p className="text-sm text-slate-500">{String(label)}</p><strong className="text-2xl">{String(value)}</strong></div><MetricIcon className="text-blue-700" size={22}/></div>;})}
     </div>
@@ -164,7 +166,7 @@ export function InvestigationWorkspace() {
           </section>
           {selected.report&&<ProvenancePanel report={selected.report}/>}
           <section className="ox-card p-5 space-y-3"><h3 className="font-semibold">Case activity</h3><p className="text-xs text-slate-500">Most recent 200 server-recorded events. Not a signed or immutable custody log.</p>{selected.audit.map(a=><div className="flex flex-wrap justify-between gap-2 text-sm border-b pb-2" key={a.seq}><span>{a.event.replaceAll('_',' ')}</span><span className="text-xs text-slate-500">{time(a.created_at)}</span></div>)}</section>
-          <section className="ox-card p-4 space-y-2"><h3 className="font-semibold">Delete investigation</h3><p className="text-xs text-slate-500">Permanently removes the case, documents, report and activity from the active database. Previously exported files and backups are not affected.</p><button disabled={busy} className={btn+' text-rose-700'} onClick={()=>{if(!window.confirm('Permanently delete the entire investigation and its saved evidence?'))return;void run(async()=>{await deleteCase(session.access_token,selected.id,selected.version);setRows(old=>old.filter(r=>r.id!==selected.id));setSelected(undefined);setNotice('Investigation deleted.');});}}><Trash2 size={16}/> Delete case</button></section>
+          <section className="ox-card p-4 space-y-2"><h3 className="font-semibold">Delete investigation</h3><p className="text-xs text-slate-500">Permanently removes the case, documents, review assignments, judgments, report and activity from the active database. Previously exported files and backups are not affected.</p><button disabled={busy} className={btn+' text-rose-700'} onClick={()=>{if(!window.confirm('Permanently delete the entire investigation and its saved evidence?'))return;void run(async()=>{await deleteCase(session.access_token,selected.id,selected.version);setRows(old=>old.filter(r=>r.id!==selected.id));setSelected(undefined);setNotice('Investigation deleted.');});}}><Trash2 size={16}/> Delete case</button></section>
         </>}
       </div>
     </div>

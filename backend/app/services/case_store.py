@@ -16,7 +16,8 @@ from uuid import uuid4
 from app.config import settings
 
 APPLICATION_ID = 0x4F585843
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+LEGACY_SCHEMA_VERSION = 1
 MAX_USERS = 20
 MAX_CASES = 10
 MAX_DOCUMENTS = 12
@@ -51,6 +52,32 @@ CREATE INDEX documents_case ON documents(case_id, created_at);
 CREATE TABLE audit (
  seq INTEGER NOT NULL, case_id TEXT NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
  event TEXT NOT NULL, document_id TEXT, created_at INTEGER NOT NULL, PRIMARY KEY(case_id,seq)
+);
+"""
+
+
+# Operator-migrated extension; no public or implicit schema writes.
+REVIEW_SCHEMA = """
+CREATE TABLE review_tasks (
+ id TEXT PRIMARY KEY, case_id TEXT NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+ document_id TEXT NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+ reviewer_a TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ reviewer_b TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ adjudicator TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ snapshot TEXT NOT NULL, snapshot_sha256 TEXT NOT NULL, created_at INTEGER NOT NULL,
+ CHECK(reviewer_a<>reviewer_b AND reviewer_a<>adjudicator AND reviewer_b<>adjudicator),
+ UNIQUE(case_id,document_id,snapshot_sha256)
+);
+CREATE INDEX review_tasks_case ON review_tasks(case_id);
+CREATE INDEX review_tasks_first_a ON review_tasks(reviewer_a);
+CREATE INDEX review_tasks_first_b ON review_tasks(reviewer_b);
+CREATE INDEX review_tasks_adjudicator ON review_tasks(adjudicator);
+CREATE TABLE review_judgments (
+ task_id TEXT NOT NULL REFERENCES review_tasks(id) ON DELETE CASCADE,
+ role TEXT NOT NULL CHECK(role IN ('reviewer_a','reviewer_b','adjudicator')),
+ reviewer_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ data TEXT NOT NULL, data_sha256 TEXT NOT NULL, created_at INTEGER NOT NULL,
+ PRIMARY KEY(task_id,role)
 );
 """
 
@@ -97,7 +124,7 @@ def database():
     try:
         db = _connect(path())
         if (db.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID
-                or db.execute("PRAGMA user_version").fetchone()[0] != SCHEMA_VERSION):
+                or db.execute("PRAGMA user_version").fetchone()[0] not in {LEGACY_SCHEMA_VERSION, SCHEMA_VERSION}):
             raise CaseError(503, "Private investigation storage requires operator initialization.")
         yield db
     except sqlite3.Error:
@@ -119,12 +146,26 @@ def initialize() -> None:
     db = None
     try:
         db = _connect(dest)
-        db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA + f"\nPRAGMA application_id={APPLICATION_ID};\nPRAGMA user_version={SCHEMA_VERSION};\nCOMMIT;")
+        db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA + REVIEW_SCHEMA + f"\nPRAGMA application_id={APPLICATION_ID};\nPRAGMA user_version={SCHEMA_VERSION};\nCOMMIT;")
     except sqlite3.Error:
         raise CaseError(503, "Database initialization failed; inspect the new file before retrying.") from None
     finally:
         if db is not None:
             db.close()
+
+def migrate_reviews() -> str:
+    """Explicit operator migration; v1 case data is preserved transactionally."""
+    with database() as db, transaction(db):
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        if version == SCHEMA_VERSION:
+            return "already_current"
+        if version != LEGACY_SCHEMA_VERSION:
+            raise CaseError(503, "Unsupported investigation schema.")
+        for statement in REVIEW_SCHEMA.split(";"):
+            if statement.strip():
+                db.execute(statement)
+        db.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
+        return "migrated"
 
 
 @contextmanager

@@ -14,6 +14,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init")
     commands.add_parser("purge-expired")
+    commands.add_parser("migrate-reviews")
     for action in ("create-user","reset-password","delete-user"):
         commands.add_parser(action).add_argument("username")
     args = parser.parse_args()
@@ -21,10 +22,12 @@ def main():
         if args.command == "init":
             store.initialize()
             print("Private case database initialized.")
+        elif args.command == "migrate-reviews":
+            print(store.migrate_reviews())
         elif args.command == "purge-expired":
             print(json.dumps(store.purge_expired()))
         elif args.command == "delete-user":
-            if input("Permanently delete this analyst and all their stored cases? Type DELETE: ") != "DELETE":
+            if input("Permanently delete this analyst, their stored cases, and assigned review tasks? Type DELETE: ") != "DELETE":
                 print("Cancelled.")
                 return
             store.delete_user(args.username)

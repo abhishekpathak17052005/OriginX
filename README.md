@@ -34,7 +34,7 @@ See the [demo and verification guide](docs/PRODUCTION_READINESS.md) for the full
 | **Narrative Evolution** (`/narrative-evolution`) | Replay observed versions of a claim from fictional data, authorized JSON, or a bounded Reddit sample. [Method](docs/NARRATIVE_EVOLUTION.md) |
 | **Risk Alerts & Replay** (`/risk-alerts`) | Review activity changes in comparable windows, inspect coverage gaps, and evaluate forecasts against a baseline. [Method and results](docs/RISK_ALERTS.md) |
 | **Media Forensics** (`/media-forensics`) | Compare still images with file fingerprints, perceptual similarity, selected EXIF fields, difference maps, and JPEG diagnostics. [Measured examples](docs/MEDIA_FORENSICS.md) |
-| **Private Investigations** (`/investigations`) | Save authorized document snapshots, source trail reports, and review notes in owner-scoped cases. The optional SQLite pilot is disabled by default. [Setup and boundaries](docs/PRIVATE_INVESTIGATIONS.md) |
+| **Private Investigations** (`/investigations`) | Save authorized document snapshots, source trail reports and notes in owner-scoped cases. Assign a frozen excerpt to two authenticated reviewers and a distinct adjudicator; review agreement and export resolved private candidates. Optional SQLite pilot. [Setup](docs/PRIVATE_INVESTIGATIONS.md) · [Human review](docs/HUMAN_EVIDENCE_REVIEW.md) |
 | **URL Investigation** (`/url-investigation`) and **Trending News** (`/trending`) | Examine configured domain risk signals and browse source-linked headlines as leads for verification. |
 
 ## Quick start
@@ -138,6 +138,8 @@ The Evidence Reasoning Lab contains a recorded real CPU NLI evaluation over exte
 [Adaptive evidence discovery](docs/ADAPTIVE_EVIDENCE_DISCOVERY.md) adds gap-driven follow-up questions and bounded offline/local or consented NewsAPI retrieval. Equal-budget answer-only replay on 591 public claims increased mean lexical coverage from 59.87% to 65.11%, while known attachment retrieval declined from 400 to 399; it remains optional, not a replacement for neutral retrieval.
 
 [Evidence quality and scope audit](docs/EVIDENCE_QUALITY_INTELLIGENCE.md) profiles literal cues across 591 public research records and records 960 controlled cue checks on 240 fictional marker variants plus 240 passage-only relation invariance checks. It does not authenticate source claims or establish model accuracy.
+
+[Human evidence review](docs/HUMAN_EVIDENCE_REVIEW.md) adds authenticated two-reviewer assignments, blind locked first passes, third-person adjudication, scope annotations, owner-only agreement/rule comparison and private resolved-candidate export. No real reviewer judgments or model promotion are claimed.
 
 ## Interpreting findings
 
