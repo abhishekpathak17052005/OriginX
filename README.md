@@ -6,7 +6,9 @@ OriginX is a full-stack workspace for investigating potentially false or mislead
 
 ## Guided demo
 
-The [local demo](http://127.0.0.1:5173/demo) runs a complete fictional investigation without API keys, model downloads, or a database. A transit notice says service will close for **2 hours**. Another version says **24 hours**.
+**Start here:** [Unified investigation brief](http://127.0.0.1:5173/investigation-brief) runs one bounded evidence collection through claim decomposition, local discovery, lexical ranking and scope checks with stable evidence IDs. Try the fixed fictional case or supply up to 12 excerpts. Inspect duplicates, conflicting wording, and unresolved claims, then export a content-fingerprinted JSON report. No external evidence retrieval, model or database is required. See [demo playbook and verification](docs/INVESTIGATION_BRIEF.md).
+
+The [media and narrative demo](http://127.0.0.1:5173/demo) runs a separate fictional investigation without API keys, model downloads, or a database. A transit notice says service will close for **2 hours**. Another version says **24 hours**.
 
 1. **Read the evidence.** Find the exact passages containing each duration and check whether articles repeat the same reporting.
 2. **Trace the narrative.** Compare timestamped versions and distinguish recorded reply links from wording similarity.
@@ -22,6 +24,7 @@ See the [demo and verification guide](docs/PRODUCTION_READINESS.md) for the full
 
 | Workspace | What you can investigate |
 | --- | --- |
+| **Investigation brief** (`/investigation-brief`) | One offline workflow for supplied passages: compare every claim–passage pair, prioritize local evidence, preserve original observations and export an integrity-checkable handoff. [Method and demo](docs/INVESTIGATION_BRIEF.md) |
 | **Evidence quality and scope audit** (`/investigation-agent#evidence-quality`) | Inspect literal entity anchors, date and quantity mentions, quotation wording/context, opposing passage-only candidates and an optional guarded local model review. [Method and controlled checks](docs/EVIDENCE_QUALITY_INTELLIGENCE.md) |
 | **Adaptive evidence discovery** (`/investigation-agent#adaptive-discovery`) | Generate scoped question plans and discover distinct passages with bounded local or explicitly consented live searches. Review before/after lexical gaps and trace. [Method and equal-budget benchmark](docs/ADAPTIVE_EVIDENCE_DISCOVERY.md) |
 | **Question-aware evidence triage** (`/investigation-agent#evidence-context`) | Compare answer-only and question-aware passage relevance; inspect exact matched spans and missing claim terms. Questions are ranking metadata, never evidence for a relation. [Method and public benchmark](docs/EVIDENCE_CONTEXT_TRIAGE.md) |

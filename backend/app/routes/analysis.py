@@ -10,6 +10,7 @@ from app.services.evidence_reasoning import reason_passages, synthetic_reasoning
 from app.services.contextual_reasoning import contextual_passages, review_model_comparison
 from app.services.local_nli import score_pairs, NliUnavailable
 from app.services.demo_case import build_demo_case
+from app.services.investigation_brief import build_brief
 from app.services.investigation_agent import decompose, investigate, MAX_PASSAGES, valid_text
 from app.services.investigation_semantic_review import review_investigation
 from app.services.evidence_context import review_context, MAX_RECORDS
@@ -36,6 +37,7 @@ _media_slots = BoundedSemaphore(2)
 _investigation_slots = BoundedSemaphore(2)
 _semantic_review_slots = BoundedSemaphore(1)
 _discovery_slots = BoundedSemaphore(2)
+_brief_slots = BoundedSemaphore(2)
 
 
 def _raise_internal_server_error() -> None:
@@ -361,6 +363,33 @@ def evidence_quality(payload: EvidenceQualityRequest) -> dict[str, Any]:
         return review_quality(payload.claim, [r.model_dump() for r in payload.records], payload.anchors)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+class BriefRecord(EvidenceQualityRecord):
+    role: Literal["seed", "candidate"] = "candidate"
+
+
+class InvestigationBriefRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mode: Literal["demo", "submitted"] = "submitted"
+    claim: str = Field(default="", max_length=2000)
+    records: list[BriefRecord] = Field(default_factory=list, max_length=12)
+    anchors: list[str] = Field(default_factory=list, max_length=MAX_ANCHORS)
+
+
+@router.post("/investigation-brief")
+def investigation_brief(payload: InvestigationBriefRequest) -> dict[str, Any]:
+    # Run CPU-bound offline work in FastAPI's worker pool, not the ASGI event loop.
+    import asyncio
+    if not _brief_slots.acquire(blocking=False):
+        raise HTTPException(status_code=503, detail="Investigation workers are busy. Try again shortly.")
+    try:
+        return asyncio.run(build_brief(payload.mode, payload.claim,
+                                       [r.model_dump() for r in payload.records], payload.anchors))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    finally:
+        _brief_slots.release()
 
 
 class InvestigationSemanticReviewRequest(BaseModel):

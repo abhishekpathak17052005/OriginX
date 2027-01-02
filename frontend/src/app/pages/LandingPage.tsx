@@ -13,7 +13,7 @@ export function LandingPage() {
     <div className="origin-landing">
       <nav className="site-nav" aria-label="Main navigation">
         <Link className="brand" to="/"><span className="brand-mark"><Fingerprint size={25} /></span>Origin<span className="brand-x">X</span><span className="brand-divider" /><span className="brand-caption">Clarity starts here.</span></Link>
-        <div className={`site-links ${menuOpen ? 'is-open' : ''}`}><a href="#approach" onClick={() => setMenuOpen(false)}>How it works</a><a href="#toolkit" onClick={() => setMenuOpen(false)}>The toolkit</a><Link to="/demo">Try the demo</Link><Link to="/trending">{t('navTrending')}</Link></div>
+        <div className={`site-links ${menuOpen ? 'is-open' : ''}`}><a href="#approach" onClick={() => setMenuOpen(false)}>How it works</a><a href="#toolkit" onClick={() => setMenuOpen(false)}>The toolkit</a><Link to="/investigation-brief">Try the demo</Link><Link to="/trending">{t('navTrending')}</Link></div>
         <Link to="/dashboard" className="nav-cta">Open workspace <ArrowUpRight size={16} /></Link>
         <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
       </nav>

@@ -44,6 +44,7 @@ export function DemoCaseLab() {
     <main className="ml-64 max-w-[1540px] space-y-6">
       <header>
         <div className="flex items-center gap-2 text-sm font-medium text-blue-700"><FlaskConical size={18}/> Guided investigation</div>
+        <Link to="/investigation-brief" className="inline-flex mt-3 items-center gap-2 text-sm font-medium text-blue-700">Run the unified evidence investigation <ArrowRight size={16}/></Link>
         <h1 className="mt-3 text-4xl font-semibold">Follow a rumour from claim to context.</h1>
         <p className="mt-2 max-w-3xl text-slate-600">One fictional metro maintenance case, five separate fictional datasets. Explore conflicting reporting, changed wording, activity signals, an altered notice and source references.</p>
       </header>

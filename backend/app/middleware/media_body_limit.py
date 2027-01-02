@@ -8,6 +8,7 @@ MIB = 1024 * 1024
 DEFAULT_BODY_BYTES = MIB
 LARGE_ANALYSIS_BYTES = 6 * MIB
 BODY_LIMITS = {
+    "/analysis/investigation-brief": 512 * 1024,
     "/analysis/evidence-quality": 1 * MIB,
     "/analysis/adaptive-discovery": 2 * MIB,
     "/analysis/evidence-context": 512 * 1024,

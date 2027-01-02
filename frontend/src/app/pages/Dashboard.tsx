@@ -164,6 +164,8 @@ export function Dashboard() {
             </p>
           </div>
 
+          <Link to="/investigation-brief" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-900"><div><strong className="text-sm">Build an investigation brief</strong><p className="mt-1 text-xs text-slate-600">Run the offline fictional demo or audit your own evidence in one workflow.</p></div><span className="inline-flex items-center gap-2 text-sm font-medium">Open investigation <ArrowRight size={17}/></span></Link>
+
           {error && <div className="ox-error-banner mb-6" role="alert">
               <span>{error}</span>
               <button type="button" className="ox-retry-btn" onClick={() => void fetchDashboard()}>

@@ -869,3 +869,27 @@ export const submitHumanReview=(token:string,id:string,snapshot_sha256:string,ju
 export const deleteHumanReview=(token:string,id:string)=>caseRequest<{status:string}>(`/cases/reviews/tasks/${id}`,token,"DELETE");
 export const humanReviewMetrics=(token:string,caseId:string)=>caseRequest<HumanReviewMetrics>(`/cases/reviews/metrics/${caseId}`,token);
 export const exportHumanReviews=(token:string,caseId:string)=>caseRequest<{format:string;status:string;case_id:string;metrics:HumanReviewMetrics;candidates:unknown[]}>(`/cases/reviews/export/${caseId}`,token);
+
+export interface InvestigationBriefInput extends EvidenceQualityInput { role: 'seed' | 'candidate' }
+export interface InvestigationBriefReport {
+  version: string; mode: 'demo' | 'submitted'; claim: string; anchors: string[];
+  method_versions: Record<string,string>; report_sha256: string;
+  coverage: {input_records:number;unique_passages:number;normalized_copies:number;prioritized_passages:number;audited_pairs:number;conflicting_parts:number;insufficient_parts:number};
+  records: (Omit<EvidenceQualityReport['records'][number], 'observations'> & {
+    priority: 'seed' | 'discovered' | 'not_prioritized'; discovery_step:string|null;
+    observations: (EvidenceQualityReport['records'][number]['observations'][number] & {role:'seed'|'candidate';exact_sha256:string;submitted_url:string|null})[];
+  })[];
+  parts: {
+    id:string;claim:string;state:InvestigationAgentReport['parts'][number]['state'];
+    support_ids:string[];challenge_ids:string[];insufficient_count:number;next_action:string;
+    discovery_initial:DiscoveryCoverage;discovery_final:DiscoveryCoverage;discovery_question:string;
+    rows:(QualityRow & {relevance_rank:number|null;matched_spans:QualitySpan[]})[];
+    opposing_candidates:EvidenceQualityReport['parts'][number]['opposing_candidates'];
+  }[];
+  discovery_trace:AdaptiveDiscoveryReport['trace']; discovery_stop_reason:string; limitations:string[];
+}
+export function runInvestigationBrief(input:{mode:'demo'|'submitted';claim?:string;records?:InvestigationBriefInput[];anchors?:string[]}) {
+  return requestJson<InvestigationBriefReport>('/analysis/investigation-brief',{
+    method:'POST',body:JSON.stringify(input),credentials:'omit',signal:AbortSignal.timeout(30000),
+  });
+}

@@ -16,7 +16,8 @@ export function Sidebar() {
   }, [open]);
   const groups = [
     { title: 'WORKSPACE', items: [
-      { icon: FlaskConical, label: 'Guided investigation', path: '/demo' },
+      { icon: ListChecks, label: 'Investigation brief', path: '/investigation-brief' },
+      { icon: FlaskConical, label: 'Media & narrative demo', path: '/demo' },
       { icon: ListChecks, label: 'Investigation agent', path: '/investigation-agent' },
       { icon: FolderOpen, label: 'Private investigations', path: '/investigations' },
       { icon: LayoutDashboard, label: t('navDashboard'), path: '/dashboard' },
