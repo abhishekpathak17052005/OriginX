@@ -763,3 +763,23 @@ export function runInvestigationSemanticReview(claim: string, passages: string[]
     method: "POST", body: JSON.stringify({claim, passages, allow_local_model: true}), signal: AbortSignal.timeout(120000),
   });
 }
+
+export interface EvidenceContextRecord { passage: string; question: string }
+export interface EvidenceContextReport {
+  version: string; question_weight: number; unique_passages: number; limitations: string[];
+  records: (EvidenceContextRecord & { id: string; normalized_sha256: string })[];
+  parts: {claim: string; rows: {
+    evidence_id: string; answer_rank: number | null; context_rank: number | null;
+    match_status: 'answer_and_question' | 'answer_only' | 'question_only' | 'no_lexical_match';
+    answer_score: number; question_score: number;
+    answer_terms: string[]; question_terms: string[]; missing_answer_terms: string[];
+    answer_spans: {start: number; end: number; text: string}[];
+    question_spans: {start: number; end: number; text: string}[];
+    relation: ReasoningResult;
+  }[]}[];
+}
+export function runEvidenceContext(claim: string, records: EvidenceContextRecord[]) {
+  return requestJson<EvidenceContextReport>("/analysis/evidence-context", {
+    method: "POST", body: JSON.stringify({claim, records}), signal: AbortSignal.timeout(30000),
+  });
+}

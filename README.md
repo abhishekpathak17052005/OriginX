@@ -22,6 +22,7 @@ See the [demo and verification guide](docs/PRODUCTION_READINESS.md) for the full
 
 | Workspace | What you can investigate |
 | --- | --- |
+| **Question-aware evidence triage** (`/investigation-agent#evidence-context`) | Compare answer-only and question-aware passage relevance; inspect exact matched spans and missing claim terms. Questions are ranking metadata, never evidence for a relation. [Method and public benchmark](docs/EVIDENCE_CONTEXT_TRIAGE.md) |
 | **Investigation Agent** (`/investigation-agent`) | Break a multi-part claim into explicit statements, compare evidence, execute or plan two bounded search rounds, preserve conflicts and export the trace. Offline fictional demo, submitted passages, or consented live NewsAPI snippets. [Method](docs/INVESTIGATION_AGENT.md) · [Measured real-data validation](docs/INVESTIGATION_VALIDATION.md) · [Guarded local semantic review](docs/INVESTIGATION_SEMANTIC_REVIEW.md) |
 | **Verify Claim** (`/verify`) | Check a headline or claim against available reporting. Review cited evidence, the assessment, and coverage gaps. |
 | **Evidence Intelligence** (`/evidence-graph`) | Explore cited snippets, publication dates, and groups of possibly shared reporting. [Method](docs/EVIDENCE_INTELLIGENCE_GRAPH.md) |
@@ -129,6 +130,8 @@ The Evidence Reasoning Lab contains a recorded real CPU NLI evaluation over exte
 [Domain evidence collection](docs/DOMAIN_CORPUS_COLLECTION.md) prepares 591 unreviewed real public-source English candidate pairs and 12,388 pinned AVeriTeC exposure records for leakage screening. The independent private intake uses a local reviewer workbench and separate adjudication; no public case verdicts become NLI labels and no raw dataset or private reviewer files enter Git.
 
 [Investigation HTTP QA](docs/INVESTIGATION_HTTP_QA.md) records 138 actual local HTTP responses plus CORS preflight, with isolated private-case lifecycle checks and 24 publicly sourced research case replays. All expected contracts passed; all 24 whole-pair rule results were insufficient and the frozen semantic review produced no reciprocal leads. The CI workflow runs the key-free HTTP subset.
+
+[Question-aware evidence triage](docs/EVIDENCE_CONTEXT_TRIAGE.md) compares lexical retrieval on 591 pinned public English cases. Top-1 known-attachment retrieval rises from 303 to 412 on the full pool; 48 cases regress. Upstream questions are privileged metadata; this is not a fact-check accuracy or blind live retrieval result.
 
 ## Interpreting findings
 

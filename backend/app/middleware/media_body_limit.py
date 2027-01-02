@@ -8,6 +8,7 @@ MIB = 1024 * 1024
 DEFAULT_BODY_BYTES = MIB
 LARGE_ANALYSIS_BYTES = 6 * MIB
 BODY_LIMITS = {
+    "/analysis/evidence-context": 512 * 1024,
     "/analysis/media-forensics": MAX_REQUEST_BYTES,
     "/analysis/ocr-image": MAX_BASE64_CHARS + 8192,
     "/analysis/propagation": LARGE_ANALYSIS_BYTES,

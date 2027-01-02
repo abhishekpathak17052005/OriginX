@@ -12,6 +12,7 @@ from app.services.local_nli import score_pairs, NliUnavailable
 from app.services.demo_case import build_demo_case
 from app.services.investigation_agent import decompose, investigate, MAX_PASSAGES, valid_text
 from app.services.investigation_semantic_review import review_investigation
+from app.services.evidence_context import review_context, MAX_RECORDS
 from app.services.domain_security import analyze_claim_urls, analyze_domain_risk
 from app.services.image_ocr import extract_text_from_image_bytes
 from app.services.news_verification import fetch_trending_daily_news, search_news_sources
@@ -292,6 +293,26 @@ async def investigation_agent(payload: InvestigationAgentRequest) -> dict[str, A
         return await investigate(payload.mode, payload.claim.strip(), payload.passages)
     finally:
         _investigation_slots.release()
+
+
+class EvidenceContextRecord(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    passage: str = Field(min_length=1, max_length=2000)
+    question: str = Field(default="", max_length=500)
+
+
+class EvidenceContextRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    claim: str = Field(min_length=1, max_length=2000)
+    records: list[EvidenceContextRecord] = Field(min_length=1, max_length=MAX_RECORDS)
+
+
+@router.post("/evidence-context")
+def evidence_context(payload: EvidenceContextRequest) -> dict[str, Any]:
+    try:
+        return review_context(payload.claim, [record.model_dump() for record in payload.records])
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 class InvestigationSemanticReviewRequest(BaseModel):

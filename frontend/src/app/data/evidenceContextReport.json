@@ -1,0 +1,56 @@
+{
+  "version": "evidence-context-v1",
+  "input_sha256": "b39530f1226e1f7e8133a28cb66a7b0ee7828c793b768ae39bc1c6f6c7f35f1f",
+  "dataset": "Phase 21 AVeriTeC English public research pilot",
+  "source_revision": "7c62d1ec8df3fb560d6efe2b85fa191135636f81",
+  "license": "CC-BY-NC-4.0",
+  "seed": "originx-evidence-context-v1",
+  "question_weight": 0.75,
+  "records": 591,
+  "full_pool": {
+    "queries": 591,
+    "answer_only": {
+      "hit_at_1": 303,
+      "hit_at_3": 384,
+      "hit_at_5": 407,
+      "mrr": 0.596921,
+      "unranked": 70
+    },
+    "question_aware": {
+      "hit_at_1": 412,
+      "hit_at_3": 474,
+      "hit_at_5": 491,
+      "mrr": 0.75866,
+      "unranked": 32
+    },
+    "improved": 202,
+    "regressed": 48,
+    "unchanged": 341
+  },
+  "bounded_12": {
+    "queries": 591,
+    "answer_only": {
+      "hit_at_1": 458,
+      "hit_at_3": 510,
+      "hit_at_5": 519,
+      "mrr": 0.819966,
+      "unranked": 70
+    },
+    "question_aware": {
+      "hit_at_1": 517,
+      "hit_at_3": 554,
+      "hit_at_5": 556,
+      "mrr": 0.905402,
+      "unranked": 32
+    },
+    "improved": 79,
+    "regressed": 8,
+    "unchanged": 504
+  },
+  "limitations": [
+    "Known upstream attached record is the target, not an independently judged relevant or sufficient passage. Other relevant records may exist.",
+    "Upstream questions were created for the claim; they are privileged metadata and can leak claim wording. This is an optimistic diagnostic, not blind live-search performance.",
+    "The public English pilot was previously exposed; not a fresh private holdout. No pair labels, fact-check accuracy, or multilingual quality metrics.",
+    "The bounded pool uses deterministic unrelated distractors, not realistic hard negatives. Raw noncommercial research records are not distributed in this report."
+  ]
+}

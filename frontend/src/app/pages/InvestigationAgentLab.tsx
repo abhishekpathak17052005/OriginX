@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ListChecks, FlaskConical, Loader2, Download, Search, ShieldAlert } from 'lucide-react';
 import { Sidebar } from '../components/Sidebar';
 import { ReasoningResult } from '../components/ReasoningResult';
+import { EvidenceContextPanel } from '../components/EvidenceContextPanel';
 import { InvestigationQaPanel } from '../components/InvestigationQaPanel';
 import { InvestigationValidationPanel } from '../components/InvestigationValidationPanel';
 import { InvestigationSemanticReviewPanel } from '../components/InvestigationSemanticReviewPanel';
@@ -55,6 +56,7 @@ export function InvestigationAgentLab() {
       <header><div className="flex items-center gap-2 text-sm font-medium text-blue-700"><ListChecks size={18}/> Investigation agent</div>
         <h1 className="mt-3 text-3xl font-bold">Investigate a multi-part claim</h1>
         <p className="mt-2 max-w-3xl text-slate-600">Separate claims, compare evidence, and plan a second search for the gaps. Inspect the exact passages and search trace rather than accepting a single truth score.</p>
+        <a href="#evidence-context" className="mt-3 mr-4 inline-flex text-sm font-medium text-blue-700 underline underline-offset-2">Question-aware evidence triage</a>
         <a href="#investigation-validation" className="mt-3 inline-flex text-sm font-medium text-blue-700 underline underline-offset-2">Review measured retrieval and reasoning limitations</a>
       </header>
       <section className="ox-card p-5 flex flex-wrap items-center justify-between gap-4">
@@ -116,6 +118,7 @@ export function InvestigationAgentLab() {
         </section>
         <details className="ox-card p-4"><summary className="font-medium cursor-pointer">Method and limitations</summary><ul className="list-disc pl-5 mt-3 space-y-2 text-sm text-slate-600">{report.limitations.map(l=><li key={l}>{l}</li>)}</ul></details>
       </>}
+      <EvidenceContextPanel investigation={report}/>
       <InvestigationQaPanel/>
       <InvestigationValidationPanel/>
       <SemanticReviewValidationPanel/>
