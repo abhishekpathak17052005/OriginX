@@ -13,6 +13,7 @@ from app.services.demo_case import build_demo_case
 from app.services.investigation_agent import decompose, investigate, MAX_PASSAGES, valid_text
 from app.services.investigation_semantic_review import review_investigation
 from app.services.evidence_context import review_context, MAX_RECORDS
+from app.services.adaptive_discovery import discover, MAX_SEEDS, MAX_POOL
 from app.services.domain_security import analyze_claim_urls, analyze_domain_risk
 from app.services.image_ocr import extract_text_from_image_bytes
 from app.services.news_verification import fetch_trending_daily_news, search_news_sources
@@ -33,6 +34,7 @@ router = APIRouter(prefix="/analysis", tags=["analysis"])
 _media_slots = BoundedSemaphore(2)
 _investigation_slots = BoundedSemaphore(2)
 _semantic_review_slots = BoundedSemaphore(1)
+_discovery_slots = BoundedSemaphore(2)
 
 
 def _raise_internal_server_error() -> None:
@@ -313,6 +315,28 @@ def evidence_context(payload: EvidenceContextRequest) -> dict[str, Any]:
         return review_context(payload.claim, [record.model_dump() for record in payload.records])
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+class AdaptiveDiscoveryRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mode: Literal["plan", "local", "live"] = "plan"
+    claim: str = Field(min_length=1, max_length=2000)
+    seeds: list[str] = Field(default_factory=list, max_length=MAX_SEEDS)
+    pool: list[str] = Field(default_factory=list, max_length=MAX_POOL)
+    allow_external_search: bool = Field(default=False, strict=True)
+
+
+@router.post("/adaptive-discovery")
+async def adaptive_discovery(payload: AdaptiveDiscoveryRequest) -> dict[str, Any]:
+    if not _discovery_slots.acquire(blocking=False):
+        raise HTTPException(status_code=503, detail="Discovery workers are busy. Try again shortly.")
+    try:
+        return await discover(payload.mode, payload.claim, payload.seeds, payload.pool,
+                              allow_external_search=payload.allow_external_search)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    finally:
+        _discovery_slots.release()
 
 
 class InvestigationSemanticReviewRequest(BaseModel):

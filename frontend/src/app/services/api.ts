@@ -783,3 +783,22 @@ export function runEvidenceContext(claim: string, records: EvidenceContextRecord
     method: "POST", body: JSON.stringify({claim, records}), signal: AbortSignal.timeout(30000),
   });
 }
+
+export type DiscoveryMode = 'plan' | 'local' | 'live';
+export interface DiscoveryCoverage {matched: number; total: number; matched_terms: string[]; missing_terms: string[]}
+export interface AdaptiveDiscoveryReport {
+  version: string; mode: DiscoveryMode; claim: string; stop_reason: string; limitations: string[];
+  parts: {id: string; text: string; initial: DiscoveryCoverage; final: DiscoveryCoverage; state: string;
+    relations: (ReasoningResult & {evidence_id: string})[]; next_question: string}[];
+  evidence: {id: string; text: string; normalized_sha256: string; origin: string; query_id: string | null;
+    url: string | null; publisher: string; published_at: string; title: string}[];
+  trace: {id: string; part_id: string; round: number; strategy: string; question: string; query: string;
+    page: number | null; focus_terms: string[]; context_terms: string[]; missing_terms: string[];
+    status: string; before: DiscoveryCoverage; after: DiscoveryCoverage; evidence_ids: string[]; returned_candidates: number}[];
+  budget: {max_rounds: number; max_searches: number; max_new_per_search: number; query_timeout_seconds: number};
+}
+export function runAdaptiveDiscovery(input: {mode: DiscoveryMode; claim: string; seeds: string[]; pool: string[]; allow_external_search: boolean}) {
+  return requestJson<AdaptiveDiscoveryReport>("/analysis/adaptive-discovery", {
+    method: "POST", body: JSON.stringify(input), signal: AbortSignal.timeout(70000),
+  });
+}

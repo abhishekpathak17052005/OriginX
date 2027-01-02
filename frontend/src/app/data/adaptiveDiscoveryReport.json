@@ -1,0 +1,59 @@
+{
+  "version": "originx-adaptive-discovery-v1",
+  "input_sha256": "b39530f1226e1f7e8133a28cb66a7b0ee7828c793b768ae39bc1c6f6c7f35f1f",
+  "source_revision": "7c62d1ec8df3fb560d6efe2b85fa191135636f81",
+  "records": 591,
+  "license": "CC-BY-NC-4.0",
+  "gap_weight": 0.75,
+  "full_pool": {
+    "queries": 591,
+    "initial_top_2": {
+      "known_attachment_hits": 363,
+      "mean_lexical_coverage": 0.467877,
+      "mean_selected": 1.998308
+    },
+    "neutral_top_4": {
+      "known_attachment_hits": 400,
+      "mean_lexical_coverage": 0.598741,
+      "mean_selected": 3.98308
+    },
+    "adaptive_top_4": {
+      "known_attachment_hits": 399,
+      "mean_lexical_coverage": 0.651148,
+      "mean_selected": 3.98308
+    },
+    "attachment_gains": 8,
+    "attachment_losses": 9,
+    "coverage_improved": 254,
+    "coverage_regressed": 13
+  },
+  "bounded_40": {
+    "queries": 591,
+    "initial_top_2": {
+      "known_attachment_hits": 459,
+      "mean_lexical_coverage": 0.39149,
+      "mean_selected": 1.932318
+    },
+    "neutral_top_4": {
+      "known_attachment_hits": 495,
+      "mean_lexical_coverage": 0.469261,
+      "mean_selected": 3.614213
+    },
+    "adaptive_top_4": {
+      "known_attachment_hits": 494,
+      "mean_lexical_coverage": 0.483106,
+      "mean_selected": 3.614213
+    },
+    "attachment_gains": 5,
+    "attachment_losses": 6,
+    "coverage_improved": 92,
+    "coverage_regressed": 3
+  },
+  "limitations": [
+    "Known upstream attachment retrieval, not relevance labels or misinformation accuracy. Matching normalized copies count as a hit.",
+    "Same first two selections and at most two more in both arms. Adaptive adds a fixed missing-term boost; no upstream questions, labels or provider results are used.",
+    "Public English development pilot was previously exposed; not independent holdout. The 40-item pool uses hash-selected distractors, not independently judged hard negatives.",
+    "Lexical coverage can increase with irrelevant or contradictory passages. No live NewsAPI or source verification performance is measured.",
+    "Aggregate only; raw research data and source records stay outside Git."
+  ]
+}
